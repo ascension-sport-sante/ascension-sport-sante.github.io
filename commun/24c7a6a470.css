@@ -1378,3 +1378,9 @@ html body main .page > section.sec.legal-sec:not(.z):not(.zz){min-height:0!impor
   .legal-sec .legal{padding:20px 16px;line-height:1.55}
   .legal-sec .legal h3{margin-top:1.3em;font-size:1.12rem}
 }
+
+/* Accueil : la vraie photo d'Ilyas à la place de « Photo à venir » */
+.photo-res.ph-ok{border-style:solid!important;background:#e9dcc3}
+.photo-res.ph-ok .ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.photo-first > .note-ci{grid-column:1/-1}
+@media (max-width:860px){#apropos .photo-res.ph-ok{max-width:180px!important}}
