@@ -1403,3 +1403,6 @@ html body main .page > section.sec.legal-sec:not(.z):not(.zz){padding-top:108px!
 @media (max-width:860px){html body main .page > section.sec.legal-sec:not(.z):not(.zz){padding-top:66px!important}}
 /* Téléphone : notes du crédit d'impôt lisibles (au moins 12,5 px), toujours plus petites que le prix */
 @media (max-width:860px){.hero-pro .h-txt>.offre-note{font-size:.78rem}#p-tarifs .tf-mentions{font-size:.78rem}}
+/* Accueil, « Qui vient chez vous » sans photo (en attendant la nouvelle) : texte centré, lignes courtes */
+#apropos > .wrap.narrow > .col-txt{max-width:46rem;margin-inline:auto;text-align:left}
+#apropos > .wrap.narrow > .col-txt > *{text-align:left}
