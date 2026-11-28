@@ -1384,3 +1384,22 @@ html body main .page > section.sec.legal-sec:not(.z):not(.zz){min-height:0!impor
 .photo-res.ph-ok .ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 .photo-first > .note-ci{grid-column:1/-1}
 @media (max-width:860px){#apropos .photo-res.ph-ok{max-width:180px!important}}
+
+/* Retours du 28/11/2026 : la note du crédit d'impôt juste sous le prix de l'accueil, plus petite que le prix */
+.offre-note{margin:6px auto 0;max-width:40rem;font:500 .78rem/1.45 var(--f-body);color:#3A342D;text-shadow:0 0 8px rgba(255,248,235,.95),0 0 2px rgba(255,248,235,.95)}
+html:not(.clair) .offre-note{color:#D9D2C5;text-shadow:0 0 8px rgba(8,12,24,.95),0 0 2px rgba(8,12,24,.95)}
+@media (max-width:860px){.hero-pro .h-txt>.offre-note{order:2;margin-top:4px;font-size:.74rem}}
+/* Tarifs : un simple lien vers la page des questions fréquentes */
+.tf-faq{margin:18px auto 0;text-align:center;font:600 1rem/1.5 var(--f-body)}
+.tf-faq a{color:#1F4A3E;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+html:not(.clair) .tf-faq a{color:#CDE9DE}
+/* Tarifs : la note complète du crédit d'impôt, maintenant juste sous les formules */
+#p-tarifs .tf-mentions{max-width:860px;margin:10px auto 0;text-align:center;font-size:.8rem;line-height:1.55;color:#4a4033}
+html:not(.clair) #p-tarifs .tf-mentions{color:#cfd5e1}
+html.clair #p-tarifs :is(.tf-notes,.tf-mentions,.tf-faq){text-shadow:0 0 8px rgba(255,248,235,.95),0 0 2px rgba(255,248,235,.95)}
+@media (max-width:860px){#p-tarifs .tf-mentions{font-size:.74rem;text-align:left}}
+/* Pages légales et questions fréquentes : le haut de page ne passe plus sous la barre du menu (fil d'Ariane et petit titre visibles) */
+html body main .page > section.sec.legal-sec:not(.z):not(.zz){padding-top:108px!important}
+@media (max-width:860px){html body main .page > section.sec.legal-sec:not(.z):not(.zz){padding-top:66px!important}}
+/* Téléphone : notes du crédit d'impôt lisibles (au moins 12,5 px), toujours plus petites que le prix */
+@media (max-width:860px){.hero-pro .h-txt>.offre-note{font-size:.78rem}#p-tarifs .tf-mentions{font-size:.78rem}}

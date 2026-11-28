@@ -38,8 +38,8 @@
    "s:\"Pushing further: training harder, aiming higher\""
   ],
   [
-   "t:\"Le coach : Ilyas\",s:\"Mon parcours, mes diplômes\"",
-   "t:\"The coach: Ilyas\",s:\"My background, my qualifications\""
+   "t:\"Qui suis-je ?\",s:\"Mon parcours, mes diplômes\"",
+   "t:\"About me\",s:\"My background, my qualifications\""
   ],
   [
    "t:\"La méthode\",s:\"Ma philosophie, ce que l’on travaille, mes principes\"",
@@ -86,8 +86,8 @@
    "<p class=\"sm-ey\">The site</p>"
   ],
   [
-   "ligne(\"methode\",\"Méthode\")+ligne(\"tarifs\",\"Tarifs\")+ligne(\"coach\",\"À propos\")+ligne(null,\"Questions fréquentes\",\"#questions\")",
-   "ligne(\"methode\",\"Method\")+ligne(\"tarifs\",\"Pricing\")+ligne(\"coach\",\"About\")+ligne(null,\"FAQ\",\"#questions\")"
+   "ligne(\"methode\",\"Méthode\")+ligne(\"tarifs\",\"Tarifs\")+ligne(\"coach\",\"Qui suis-je ?\")+ligne(null,\"Questions fréquentes\",\"#questions\")",
+   "ligne(\"methode\",\"Method\")+ligne(\"tarifs\",\"Pricing\")+ligne(\"coach\",\"About me\")+ligne(null,\"FAQ\",\"#questions\")"
   ],
   [
    "<p class=\"sm-ey\">Pratique</p>",
@@ -526,20 +526,20 @@
    "\"#methode\":\"My method\""
   ],
   [
-   "\"#coach\":\"À propos\"",
-   "\"#coach\":\"About\""
+   "\"#coach\":\"Qui suis-je ?\"",
+   "\"#coach\":\"About me\""
   ],
   [
    "\"#tarifs\":\"Tarifs\"",
    "\"#tarifs\":\"Pricing\""
   ],
   [
-   "\"#reserver\":\"Votre bilan\"",
-   "\"#reserver\":\"Your assessment\""
+   "\"#reserver\":\"Être appelé\"",
+   "\"#reserver\":\"Request a call\""
   ],
   [
-   "\"#contact\":\"Votre bilan\"",
-   "\"#contact\":\"Your assessment\""
+   "\"#contact\":\"Être appelé\"",
+   "\"#contact\":\"Request a call\""
   ],
   [
    "\"#questions\":\"Questions fréquentes\"",
@@ -716,12 +716,12 @@
    "\"coach-sportif-senior\":\"After 60\", \"coach-sportif-domicile-paris\":\"Getting fit\", \"tarifs\":\"Pricing\""
   ],
   [
-   "\"#accueil\":\"Accueil\", \"#forme\":\"Être en forme\", \"#sante\":\"Prendre soin de sa santé\", \"#enfants\":\"Enfants et ados\", \"#methode\":\"Ma méthode\", \"#coach\":\"À propos\"",
-   "\"#accueil\":\"Home\", \"#forme\":\"Getting fit\", \"#sante\":\"Taking care of your health\", \"#enfants\":\"Children and teens\", \"#methode\":\"My method\", \"#coach\":\"About\""
+   "\"#accueil\":\"Accueil\", \"#forme\":\"Être en forme\", \"#sante\":\"Prendre soin de sa santé\", \"#enfants\":\"Enfants et ados\", \"#methode\":\"Ma méthode\", \"#coach\":\"Qui suis-je ?\"",
+   "\"#accueil\":\"Home\", \"#forme\":\"Getting fit\", \"#sante\":\"Taking care of your health\", \"#enfants\":\"Children and teens\", \"#methode\":\"My method\", \"#coach\":\"About me\""
   ],
   [
-   "\"#tarifs\":\"Tarifs et zone\", \"#reserver\":\"Votre bilan\", \"#contact\":\"Votre bilan\", \"#questions\":\"Questions fréquentes\", \"#mentions\":\"Mentions légales\", \"#confidentialite\":\"Confidentialité\", \"#cgv\":\"Conditions de vente\"",
-   "\"#tarifs\":\"Pricing and area\", \"#reserver\":\"Your assessment\", \"#contact\":\"Your assessment\", \"#questions\":\"FAQ\", \"#mentions\":\"Legal notice\", \"#confidentialite\":\"Privacy\", \"#cgv\":\"Terms of sale\""
+   "\"#tarifs\":\"Tarifs et zone\", \"#reserver\":\"Être appelé\", \"#contact\":\"Être appelé\", \"#questions\":\"Questions fréquentes\", \"#mentions\":\"Mentions légales\", \"#confidentialite\":\"Confidentialité\", \"#cgv\":\"Conditions de vente\"",
+   "\"#tarifs\":\"Pricing and area\", \"#reserver\":\"Request a call\", \"#contact\":\"Request a call\", \"#questions\":\"FAQ\", \"#mentions\":\"Legal notice\", \"#confidentialite\":\"Privacy\", \"#cgv\":\"Terms of sale\""
   ],
   [
    "? \"Votre prénom\" : \"Prénom\"",

@@ -3,7 +3,7 @@
 > Coach sport-santé et enseignant en activité physique adaptée, à domicile, à Paris et en proche banlieue, depuis Paris 18e. Séances individuelles d'une heure pour enfants, adultes et personnes de plus de 60 ans, avec ou sans pathologie. Matériel fourni.
 
 ## Ce que je propose
-- Première séance (Aube, 1 h à domicile) : 20 min de bilan (santé, force, équilibre, endurance, mobilité) et 40 min de séance, satisfait ou remboursé : https://ascension-sport-sante.github.io/bilan/
+- Première séance (Aube, 1 h à domicile) : 20 min de bilan (santé, force, équilibre, endurance, mobilité) et 40 min de séance, satisfait ou remboursé : https://ascension-sport-sante.github.io/etre-appele/
 - Éveil, activité physique adaptée à domicile (douleurs, maladie chronique, handicap, âge) : https://ascension-sport-sante.github.io/activite-physique-adaptee-domicile/
 - Élan, remise en forme à domicile (énergie, force, endurance, souplesse) : https://ascension-sport-sante.github.io/remise-en-forme-domicile/
 - Envol, préparation physique à domicile (s'entraîner plus intensément) : https://ascension-sport-sante.github.io/preparation-physique-domicile/
@@ -17,7 +17,7 @@
 - Après 60 ans : équilibre, force, autonomie : https://ascension-sport-sante.github.io/coach-sportif-senior/
 
 ## Tarifs
-- Séances d'une heure à domicile, déplacement et matériel compris. Prix TTC, puis le montant après le crédit d'impôt de 50 % des services à la personne (sous réserve de l'enregistrement de la déclaration, en cours) :
+- Séances d'une heure à domicile, déplacement et matériel compris. Prix TTC, puis le montant après le crédit d'impôt de 50 % des services à la personne (sous conditions) :
   - Aube, la première séance : 38€ (19€ après crédit d'impôt), satisfait ou remboursé.
   - Éclat, à la séance sans engagement : 78€ (39€ après crédit d'impôt).
   - Zénith, parcours de 12 semaines : 58€ la séance (29€ après crédit d'impôt), 1 à 3 séances par semaine, bilans à 6 et 12 semaines.
@@ -35,7 +35,8 @@ Ilyas, coach sportif et enseignant en activité physique adaptée et santé.
 
 ## Contact
 - E-mail : ascension.santepro@gmail.com
-- Réserver un bilan : https://ascension-sport-sante.github.io/bilan/
+- Être appelé : https://ascension-sport-sante.github.io/etre-appele/
+- Questions fréquentes : https://ascension-sport-sante.github.io/questions/
 
 ## In English
 Ascension is also available in English: a home health & fitness coach and adapted physical activity teacher in Paris (sessions can be held in English; contractual documents remain in French).
@@ -43,7 +44,8 @@ Ascension is also available in English: a home health & fitness coach and adapte
 - About Ilyas: https://ascension-sport-sante.github.io/en/about/
 - Method: https://ascension-sport-sante.github.io/en/method/
 - Pricing: https://ascension-sport-sante.github.io/en/pricing/
-- Get a call back: https://ascension-sport-sante.github.io/en/assessment/
+- Get a call back: https://ascension-sport-sante.github.io/en/call-back/
+- FAQ: https://ascension-sport-sante.github.io/en/faq/
 - Adapted physical activity at home: https://ascension-sport-sante.github.io/en/adapted-physical-activity-at-home/
 - Exercise on prescription: https://ascension-sport-sante.github.io/en/exercise-on-prescription/
 - Back pain: https://ascension-sport-sante.github.io/en/back-pain/
