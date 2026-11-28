@@ -1406,3 +1406,7 @@ html body main .page > section.sec.legal-sec:not(.z):not(.zz){padding-top:108px!
 /* Accueil, « Qui vient chez vous » sans photo (en attendant la nouvelle) : texte centré, lignes courtes */
 #apropos > .wrap.narrow > .col-txt{max-width:46rem;margin-inline:auto;text-align:left}
 #apropos > .wrap.narrow > .col-txt > *{text-align:left}
+/* Méthode : cinq exemples de bilans (Julien, Envol, ajouté le 28/11/2026) */
+@media (min-width:1001px){#p-methode .bil-g{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:861px) and (max-width:1000px){#p-methode .bil-g{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}}
+@media (min-width:1001px) and (max-height:760px){#p-methode .bil-g{max-width:1180px}}
