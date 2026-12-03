@@ -1473,3 +1473,35 @@ html.clair :is(#apropos,#p-coach) .ph-sombre,html:not(.clair) :is(#apropos,#p-co
 .js-anim .page > section.deja.methode .constel .c-astre b{opacity:1;transition:color .4s ease}
 .js-anim .page > section.deja.methode .constel .c-sceau{opacity:1;transform:rotate(-6deg);transition:none}
 .js-anim .page > section.deja.methode .constel :is(.c-eau-g,.c-ondes){opacity:1;transition:none}
+
+/* Pas de « saut » à l'affichage (03/12/2026).
+   1. Hauteur de l'en-tête connue dès le départ (le script la mesure ensuite : 59 px sur ordinateur, 55 px sur téléphone),
+      sinon tout ce qui en dépend bouge d'1 à 5 px quand le script arrive. */
+:root{--hd:59px}
+@media (max-width:860px){:root{--hd:55px}}
+/* 2. Haut des pages Parcours et Qui suis-je ? : le script lui donne la hauteur de l'écran ; on la lui donne avant,
+      sinon la section suivante s'affiche en bas de l'écran puis est repoussée d'un coup. */
+html:not(.pe-js) .page:is(#p-sante,#p-forme,#p-envol,#p-enfants,#p-coach) > section.p-hero:first-of-type{min-height:100vh;min-height:100svh}
+/* 3. En-tête du téléphone : « Être appelé » apparaît en fondu à la place du nom, à côté du téléphone ;
+      le téléphone et le menu ne bougent plus quand on fait défiler. */
+@media (max-width:860px){
+  header.top .wrap > .brand{margin-right:0!important;position:relative}
+  header.top .wrap > .brand > span:last-child{position:absolute!important;left:44px;top:50%;transform:translateY(-50%);white-space:nowrap}
+  header.top .wrap > .nv-cta{order:1;margin-left:auto!important}
+  header.top .wrap > .nv-tel{order:2}
+  header.top .wrap > .nv-menu-btn{order:3}
+  html.un-cta header.top .wrap > .nv-cta{display:flex!important}
+}
+/* Textes plus grands sur un téléphone de 381 à 420 px : boutons de l'en-tête un peu moins larges, le menu ne dépasse plus */
+@media (min-width:381px) and (max-width:420px){
+  html.confort header.top .nv-cta{padding-left:12px!important;padding-right:12px!important}
+  html.confort header.top .nv-menu-btn{padding-left:10px!important;padding-right:10px!important}
+}
+/* Tarifs sur ordinateur : la place du trait de pinceau (ajouté par le script sous le titre) est réservée,
+   les formules ne descendent plus de 12 px à l'arrivée du script */
+@media (min-width:861px){
+  #p-tarifs > section:first-of-type :is(h1,h2,[aria-level="1"]):not(:has(+ svg.brushline)){margin-bottom:12px!important}
+}
+@media (min-width:861px) and (max-width:1000px){
+  #p-tarifs > section:first-of-type :is(h1,h2,[aria-level="1"]):not(:has(+ svg.brushline)){margin-bottom:28px!important}
+}
