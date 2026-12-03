@@ -608,7 +608,7 @@ html body #prestations .card-p .lien *{color:#fff!important}
 html body #prestations .card-p:focus-visible .lien{outline:3px solid var(--pc1);outline-offset:3px}
 /* Téléphone (sans 3D), thème clair : on garde la peinture dorée, sans l'ancienne image grise par-dessus */
 html.clair.illus.nogl body::after{display:none!important;background:none!important}
-html.clair.illus body::before{height:auto!important;bottom:0!important}
+html.clair.illus:not(.besoin) body::before{height:auto!important;bottom:0!important}
 /* À propos, étape « La barre » : la vraie photo dans le cercle, à la place de la silhouette */
 html body .est-photo{cursor:default}
 html body .est-photo::before{display:none!important}
@@ -1505,3 +1505,7 @@ html:not(.pe-js) .page:is(#p-sante,#p-forme,#p-envol,#p-enfants,#p-coach) > sect
 @media (min-width:861px) and (max-width:1000px){
   #p-tarifs > section:first-of-type :is(h1,h2,[aria-level="1"]):not(:has(+ svg.brushline)){margin-bottom:28px!important}
 }
+/* Pages « situation » sur téléphone : même écart que les autres pages dans l'en-tête, pour que « Menu » ne dépasse plus à droite */
+@media (min-width:341px) and (max-width:860px){html.besoin .top .wrap{gap:10px}}
+/* À propos, « 4 · Chez vous » : sur téléphone (sans 3D), image fixe du même rendu que sur ordinateur, au lieu du disque doré vide */
+html.nogl #sport .moon[data-moon="7"]::before{inset:0;border-radius:50%;background:url(/sys/apropos-lune-chez-vous.webp?v=1) center/100% 100% no-repeat}
