@@ -1523,3 +1523,41 @@ html.nogl #sport .moon[data-moon="7"]::before{inset:0;border-radius:50%;backgrou
 .js-anim.js-anim .sensei.in .sceau .sh{animation-delay:calc(.15s + var(--i) * .12s)}
 .js-anim.js-anim .in .creds .hk{animation-delay:calc(.25s + var(--i) * .15s)}
 @media (prefers-reduced-motion:reduce){.js-anim.js-anim .methode.in .constel .c-med{animation:none}}
+/* Boutons « départ » (côté sport) : flèche qui s'élance et éclat de lumière au survol, appui qui rebondit, téléphone qui sonne. Survol seulement sur souris (pas d'effet resté collé au doigt). */
+.d-fl{display:inline-block;width:1.05em;height:1.05em;margin:0 -.1em 0 .45em;vertical-align:-.17em;flex:none;transition:transform .45s cubic-bezier(.3,1.9,.4,1)}
+.btn:focus-visible .d-fl{transform:translateX(5px)}
+.d-ecl{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.d-ecl::before{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:42%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45) 50%,rgba(255,255,255,0));opacity:0;transform:translateX(-110%) skewX(-18deg)}
+.btn:focus-visible .d-ecl::before{animation:d-ecl .6s cubic-bezier(.3,.6,.3,1)}
+@media (hover:hover){.btn:hover .d-fl{transform:translateX(5px)}.btn:hover .d-ecl::before{animation:d-ecl .6s cubic-bezier(.3,.6,.3,1)}.tel-btn:hover .ic-tel,.nv-tel:hover svg,.sm-tel:hover svg{animation:d-sonne .55s ease-in-out}}
+@keyframes d-ecl{0%{opacity:1;transform:translateX(-110%) skewX(-18deg)}100%{opacity:1;transform:translateX(300%) skewX(-18deg)}}
+.d-appui{transform:scale(.95)!important;transition:transform .07s ease-out!important}
+.d-lache{transition:transform .4s cubic-bezier(.3,1.9,.45,1)!important}
+@keyframes d-sonne{0%,100%{transform:none}20%{transform:rotate(-16deg) scale(1.14)}45%{transform:rotate(12deg) scale(1.12)}70%{transform:rotate(-6deg) scale(1.06)}}
+/* La Méthode comme une piste : la ligne dorée suit le défilement (navigateurs récents ; sinon rien ne change) */
+@supports (animation-timeline:view()){
+ol.chemin.frise.pst-on{view-timeline:--piste block}
+.pst{position:absolute;top:35px;height:3px;z-index:0;pointer-events:none;clip-path:inset(-14px -2px -14px 0)}
+.pst-in{position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,#b98a3a,#e9c877 70%,#fff0c2);box-shadow:0 0 10px rgba(243,210,130,.75);transform:translateX(-100%);animation:pst-av linear both;animation-timeline:--piste;animation-range:entry 70% contain 40%}
+.pst-in::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff6d8;box-shadow:0 0 0 3px rgba(201,165,92,.6),0 0 16px 5px rgba(255,210,120,.9)}
+@keyframes pst-av{to{transform:none}}
+.pst-h{position:absolute;inset:-7px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2.5px #e9c877,0 0 24px 7px rgba(255,205,110,.75);opacity:0;transform:scale(.7);animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--piste;animation-range:entry 70% contain 40%}
+@keyframes pk0{0%{opacity:0;transform:scale(.7)}4%,100%{opacity:1;transform:none}}
+@keyframes pk1{0%,22%{opacity:0;transform:scale(.7)}28%,100%{opacity:1;transform:none}}
+@keyframes pk2{0%,47%{opacity:0;transform:scale(.7)}53%,100%{opacity:1;transform:none}}
+@keyframes pk3{0%,72%{opacity:0;transform:scale(.7)}78%,100%{opacity:1;transform:none}}
+@keyframes pk4{0%,95%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:none}}
+.pst-sc{timeline-scope:--defile}
+ol.chemin.frise.pst-car{scroll-timeline:--defile inline}
+.pst-tel{display:flex;align-items:center;gap:10px;width:min(260px,70%);margin:10px auto 0}
+.pst-tel-b{position:relative;flex:1;height:4px;border-radius:4px;background:rgba(201,165,92,.28);overflow:hidden}
+.pst-tel-b i{position:absolute;inset:0;border-radius:4px;background:linear-gradient(90deg,#b98a3a,#e9c877);transform-origin:0 50%;animation:pst-tel linear both;animation-timeline:--defile}
+@keyframes pst-tel{from{transform:scaleX(.2)}to{transform:none}}
+.pst-tel-n{font:700 .78rem/1 var(--f-body,system-ui);letter-spacing:.08em;color:#8A7550;white-space:nowrap}
+html:not(.clair) .pst-tel-n{color:#C9B48A}
+}
+/* Mouvement réduit ou lecture confort : piste déjà remplie, étapes allumées, aucun effet de bouton */
+@media (prefers-reduced-motion:reduce){.d-fl,.d-ecl::before,.ic-tel,.nv-tel svg,.sm-tel svg{animation:none!important;transition:none!important}.d-appui{transform:none!important}.pst-in{animation:none!important;transform:none!important}.pst-h{animation:none!important;opacity:1!important;transform:none!important}.pst-tel-b i{animation:none!important}}
+html.confort .d-appui{transform:none!important}
+html.confort .pst-in{transform:none!important}
+html.confort .pst-h{opacity:1!important;transform:none!important}

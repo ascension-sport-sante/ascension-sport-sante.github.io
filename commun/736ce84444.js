@@ -39,3 +39,26 @@
 ;(function(){/* Ordinateur : toucher une page l'agrandit à la largeur de la fenêtre, un second toucher revient aux pages entières */
 document.addEventListener("click",function(e){var im=e.target.closest&&e.target.closest(".bilv-p img");if(!im||innerWidth<861)return;var p=im.parentNode,z=p.classList.toggle("bilv-zoom");requestAnimationFrame(function(){im.scrollIntoView({block:"start"})});im.setAttribute("title",z?"Revenir aux pages entières":"Agrandir cette page")});
 })();
+/* Boutons « départ » (côté sport) : petite flèche qui s'élance et éclat de lumière au survol, appui qui rebondit. Les cartes de Tarifs (.offre) ne sont pas touchées. Pendant le chargement, la flèche est posée dès que le bouton est lu (aucun saut). */
+(function(){var FL='<path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+function fini(b){for(var n=b;n&&n!==document.documentElement;n=n.parentNode)if(n.nextSibling)return!0;return!1}
+function deco(tous){[].forEach.call(document.querySelectorAll(".btn:not(.ghost)"),function(b){if(b.closest(".offre")||!tous&&!fini(b))return;
+if(!b.classList.contains("nv-cta")){var s=b.querySelector(".d-fl");if(!s){s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class","d-fl");s.setAttribute("aria-hidden","true");s.setAttribute("focusable","false");s.innerHTML=FL;b.insertBefore(s,b.querySelector(".braises,.d-ecl"))}}
+if(!b.querySelector(".d-ecl")&&getComputedStyle(b).position!=="static"){var e=document.createElement("span");e.className="d-ecl";e.setAttribute("aria-hidden","true");b.appendChild(e)}})}
+if(document.readyState==="loading"){var mo=window.MutationObserver&&new MutationObserver(function(){deco(!1)});mo&&mo.observe(document.documentElement,{childList:!0,subtree:!0});deco(!1);document.addEventListener("DOMContentLoaded",function(){mo&&mo.disconnect();deco(!0)})}else deco(!0);
+var cur=null;addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest(".btn,.tel-btn,.nv-tel,.sm-tel");if(!b||b.closest(".offre"))return;cur=b;b.classList.remove("d-lache");b.classList.add("d-appui")},{passive:!0});
+function lache(){if(!cur)return;var b=cur;cur=null;setTimeout(function(){b.classList.remove("d-appui");b.classList.add("d-lache");setTimeout(function(){b.classList.remove("d-lache")},450)},60)}
+addEventListener("pointerup",lache,{passive:!0});addEventListener("pointercancel",lache,{passive:!0})})();
+/* La Méthode comme une piste : ligne dorée qui se remplit au défilement et étapes qui s'allument (ordinateur), barre et numéro d'étape sous les cartes (téléphone). Défilement géré par le navigateur ; ancien navigateur : rien ne change. */
+(function(){if(!(window.CSS&&CSS.supports("animation-timeline: view()")))return;var ol=document.querySelector("ol.chemin.frise");if(!ol)return;var lis=[].slice.call(ol.querySelectorAll(":scope > li.etape"));if(lis.length<2)return;
+var ET="Étape ",p=null,t=null,att=0;
+function place(){var r=ol.getBoundingClientRect(),a=lis[0].querySelector(".k"),z=lis[lis.length-1].querySelector(".k");if(!a||!z)return;a=a.getBoundingClientRect();z=z.getBoundingClientRect();p.style.left=(a.left+a.width/2-r.left)+"px";p.style.width=(z.left+z.width/2-a.left-a.width/2)+"px";p.style.top=(a.top+a.height/2-r.top-1.5)+"px"}
+function numero(){var c=ol.getBoundingClientRect(),m=c.left+c.width/2,best=0,d=1e9;lis.forEach(function(li,i){var r=li.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-m);if(x<d){d=x;best=i}});t.querySelector(".pst-tel-n").textContent=ET+(best+1)+" / "+lis.length}
+function maj(){var g=getComputedStyle(ol).display==="grid";
+if(g&&!p){p=document.createElement("div");p.className="pst";p.setAttribute("aria-hidden","true");p.innerHTML='<div class="pst-in"></div>';ol.appendChild(p);
+lis.forEach(function(li,i){var k=li.querySelector(".k");if(!k)return;var h=document.createElement("span");h.className="pst-h";h.setAttribute("aria-hidden","true");h.style.animationName="pk"+Math.round(i*4/(lis.length-1));k.appendChild(h)})}
+if(!g&&!t){t=document.createElement("div");t.className="pst-tel";t.setAttribute("aria-hidden","true");t.innerHTML='<div class="pst-tel-b"><i></i></div><span class="pst-tel-n"></span>';ol.parentNode.insertBefore(t,ol.nextSibling);numero();
+ol.addEventListener("scroll",function(){if(att)return;att=requestAnimationFrame(function(){att=0;numero()})},{passive:!0})}
+ol.classList.toggle("pst-on",g);ol.classList.toggle("pst-car",!g);ol.parentNode.classList.toggle("pst-sc",!g);
+if(p)p.style.display=g?"":"none";if(t)t.style.display=g?"none":"";if(g)place()}
+maj();var rz=0;addEventListener("resize",function(){if(rz)return;rz=requestAnimationFrame(function(){rz=0;maj()})})})();
