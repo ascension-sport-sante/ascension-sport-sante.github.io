@@ -1509,3 +1509,17 @@ html:not(.pe-js) .page:is(#p-sante,#p-forme,#p-envol,#p-enfants,#p-coach) > sect
 @media (min-width:341px) and (max-width:860px){html.besoin .top .wrap{gap:10px}}
 /* À propos, « 4 · Chez vous » : sur téléphone (sans 3D), image fixe du même rendu que sur ordinateur, au lieu du disque doré vide */
 html.nogl #sport .moon[data-moon="7"]::before{inset:0;border-radius:50%;background:url(/sys/apropos-lune-chez-vous.webp?v=1) center/100% 100% no-repeat}
+/* Tempo plus vif (côté sport) : les apparitions encore lentes passent à environ 0,5 s avec un départ franc. Restent lents à dessein : ambiances, portes du dojo, signature, rouleau. */
+.js-anim.js-anim .hero .reveal{animation-duration:.5s!important;animation-timing-function:cubic-bezier(.16,1,.3,1)!important;animation-delay:calc(.15s + var(--d, 0) * .25s)!important}
+.js-anim.js-anim .hero .sigil .ring{animation:ring-draw .9s cubic-bezier(.3,.6,.25,1) .4s both}
+.js-anim.js-anim .voie.in .moon .halo{animation:ring-draw .9s cubic-bezier(.3,.6,.25,1) both,turn 60s linear .9s infinite}
+.js-anim.js-anim .in h2.rv{transition-timing-function:cubic-bezier(.22,.9,.3,1)!important}
+@keyframes c-med-in{from{opacity:0;transform:scale(.25)}to{opacity:1;transform:none}}
+.js-anim.js-anim .methode.in .constel .c-med{transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .3s ease,box-shadow .45s ease;animation:c-med-in .5s cubic-bezier(.3,1.5,.5,1) calc(var(--e, .9s) * .4) backwards}
+.js-anim.js-anim .methode.in .constel .c-astre b{transition:opacity .35s ease .7s,color .4s ease}
+.js-anim.js-anim .methode.in .constel .c-fil:not(.c-tri){transition:stroke-dashoffset .6s cubic-bezier(.3,.6,.25,1) .1s,opacity .4s ease,stroke-width .4s ease,stroke .4s ease}
+.tr-s{transition:stroke-dashoffset calc(var(--du, .5s) * .6) cubic-bezier(.4,.1,.3,1) calc((var(--kd, 0s) + var(--td, 0s)) * .55)}
+.tr-f{transition:opacity .25s ease calc((var(--kd, 0s) + var(--td, 0s)) * .55),transform .4s cubic-bezier(.3,1.5,.5,1) calc((var(--kd, 0s) + var(--td, 0s)) * .55)}
+.js-anim.js-anim .sensei.in .sceau .sh{animation-delay:calc(.15s + var(--i) * .12s)}
+.js-anim.js-anim .in .creds .hk{animation-delay:calc(.25s + var(--i) * .15s)}
+@media (prefers-reduced-motion:reduce){.js-anim.js-anim .methode.in .constel .c-med{animation:none}}
