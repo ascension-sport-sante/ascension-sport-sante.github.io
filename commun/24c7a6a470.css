@@ -1426,15 +1426,23 @@ html.clair :is(#apropos,#p-coach) .ph-sombre,html:not(.clair) :is(#apropos,#p-co
   .page:is(#p-tarifs,#p-coach) > section:first-of-type :is(h1,[aria-level="1"]):not(:has(+ svg.brushline)){margin-bottom:24px}
 }
 
-/* Qui suis-je ? : la photo d'Ilyas à côté de « Moi, c'est Ilyas » (PC : à gauche du texte ; téléphone : au-dessus du titre) */
+/* Qui suis-je ? : la photo d'Ilyas à côté de « Moi, c'est Ilyas » (PC : à gauche du texte ; téléphone : au-dessus du titre).
+   Photo et texte forment un seul bloc (.ap-carte) : le réglage du premier écran ne peut plus les séparer. */
 #p-coach .ap-portrait{width:240px;max-width:240px!important;margin:0;flex:none}
 @media (min-width:861px){
   #p-coach .ap-portrait{width:200px;max-width:200px!important}
-  #p-coach > section:first-of-type .txt{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:40px;align-content:center;max-width:900px;margin-inline:auto}
-  #p-coach > section:first-of-type .txt > .ap-portrait{grid-column:1;grid-row:1 / span 8;align-self:center}
-  #p-coach > section:first-of-type .txt > :not(.ap-portrait){grid-column:2;text-align:left!important;margin-left:0!important;margin-right:0!important;justify-self:start}
-  #p-coach > section:first-of-type .txt > svg.brushline{justify-self:start}
+  #p-coach > section:first-of-type .txt{max-width:900px;margin-inline:auto}
+  /* écrans peu hauts : la lune rapetisse pour que « Chez vous… » reste au-dessus de la flèche rouge */
+  #p-coach > section:first-of-type .moon.pe-lune{max-width:max(170px,calc(100vh - 505px))!important}
+  #p-coach .ap-carte{display:flex;align-items:center;gap:40px;max-width:900px;margin-inline:auto}
+  #p-coach .ap-texte{flex:1 1 auto;min-width:0;text-align:left;display:grid;row-gap:18px;justify-items:start}
+  #p-coach .ap-texte > *{text-align:left!important;margin-left:0!important;margin-right:0!important}
+  #p-coach .ap-texte > :first-child{margin-top:0!important}
+  #p-coach .ap-texte > :last-child{margin-bottom:0!important}
 }
 @media (max-width:860px){
   #p-coach .ap-portrait{width:150px;max-width:150px!important;margin:0 auto 14px}
+  #p-coach .ap-texte{display:grid;row-gap:8px}
+  /* avant le script, la place du trait rouge sous le titre est déjà réservée : rien ne bouge ensuite */
+  #p-coach .ap-texte > [aria-level="1"]:not(:has(+ svg.brushline)){margin-bottom:18px!important}
 }
