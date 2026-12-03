@@ -1403,9 +1403,8 @@ html body main .page > section.sec.legal-sec:not(.z):not(.zz){padding-top:108px!
 @media (max-width:860px){html body main .page > section.sec.legal-sec:not(.z):not(.zz){padding-top:66px!important}}
 /* Téléphone : notes du crédit d'impôt lisibles (au moins 12,5 px), toujours plus petites que le prix */
 @media (max-width:860px){.hero-pro .h-txt>.offre-note{font-size:.78rem}#p-tarifs .tf-mentions{font-size:.78rem}}
-/* Accueil, « Qui vient chez vous » sans photo (en attendant la nouvelle) : texte centré, lignes courtes */
-#apropos > .wrap.narrow > .col-txt{max-width:46rem;margin-inline:auto;text-align:left}
-#apropos > .wrap.narrow > .col-txt > *{text-align:left}
+/* Accueil, « Qui vient chez vous » : la photo d’Ilyas change de fond avec le thème (or doux en clair, bleu nuit en sombre) */
+html.clair #apropos .ph-sombre,html:not(.clair) #apropos .ph-clair{display:none!important}
 /* Méthode : cinq exemples de bilans (Julien, Envol, ajouté le 28/11/2026) */
 @media (min-width:1001px){#p-methode .bil-g{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (min-width:861px) and (max-width:1000px){#p-methode .bil-g{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}}
