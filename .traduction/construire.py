@@ -104,6 +104,8 @@ def traduit_balise(m, page):
         elif tag == 'meta' and kl == 'content' and nom_meta == 'og:locale': nv = 'en_US'
         elif tag == 'meta' and kl == 'content' and nom_meta == 'og:locale:alternate': nv = 'fr_FR'
         elif kl == 'href' and val in LIENS: nv = LIENS[val]
+        elif kl == 'href' and val.split('?')[0] in SCRIPTS:
+            nv = SCRIPTS[val.split('?')[0]] + ('?' + val.split('?', 1)[1] if '?' in val else '')
         elif kl in ('href', 'content') and (val.startswith('/') or val.startswith(SITE)):
             nv = url_en(val)
         elif kl == 'src' and val.split('?')[0] in SCRIPTS:
