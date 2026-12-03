@@ -5,7 +5,7 @@
   // 1) Formulaires « Être appelé » : prénom, téléphone et le bouton ; le reste se déplie si l'on veut
   document.querySelectorAll("form.r-ici").forEach(function (f) {
     if (f.querySelector(".r-opt")) return;
-    var subs = [].filter.call(f.querySelectorAll(".r-sub"), function (p) { return /facultatif/i.test(p.textContent); });
+    var subs = [].filter.call(f.querySelectorAll(".r-sub"), function (p) { return /facultatif|optional/i.test(p.textContent); });
     if (!subs.length) return;
     var d = document.createElement("details");
     d.className = "r-opt";

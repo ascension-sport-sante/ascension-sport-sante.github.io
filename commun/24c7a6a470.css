@@ -598,10 +598,10 @@ html body #p-tarifs .tf-panier[data-f] #calc-go{background:linear-gradient(#336B
 html body #p-tarifs .tf-panier[data-f] #calc-go *{color:#fff!important}
 html body #p-tarifs .tf-panier[data-f] #calc-go::before,html body #p-tarifs .tf-panier[data-f] #calc-go::after{display:none!important}
 /* Accueil : chaque « Découvrir » aux couleurs de son parcours */
-#prestations .card-p[href*="activite-physique"]{--pc1:#357684;--pc2:#245A66;--pcg:rgba(53,118,132,.55)}
-#prestations .card-p[href*="remise-en-forme"]{--pc1:#C24D25;--pc2:#963817;--pcg:rgba(194,77,37,.55)}
-#prestations .card-p[href*="preparation-physique"]{--pc1:#6A4AA0;--pc2:#4A3078;--pcg:rgba(106,74,160,.55)}
-#prestations .card-p[href*="enfants"]{--pc1:#33793A;--pc2:#245A2A;--pcg:rgba(51,121,58,.55)}
+#prestations .card-p[aria-labelledby="cp-sante"]{--pc1:#357684;--pc2:#245A66;--pcg:rgba(53,118,132,.55)}
+#prestations .card-p[aria-labelledby="cp-forme"]{--pc1:#C24D25;--pc2:#963817;--pcg:rgba(194,77,37,.55)}
+#prestations .card-p[aria-labelledby="cp-envol"]{--pc1:#6A4AA0;--pc2:#4A3078;--pcg:rgba(106,74,160,.55)}
+#prestations .card-p[aria-labelledby="cp-enfants"]{--pc1:#33793A;--pc2:#245A2A;--pcg:rgba(51,121,58,.55)}
 html body #prestations .card-p .lien{background:linear-gradient(var(--pc1),var(--pc2))!important;border:0!important;color:#fff!important;text-shadow:none!important;box-shadow:0 10px 22px -12px var(--pcg)!important;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
 html body #prestations .card-p .lien *{color:#fff!important}
 @media (hover:hover){html body #prestations .card-p:hover .lien{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 14px 26px -12px var(--pcg)!important}}
@@ -1412,18 +1412,30 @@ html.clair :is(#apropos,#p-coach) .ph-sombre,html:not(.clair) :is(#apropos,#p-co
 
 /* Vitesse sur téléphone (03/12/2026) : le premier écran de Tarifs, Méthode et Qui suis-je ? a dès le départ
    la mise en page que le script lui donne (hauteur d'écran, contenu centré) : on l'affiche sans attendre le script.
-   Pages légales et questions : rien à ranger, affichées tout de suite aussi. */
+   Pages légales et questions : rien à ranger, affichées tout de suite aussi.
+   Pages Parcours (Éveil, Élan, Envol, Plume), ajouté le 03/12/2026 : sur téléphone le script n'y ajoute que le trait
+   sous le titre, dont la place est réservée plus bas : affichées tout de suite elles aussi.
+   Être appelé (#p-reserver), même jour : idem, et le formulaire en étapes (#rituel), que le script range dans sa fenêtre,
+   reste masqué tant qu'il est encore dans la page (sans script, toutes ses étapes sont déjà masquées). */
 @media (max-width:860px){
   .page:is(#p-tarifs,#p-methode,#p-coach) > section.p-hero:first-of-type{min-height:100vh;min-height:100svh;display:grid;align-content:center;padding-block:92px 28px}
   .page:is(#p-tarifs,#p-methode,#p-coach) > section.p-hero:first-of-type > :is(.wrap,.inner){width:100%;min-width:0}
-  html:not(.pe-ok) .page:is(#p-tarifs,#p-methode,#p-coach,#p-questions,#p-mentions,#p-confidentialite,#p-cgv) > section:first-of-type > :is(.wrap,.inner){visibility:visible!important;animation:none!important}
+  html:not(.pe-ok) .page:is(#p-tarifs,#p-methode,#p-coach,#p-questions,#p-mentions,#p-confidentialite,#p-cgv,#p-sante,#p-forme,#p-envol,#p-enfants,#p-reserver) > section:first-of-type > :is(.wrap,.inner){visibility:visible!important;animation:none!important}
+  #p-reserver > section:first-of-type #rituel{display:none}
+  /* le script marque le bloc coupé par le bas de l'écran ; la règle « plus poussé » (data-pe, plus haut) lui retirait
+     aussi son espace normal : on le lui rend, la page est alors la même avant et après le script */
+  #p-reserver > section:first-of-type .r-ici > details.r-opt[data-pe]{margin-top:4px!important}
+  #p-reserver > section:first-of-type .r-ici > .r-ici-n[data-pe]{margin-top:12px!important}
+  #p-reserver > section:first-of-type .r-ici .r-sub[data-pe]{margin-top:16px!important}
+  #p-reserver > section:first-of-type > .wrap > .r-legal[data-pe]{margin-top:-8px!important}
 }
 @media (max-width:700px){
   .page:is(#p-tarifs,#p-methode,#p-coach) > section.p-hero:first-of-type{padding-block:76px 20px}
 }
 /* … et la place du trait de pinceau sous le titre est réservée d'avance (le script l'ajoute ensuite à la même place) */
 @media (max-width:860px){
-  .page:is(#p-tarifs,#p-coach) > section:first-of-type :is(h1,[aria-level="1"]):not(:has(+ svg.brushline)){margin-bottom:24px}
+  .page:is(#p-tarifs,#p-coach,#p-sante,#p-forme,#p-envol,#p-enfants,#p-reserver) > section:first-of-type :is(h1,[aria-level="1"]):not(:has(+ svg.brushline)){margin-bottom:24px}
+  #p-reserver > section.p-hero.contact:first-of-type .txt > [aria-level="1"]:not(:has(+ svg.brushline)){margin-bottom:calc(.4rem + 24px)!important}
 }
 
 /* Qui suis-je ? : la photo d'Ilyas à côté de « Moi, c'est Ilyas » (PC : à gauche du texte ; téléphone : au-dessus du titre).
@@ -1446,3 +1458,18 @@ html.clair :is(#apropos,#p-coach) .ph-sombre,html:not(.clair) :is(#apropos,#p-co
   /* avant le script, la place du trait rouge sous le titre est déjà réservée : rien ne bouge ensuite */
   #p-coach .ap-texte > [aria-level="1"]:not(:has(+ svg.brushline)){margin-bottom:18px!important}
 }
+
+/* Sections déjà affichées à l'écran avant le script (sur téléphone : haut de Tarifs, Méthode, Qui suis-je ?, Questions,
+   pages légales, Parcours, Être appelé, et la section visible juste dessous ; jamais l'accueil) : le script les marque
+   .deja et ne rejoue pas leur apparition, sinon le texte visible disparaît puis revient en fondu, le titre est réécrit
+   et l'anneau de la lune redessiné (corrigé le 03/12/2026). */
+.js-anim .page > section.deja .rv{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important;animation:none!important}
+.js-anim .page > section.deja .moon .halo{-webkit-mask:none!important;mask:none!important}
+.js-anim .page > section.voie.in.deja .moon .halo{animation:turn 60s linear infinite}
+.js-anim .page > section.deja.methode .constel .c-med{opacity:1;transform:none;transition:transform .45s cubic-bezier(.3,1.4,.5,1),box-shadow .45s ease}
+.js-anim .page > section.deja.methode .constel .c-fil:not(.c-tri){stroke-dashoffset:0;transition:opacity .4s ease,stroke-width .4s ease,stroke .4s ease}
+.js-anim .page > section.deja.methode .constel .c-orbite{opacity:1;transition:none}
+.js-anim .page > section.deja.methode .constel .c-tri{opacity:.55;transition:none}
+.js-anim .page > section.deja.methode .constel .c-astre b{opacity:1;transition:color .4s ease}
+.js-anim .page > section.deja.methode .constel .c-sceau{opacity:1;transform:rotate(-6deg);transition:none}
+.js-anim .page > section.deja.methode .constel :is(.c-eau-g,.c-ondes){opacity:1;transition:none}
