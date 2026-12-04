@@ -95,8 +95,64 @@
   addEventListener("resize", ecran);
 })();
 
+/* Téléphone : « Être appelé » aux seuls moments où l'on décide : fin du quiz (les deux réponses reprises dans le formulaire), Tarifs
+   (sous les formules et leurs notes) et fin de Méthode et des quatre parcours. Jamais deux boutons d'appel à l'écran : la barre du bas
+   se cache quand l'un d'eux est visible. Même fenêtre « Être appelé » que le haut. */
+(function () {
+  if (!window.matchMedia || !matchMedia("(max-width:860px)").matches) return;
+  var T = { appel: "Request a call", etape: "Next step", texte: "I’ll call you back to answer your questions. The call commits you to nothing.", tel: "Prefer to call?", num: "+33 7 82 34 87 91", page: "/en/call-back/" };
+  var fenetre = !!document.querySelector("#rituel, .source-rituel");
+  function bouton(cls, modele) {
+    var a = document.createElement("a");
+    a.className = "btn" + (cls ? " " + cls : "");
+    a.href = fenetre ? "#contact" : T.page;
+    a.textContent = modele ? modele.textContent.trim() : T.appel;
+    if (modele) ["data-pour", "data-besoin"].forEach(function (k) { var v = modele.getAttribute(k); if (v != null) a.setAttribute(k, v); });
+    return a;
+  }
+  function bloc(modele) {
+    var d = document.createElement("div");
+    d.className = "tel-suite";
+    d.innerHTML = '<p class="tel-suite-e">' + T.etape + '</p><p class="tel-suite-p">' + T.texte + '</p>';
+    d.appendChild(bouton("", modele));
+    var p = document.createElement("p");
+    p.className = "tel-suite-tel";
+    p.innerHTML = T.tel + ' <a href="tel:+33782348791">' + T.num + '</a>';
+    d.appendChild(p);
+    return d;
+  }
+  // 1) Quiz : « Être appelé » sous « Découvrir … » ; pour qui et le besoin passent dans le formulaire (mêmes valeurs que les pages parcours)
+  var quiz = document.querySelector(".quiz"), act = quiz && quiz.querySelector(".q-act");
+  if (act && !act.querySelector(".q-appel")) {
+    var qa = bouton("ghost q-appel"), voir = act.querySelector(".q-voir");
+    act.insertBefore(qa, voir ? voir.nextSibling : act.firstChild);
+    var POUR = { moi: "0", enfant: "1", proche: "2" }, BESOIN = { eveil: "Prendre soin de sa santé", elan: "Être en forme", envol: "Être en forme" };
+    quiz.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.pour) {
+        qa.setAttribute("data-pour", POUR[b.dataset.pour] || "0");
+        if (b.dataset.pour === "enfant") qa.setAttribute("data-besoin", "Enfants et ados"); else qa.removeAttribute("data-besoin");
+      } else if (b.dataset.p && BESOIN[b.dataset.p]) qa.setAttribute("data-besoin", BESOIN[b.dataset.p]);
+    });
+  }
+  // 2) Tarifs : après les formules et leurs notes (l'astérisque reste juste sous les prix), avant le lien vers les questions
+  var faq = document.querySelector("#formules .tf-faq");
+  if (faq && !document.querySelector(".tel-suite")) faq.parentNode.insertBefore(bloc(), faq);
+  // 3) Fin de Méthode et des quatre parcours : « Prochaine étape », si la dernière partie n'a pas déjà de bouton
+  var page = document.querySelector("#p-sante, #p-forme, #p-envol, #p-enfants, #p-methode");
+  if (page && !document.querySelector(".tel-suite")) {
+    var L = [].filter.call(page.querySelectorAll("section"), function (s) { return !s.hidden && !s.parentElement.closest("section") && s.offsetHeight > 40; });
+    L.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+    var der = L[L.length - 1];
+    if (der && !der.querySelector('a.btn[href="#contact"], a.btn[href$="/etre-appele/"], a.btn[href$="/call-back/"]')) {
+      (der.querySelector(":scope > .wrap") || der).appendChild(bloc(document.querySelector('.p-hero .actions a.btn[href="#contact"]')));
+    }
+  }
+})();
+
 /* Téléphone : barre du bas « Appeler · Être appelé », toujours à portée de pouce. Elle se cache en haut de page (le bouton est déjà là),
-   sur le pied de page, sur un formulaire, pendant la saisie, et quand le menu ou la fenêtre « Être appelé » est ouvert (règles du CSS). */
+   dès qu'un autre bouton d'appel est à l'écran (jamais deux à la fois), sur le pied de page, sur un formulaire, pendant la saisie, et quand le menu ou la fenêtre « Être appelé » est ouvert (règles du CSS). */
 (function () {
   if (!window.matchMedia || !matchMedia("(max-width:860px)").matches) return;
   var R = document.documentElement;
@@ -112,7 +168,8 @@
     if (o) { e.preventDefault(); o.click(); }
   });
   var hero = document.querySelector("main .page.on > section, main .page > section, main section");
-  var cachent = [].slice.call(document.querySelectorAll("footer, main form"));
+  // (les zones invisibles posées sur les formules de Tarifs ne comptent pas : la barre reste pendant qu'on regarde les prix)
+  var cachent = [].slice.call(document.querySelectorAll('footer, main form, main a.btn[href="#contact"], main a.btn[href$="/etre-appele/"], main a.btn[href$="/call-back/"]')).filter(function (c) { return getComputedStyle(c).opacity !== "0"; });
   var heroVu = true, cacheVu = false, tape = false;
   function maj() {
     var on = !heroVu && !cacheVu && !tape;
