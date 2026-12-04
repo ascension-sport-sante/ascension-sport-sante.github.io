@@ -95,30 +95,164 @@
   addEventListener("resize", ecran);
 })();
 
-/* Téléphone : en fin de page, un seul lien vers la question suivante (pas de bouton d'appel en plus : la barre du bas suffit).
-   Fin d'un parcours → les tarifs ; fin de Méthode → le quiz de l'accueil, ouvert à l'arrivée. */
+/* Téléphone : l'accueil, les parcours et Méthode se terminent par « Comment ça se passe » puis le formulaire, directement dans la page
+   (le défilement mène jusqu'à lui, sans fenêtre ni bouton en plus). Sur l'accueil, toucher un parcours le déplie (« c'est moi »)
+   et le retient pour la demande. « Être appelé » (haut de l'accueil, barre du bas) descend en douceur jusqu'au formulaire.
+   La demande part par le même chemin que la fenêtre « Être appelé » (mêmes vérifications, même envoi, même confirmation). */
 (function () {
   if (!window.matchMedia || !matchMedia("(max-width:860px)").matches) return;
-  var T = { prix: ["How much does it cost? See the prices", "/en/pricing/"], quiz: ["Which program is right for me? Two questions to find it", "/en/#trouver"] };
-  // Arrivée sur l'accueil par le lien du quiz : le quiz est déjà ouvert
+  // Arrivée sur l'accueil par un lien vers le quiz : le quiz est déjà ouvert
   if (location.hash === "#trouver") {
     var qb = document.getElementById("quiz-bloc"), qo = document.querySelector('.quiz-ouvre button[aria-controls="quiz-bloc"]');
     if (qb && qb.hidden) { qb.hidden = false; if (qo) qo.setAttribute("aria-expanded", "true"); }
   }
-  var lien = document.querySelector("#p-sante, #p-forme, #p-envol, #p-enfants") ? T.prix : document.querySelector("#p-methode") ? T.quiz : null;
-  if (!lien || document.querySelector(".tel-suivant")) return;
-  var page = document.querySelector("main .page") || document.querySelector("main");
+  var T = {"sur": "The process", "titre": "How it works", "etapes": [["I’ll call you back", "To answer your questions and set up the first session, at your home.", ""], ["The first session, at your home", "It lasts 1 hour, including a 20-minute assessment at the start (Aube): your health, your goals, then simple tests. They give your starting point.", "<strong>1<sup>st</sup> session: €38</strong> · that is <span class=\"pv\">€19 for you</span> after tax credit* · satisfaction or your money back"], ["Your sessions", "Progressive, adapted to how you feel that day. The tests are repeated regularly: you see your progress in figures.", ""]], "note": "* 50% French tax credit for home services, conditions apply (article 199 sexdecies of the French General Tax Code), for French tax residents. Satisfaction or your money back: just let me know within 7 days of the first session.", "form": "Request a call", "lead": "Your first name and number are enough.", "prenom": "First name", "tel": "Phone", "go": "Request a call", "rassure": "I call you back myself. The call commits you to nothing. Your details are only used to call you back. <a href=\"/en/privacy/\">Privacy</a>", "appel": "Prefer to call?", "num": "+33 7 82 34 87 91", "choix": "Chosen program: ", "lire": "Read all about ", "envoye": "<strong>Request sent.</strong> I’ll call you back to schedule the assessment at your home. Your details are only used to call you back.", "errPrenom": "Please enter your first name.", "errVide": "Please enter your phone number.", "errCourt": "A digit is missing: a French number has 10 digits (for another country, start with +).", "errLong": "One digit too many: a French number has 10 digits (for another country, start with +).", "errInvalide": "This number doesn’t seem valid. Please check it.", "page": "/en/call-back/", "P": {"/en/adapted-physical-activity-at-home/": ["I help people who are starting from far to move again, at home, at their own pace and safely.", "Trained in adapted physical activity, <strong>I build each session around your health</strong> and how you feel that day, without rushing you.", 0, "Prendre soin de sa santé"], "/en/get-fit-at-home/": ["I help people who want to get back into exercise to keep it up over time, at home, with no gym and nobody watching.", "Energy, stamina, flexibility, posture, sleep: <strong>the program starts from you</strong>, at any age.", 0, "Être en forme"], "/en/athletic-training-at-home/": ["I help people who want to train harder to go further, at home, with a precise plan and measured progress.", "We work on <strong>strength, power, explosiveness and endurance</strong> according to your profile, step by step.", 0, "Être en forme"], "/en/children-and-teens/": ["I help children and teenagers develop a taste for sport and confidence in themselves, through play, at your home.", "Plume adapts to their goal: starting again gently, getting back in shape or progressing in their sport.", 1, "Enfants et ados"]}}, SVG = "<svg class=\"ic-tel\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.6 3.5l2.7.5 1.3 4.1-2 1.6a12.5 12.5 0 0 0 5.7 5.7l1.6-2 4.1 1.3.5 2.7c.1 1-.6 1.8-1.6 1.9C11.2 19.7 4.3 12.8 4.7 5.1c.1-1 .9-1.7 1.9-1.6z\"/></svg>";
+  var accueil = document.getElementById("p-accueil");
+  var voie = document.querySelector("#p-sante, #p-forme, #p-envol, #p-enfants");
+  var page = accueil || voie || document.getElementById("p-methode");
+  if (!page || document.querySelector(".tel-fin")) return;
+  var R = document.documentElement, choix = { pour: null, besoin: "" };
+  function doux() { return !(R.classList.contains("confort") || matchMedia("(prefers-reduced-motion: reduce)").matches); }
+
+  // 1) La fin de page : les trois étapes, le formulaire, la note du crédit d'impôt
   var L = [].filter.call(page.querySelectorAll("section"), function (s) { return !s.hidden && !s.parentElement.closest("section") && s.offsetHeight > 40; });
   L.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
   var der = L[L.length - 1];
   if (!der) return;
-  var p = document.createElement("p");
-  p.className = "tel-suivant";
-  var a = document.createElement("a");
-  a.href = lien[1];
-  a.textContent = lien[0];
-  p.appendChild(a);
-  (der.querySelector(":scope > .wrap") || der).appendChild(p);
+  var sec = document.createElement("section");
+  sec.className = "sec pro-sec tel-fin";
+  sec.id = "tel-fin";
+  sec.setAttribute("aria-labelledby", "tf-t");
+  sec.innerHTML = '<div class="wrap"><div class="sec-head"><p class="eyebrow">' + T.sur + '</p><h2 id="tf-t">' + T.titre + "</h2></div>" +
+    '<ol class="tf-etapes">' + T.etapes.map(function (e, i) {
+      return '<li><span class="tf-n" aria-hidden="true">' + (i + 1) + "</span><div><h3>" + e[0] + "</h3><p>" + e[1] + "</p>" + (e[2] ? '<p class="tf-prix">' + e[2] + "</p>" : "") + "</div></li>";
+    }).join("") + "</ol>" +
+    '<form class="tf-form" novalidate aria-label="' + T.form + '">' +
+    '<p class="tf-choix" hidden></p><p class="tf-lead">' + T.lead + "</p>" +
+    '<div class="r-grid r-grid2"><label class="r-field"><span>' + T.prenom + '</span><input name="fin-prenom" autocomplete="given-name" aria-describedby="tf-e1"><small class="r-err-c" id="tf-e1" role="alert" hidden></small></label>' +
+    '<label class="r-field"><span>' + T.tel + '</span><input name="fin-tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="tf-e2"><small class="r-err-c" id="tf-e2" role="alert" hidden></small></label></div>' +
+    '<button type="submit" class="btn r-ici-go">' + T.go + '</button><p class="tf-ok" role="status" hidden></p>' +
+    '<p class="r-ici-n">' + T.rassure + "</p>" +
+    '<div class="r-appel"><span>' + T.appel + '</span><a class="tel-btn" href="tel:+33782348791">' + SVG + "<b>" + T.num + "</b></a></div></form>" +
+    '<p class="tf-note">' + T.note + "</p></div>";
+  der.parentNode.insertBefore(sec, der.nextSibling);
+  var f = sec.querySelector("form"), pr = f.elements["fin-prenom"], tl = f.elements["fin-tel"], ok = f.querySelector(".tf-ok"), vu = f.querySelector(".tf-choix");
+
+  function retenir(nom, pour, besoin) {
+    choix.pour = pour; choix.besoin = besoin || "";
+    vu.textContent = nom ? T.choix + nom : "";
+    vu.hidden = !nom;
+  }
+  // Page d'un parcours : la demande porte déjà sur ce parcours (mêmes valeurs que son bouton du haut)
+  var b0 = voie && voie.querySelector('a.btn[href="#contact"][data-pour]');
+  if (b0) retenir("", +b0.getAttribute("data-pour"), b0.getAttribute("data-besoin"));
+
+  // 2) Accueil : toucher un parcours le déplie (deux phrases de sa page et un lien pour tout lire) et le retient
+  var cartes = [];
+  if (accueil) [].forEach.call(accueil.querySelectorAll("#prestations .card-p"), function (c, i) {
+    var d = T.P[c.pathname];
+    if (!d) return;
+    var nom = (c.querySelector("h3") || {}).textContent || "";
+    var p = document.createElement("div");
+    p.className = "cp-plus";
+    p.id = "cp-plus-" + i;
+    p.hidden = true;
+    p.innerHTML = "<p>" + d[0] + "</p><p>" + d[1] + '</p><a class="cp-lire" href="' + c.getAttribute("href") + '">' + T.lire + nom + "</a>";
+    c.parentNode.insertBefore(p, c.nextSibling);
+    c.setAttribute("role", "button");
+    c.setAttribute("aria-expanded", "false");
+    c.setAttribute("aria-controls", p.id);
+    c.ascFin = { nom: nom, pour: d[2], besoin: d[3], plus: p };
+    cartes.push(c);
+    c.addEventListener("keydown", function (e) { if (e.key === " " && matchMedia("(max-width:860px)").matches) { e.preventDefault(); basculer(c); } });
+  });
+  function basculer(c) {
+    var ouvrir = c.getAttribute("aria-expanded") !== "true", avant = c.getBoundingClientRect().top;
+    cartes.forEach(function (x) {
+      var on = ouvrir && x === c;
+      x.setAttribute("aria-expanded", on ? "true" : "false");
+      x.ascFin.plus.hidden = !on;
+    });
+    // la carte touchée reste sous le doigt, même quand une autre se replie au-dessus
+    var dy = c.getBoundingClientRect().top - avant;
+    if (Math.abs(dy) > 1) scrollTo({ top: scrollY + dy, behavior: "instant" });
+    if (ouvrir) retenir(c.ascFin.nom, c.ascFin.pour, c.ascFin.besoin); else retenir("", null, "");
+  }
+
+  // 3) « Être appelé » : on descend en douceur jusqu'au formulaire, le curseur dans « Prénom »
+  function versFin() {
+    var tete = document.querySelector("header.top"), hd = tete ? Math.max(0, tete.getBoundingClientRect().bottom) : 56;
+    var y = scrollY + f.getBoundingClientRect().top - hd - 16, d = doux(), fait = false;
+    scrollTo({ top: Math.max(0, y), behavior: d ? "smooth" : "instant" });
+    function arrive() {
+      if (fait) return;
+      fait = true;
+      removeEventListener("scrollend", arrive);
+      try { pr.focus({ preventScroll: true }); } catch (x) { pr.focus(); }
+    }
+    if (d && "onscrollend" in window) { addEventListener("scrollend", arrive); setTimeout(arrive, 1600); } else setTimeout(arrive, d ? 900 : 30);
+  }
+  window.ascVersFin = versFin;
+  addEventListener("click", function (e) {
+    // (tablette tournée en paysage : la version PC reprend la main, les cartes redeviennent des liens)
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !e.target.closest || !matchMedia("(max-width:860px)").matches) return;
+    var c = e.target.closest("#prestations .card-p[aria-expanded]");
+    if (c) { e.preventDefault(); e.stopPropagation(); basculer(c); return; }
+    var b = e.target.closest('main a.btn[href="#contact"]');
+    if (!b || b.closest(".r-modal, .at")) return;
+    e.preventDefault(); e.stopPropagation();
+    var dp = b.getAttribute("data-pour");
+    if (dp !== null && dp !== "") retenir(vu.hidden ? "" : vu.textContent.slice(T.choix.length), +dp, b.getAttribute("data-besoin"));
+    versFin();
+  }, true);
+
+  // 4) Envoi : les mêmes vérifications que la fenêtre, puis la demande part par la fenêtre « Être appelé »
+  function erreur(champ, msg) {
+    [pr, tl].forEach(function (x) {
+      var m = document.getElementById(x.getAttribute("aria-describedby")), lui = x === champ;
+      x.setAttribute("aria-invalid", lui ? "true" : "false");
+      m.textContent = lui ? msg : "";
+      m.hidden = !lui;
+    });
+    if (champ) champ.focus();
+  }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    ok.hidden = true;
+    if (!pr.value.trim()) { erreur(pr, T.errPrenom); return; }
+    var tn = tl.value.trim().replace(/[\s.\-()\/]/g, "").replace(/^00/, "+"), tc = tn.replace(/\D/g, "");
+    if (!(/^0[1-9]\d{8}$/.test(tn) || /^\+33[1-9]\d{8}$/.test(tn) || /^\+(?!33)\d{8,15}$/.test(tn))) {
+      var court = /^\+33/.test(tn) ? tc.length < 11 : /^\+/.test(tn) ? tc.length < 8 : tc.length < 10,
+        long = /^\+33/.test(tn) ? tc.length > 11 : !/^\+/.test(tn) && tc.length > 10;
+      erreur(tl, !tc ? T.errVide : court ? T.errCourt : long ? T.errLong : T.errInvalide);
+      return;
+    }
+    erreur(null);
+    var F = document.getElementById("rituel");
+    if (!F || !window.ascRappel) { location.href = T.page; return; }
+    F.elements.prenom.value = pr.value.trim();
+    F.elements.tel.value = tl.value.trim();
+    if (F.elements.formule) F.elements.formule.value = "";
+    var fo = F.querySelector(".r-formule");
+    if (fo) { fo.hidden = true; fo.innerHTML = ""; }
+    if (choix.pour !== null) {
+      var r = F.querySelectorAll("input[name=pour]")[choix.pour], r2 = r && F.querySelector('.r-pour input[value="' + r.value + '"]');
+      if (r2 || r) { (r2 || r).checked = true; (r2 || r).dispatchEvent(new Event("change", { bubbles: true })); }
+    }
+    if (F.elements.besoin) F.elements.besoin.setAttribute("data-page", choix.besoin || "");
+    window.ascRappel();
+    setTimeout(function () { F.requestSubmit ? F.requestSubmit() : F.querySelector(".r-go").click(); }, 60);
+    // Demande partie (la lanterne s'affiche) : le formulaire de la page se vide et le dit
+    var t0 = Date.now();
+    (function voir() {
+      var lt = document.querySelector(".lt");
+      if (lt) {
+        if (!lt.querySelector(".lt-copie")) { pr.value = ""; tl.value = ""; ok.innerHTML = T.envoye; ok.hidden = false; }
+        return;
+      }
+      if (Date.now() - t0 < 30000) setTimeout(voir, 300);
+    })();
+  });
 })();
 
 /* Téléphone : barre du bas « Appeler · Être appelé », toujours à portée de pouce. Elle se cache en haut de page (le bouton est déjà là),
@@ -132,8 +266,9 @@
   bar.setAttribute("aria-label", "Quick contact");
   bar.innerHTML = '<a class="bb-tel" href="tel:+33782348791"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a><a class="bb-cta" href="/en/call-back/">Request a call</a>';
   document.body.appendChild(bar);
-  // « Être appelé » ouvre la même petite fenêtre que le bouton du haut ; sans elle, le lien mène à la page
+  // « Être appelé » descend jusqu'au formulaire de la page s'il y en a un ; sinon il ouvre la même petite fenêtre que le bouton du haut ; sans elle, le lien mène à la page
   bar.querySelector(".bb-cta").addEventListener("click", function (e) {
+    if (window.ascVersFin) { e.preventDefault(); window.ascVersFin(); return; }
     var o = document.querySelector(".nv-cta");
     if (o) { e.preventDefault(); o.click(); }
   });
