@@ -634,6 +634,94 @@
   [
    "\"/site.webmanifest\"",
    "\"/site-en.webmanifest\""
+  ],
+  [
+   "\"sur\": \"Le déroulé\"",
+   "\"sur\": \"The process\""
+  ],
+  [
+   "\"titre\": \"Comment ça se passe\"",
+   "\"titre\": \"How it works\""
+  ],
+  [
+   "\"etapes\": [[\"Je vous rappelle\", \"Pour répondre à vos questions et fixer la première séance, chez vous.\", \"\"], [\"La première séance, chez vous\", \"Elle dure 1 h.\", \"<strong>1<sup>re</sup> séance : 38€</strong> · soit <span class=\\\"pv\\\">19€ pour vous</span> après crédit d’impôt* · satisfait ou remboursé\"], [\"Vos séances\", \"Progressives, adaptées à votre forme du jour. Les tests sont refaits régulièrement : vous voyez vos progrès en chiffres.\", \"\"]]",
+   "\"etapes\": [[\"I’ll call you back\", \"To answer your questions and set up the first session, at your home.\", \"\"], [\"The first session, at your home\", \"It lasts 1 hour.\", \"<strong>1<sup>st</sup> session: €38</strong> · that is <span class=\\\"pv\\\">€19 for you</span> after tax credit* · satisfaction or your money back\"], [\"Your sessions\", \"Progressive, adapted to how you feel that day. The tests are repeated regularly: you see your progress in figures.\", \"\"]]"
+  ],
+  [
+   "\"note\": \"* Crédit d’impôt de 50&nbsp;% des services à la personne, sous conditions (article 199 sexdecies du code général des impôts). Satisfait ou remboursé : à me signaler dans les 7 jours qui suivent la première séance.\"",
+   "\"note\": \"* 50% French tax credit for home services, conditions apply (article 199 sexdecies of the French General Tax Code), for French tax residents. Satisfaction or your money back: just let me know within 7 days of the first session.\""
+  ],
+  [
+   "\"form\": \"Être appelé\"",
+   "\"form\": \"Request a call\""
+  ],
+  [
+   "\"lead\": \"Votre prénom et votre numéro suffisent.\"",
+   "\"lead\": \"Your first name and number are enough.\""
+  ],
+  [
+   "\"prenom\": \"Prénom\"",
+   "\"prenom\": \"First name\""
+  ],
+  [
+   "\"tel\": \"Téléphone\"",
+   "\"tel\": \"Phone\""
+  ],
+  [
+   "\"go\": \"Être appelé\"",
+   "\"go\": \"Request a call\""
+  ],
+  [
+   "\"rassure\": \"Je vous rappelle moi-même. L’appel ne vous engage à rien. Vos coordonnées servent uniquement à vous rappeler. <a href=\\\"/confidentialite/\\\">Confidentialité</a>\"",
+   "\"rassure\": \"I call you back myself. The call commits you to nothing. Your details are only used to call you back. <a href=\\\"/en/privacy/\\\">Privacy</a>\""
+  ],
+  [
+   "\"appel\": \"Vous préférez appeler ?\"",
+   "\"appel\": \"Prefer to call?\""
+  ],
+  [
+   "\"num\": \"07 82 34 87 91\"",
+   "\"num\": \"+33 7 82 34 87 91\""
+  ],
+  [
+   "\"choix\": \"Parcours choisi : \"",
+   "\"choix\": \"Chosen program: \""
+  ],
+  [
+   "\"lire\": \"Tout lire sur \"",
+   "\"lire\": \"Read all about \""
+  ],
+  [
+   "\"envoye\": \"<strong>Demande envoyée.</strong> Je vous rappelle pour fixer le bilan chez vous. Vos coordonnées servent uniquement à vous rappeler.\"",
+   "\"envoye\": \"<strong>Request sent.</strong> I’ll call you back to schedule the assessment at your home. Your details are only used to call you back.\""
+  ],
+  [
+   "\"errPrenom\": \"Indiquez votre prénom.\"",
+   "\"errPrenom\": \"Please enter your first name.\""
+  ],
+  [
+   "\"errVide\": \"Indiquez votre numéro de téléphone.\"",
+   "\"errVide\": \"Please enter your phone number.\""
+  ],
+  [
+   "\"errCourt\": \"Il manque un chiffre : un numéro compte 10 chiffres.\"",
+   "\"errCourt\": \"A digit is missing: a French number has 10 digits (for another country, start with +).\""
+  ],
+  [
+   "\"errLong\": \"Il y a un chiffre de trop : un numéro compte 10 chiffres.\"",
+   "\"errLong\": \"One digit too many: a French number has 10 digits (for another country, start with +).\""
+  ],
+  [
+   "\"errInvalide\": \"Ce numéro ne semble pas valide. Vérifiez-le.\"",
+   "\"errInvalide\": \"This number doesn’t seem valid. Please check it.\""
+  ],
+  [
+   "\"page\": \"/etre-appele/\"",
+   "\"page\": \"/en/call-back/\""
+  ],
+  [
+   "\"P\": {\"/activite-physique-adaptee-domicile/\": [\"J’aide celles et ceux qui repartent de loin à bouger de nouveau, chez eux, à leur rythme et en sécurité.\", \"Formé à l’activité physique adaptée, <strong>je construis chaque séance à partir de votre santé</strong> et de votre forme du jour, sans vous brusquer.\", 0, \"Prendre soin de sa santé\"], \"/remise-en-forme-domicile/\": [\"J’aide celles et ceux qui veulent se remettre au sport à tenir dans la durée, chez eux, sans salle de sport et sans le regard des autres.\", \"Énergie, endurance, souplesse, posture, sommeil : <strong>le programme part de vous</strong>, à tout âge.\", 0, \"Être en forme\"], \"/preparation-physique-domicile/\": [\"J’aide celles et ceux qui veulent s’entraîner plus intensément à aller plus loin, chez eux, avec un plan précis et des progrès mesurés.\", \"On travaille <strong>la force, la puissance, l’explosivité et l’endurance</strong> selon votre profil, pas à pas.\", 0, \"Être en forme\"], \"/coach-sportif-enfants/\": [\"J’aide les enfants et les ados à prendre goût au sport et confiance en eux, par le jeu, chez vous.\", \"Plume s’adapte à son objectif : reprendre en douceur, se remettre en forme ou progresser dans son sport.\", 1, \"Enfants et ados\"]}",
+   "\"P\": {\"/en/adapted-physical-activity-at-home/\": [\"I help people who are starting from far to move again, at home, at their own pace and safely.\", \"Trained in adapted physical activity, <strong>I build each session around your health</strong> and how you feel that day, without rushing you.\", 0, \"Prendre soin de sa santé\"], \"/en/get-fit-at-home/\": [\"I help people who want to get back into exercise to keep it up over time, at home, with no gym and nobody watching.\", \"Energy, stamina, flexibility, posture, sleep: <strong>the program starts from you</strong>, at any age.\", 0, \"Être en forme\"], \"/en/athletic-training-at-home/\": [\"I help people who want to train harder to go further, at home, with a precise plan and measured progress.\", \"We work on <strong>strength, power, explosiveness and endurance</strong> according to your profile, step by step.\", 0, \"Être en forme\"], \"/en/children-and-teens/\": [\"I help children and teenagers develop a taste for sport and confidence in themselves, through play, at your home.\", \"Plume adapts to their goal: starting again gently, getting back in shape or progressing in their sport.\", 1, \"Enfants et ados\"]}"
   ]
  ],
  "/commun/736ce84444.js": [
