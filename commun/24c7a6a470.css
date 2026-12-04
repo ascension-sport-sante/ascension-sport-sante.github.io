@@ -1615,3 +1615,77 @@ html[lang=en]:not(.confort) .tf3 #lc-eclipse .lune-p span{max-width:6.3em}
 html.clair.illus:not(.besoin) body::before,html.nogl body:after,html:not(.fond):not(.nogl):not(.gl-on) body:after,.fondvid,.bes-fond,.lucioles,.voile,.grain{bottom:auto!important;height:100vh!important;height:100lvh!important}
 html.nogl body{background-size:100% max(100%,100vh)!important;background-size:100% max(100%,100lvh)!important}
 }
+
+/* Téléphone : disposition pensée pour le pouce. En haut la plume, Ascension et Menu ; en bas une barre « Appeler · Être appelé »
+   (créée par telephone.js) ; sections à la taille de leur contenu, texte aligné à gauche ; parcours, exemples de bilans et principes
+   en listes à toucher au lieu de rangées à faire glisser ; pied de page sans doublons. Rien ne change au-dessus de 860 px. */
+@media (max-width:860px){
+/* 1. En-tête : plume, Ascension, Menu */
+html:root .top .nv-tel,html:root .top .nv-cta,html:root:root header.top .wrap > .nv-tel,html:root:root header.top .wrap > .nv-cta{display:none!important}
+html:root:not(.confort) .top .brand>span:not(.mini){display:flex!important;opacity:1!important;visibility:visible!important}
+html:root header.top .wrap > .nv-menu-btn{margin-left:auto!important}
+/* 2. Sections à la taille de leur contenu, rythme régulier */
+html:root body main .page > section.sec:not(:first-of-type):not([hidden]),
+html:root body #p-coach > section.ap-sec,html:root body #p-methode > section.m-sec{min-height:0!important;padding-top:40px!important;padding-bottom:40px!important;align-content:start!important}
+/* 3. Titres de section alignés à gauche, comme le texte */
+html:root main .page > section:not(:first-of-type) .sec-head{text-align:left!important;justify-items:start!important;align-items:flex-start!important;margin-inline:0!important}
+html:root main .page > section:not(:first-of-type) .sec-head :is(h2,p){text-align:left!important;margin-inline:0!important}
+/* 4. Parcours : liste tactile, nom · explication sur une ligne, flèche à droite */
+html:root #prestations .card-p{grid-template-columns:52px auto minmax(0,1fr) 14px!important;grid-template-areas:"i t g c" "i d d c"!important;column-gap:10px!important;row-gap:3px!important;padding:14px 2px!important;margin:0!important;border:0!important;border-bottom:1px solid rgba(176,138,60,.32)!important;border-radius:0!important;background:none!important;box-shadow:none!important;min-height:76px}
+html:root #prestations .card-p:first-child{border-top:1px solid rgba(176,138,60,.32)!important}
+html:root #prestations .card-p .vgx{grid-area:i!important;width:52px!important;height:52px!important;margin:0!important}
+html:root #prestations .card-p h3{grid-area:t!important;justify-self:start!important;text-align:left!important;margin:0!important;font-size:1.25rem!important;line-height:1.2!important}
+html:root #prestations .card-p .cp-tag{grid-area:g!important;justify-self:start!important;text-align:left!important;margin:0!important;font-size:.95rem!important;line-height:1.25!important;max-width:100%;white-space:normal}
+html:root #prestations .card-p .cp-tag::before{content:"· ";opacity:.7}
+html:root #prestations .card-p > p:not(.cp-tag){grid-area:d!important;justify-self:start!important;text-align:left!important;margin:0!important;font-size:.98rem!important;line-height:1.4!important}
+html:root #prestations .card-p .lien{display:none!important}
+html:root #prestations .card-p::after{content:"";grid-area:c;width:9px;height:9px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);opacity:.5;justify-self:end}
+html:root #prestations .cards3.cards4{display:block!important;gap:0!important}
+/* 7. Méthode : exemples de bilans et 7 principes en listes verticales (seule la frise des étapes se fait glisser) */
+html:root #p-methode .bil-g{display:block!important;overflow:visible!important;scroll-snap-type:none!important;padding:0!important;margin-inline:0!important}
+html:root #p-methode .bil-c{display:grid!important;grid-template-columns:64px minmax(0,1fr) 14px;grid-template-areas:"i t c" "i v c";column-gap:12px;row-gap:2px;align-items:center;width:100%!important;flex:none!important;max-width:none!important;min-height:78px;height:auto!important;padding:12px 2px!important;margin:0!important;border:0!important;border-bottom:1px solid rgba(176,138,60,.32)!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:left!important;color:inherit}
+html:root #p-methode .bil-c:first-child{border-top:1px solid rgba(176,138,60,.32)!important}
+html:root #p-methode .bil-c img{grid-area:i;width:64px!important;height:52px!important;object-fit:cover;object-position:50% 0;border-radius:8px;margin:0!important;box-shadow:0 0 0 1px rgba(176,138,60,.35)}
+html:root #p-methode .bil-c .bil-t{grid-area:t;display:block!important;width:auto!important;padding:0!important;margin:0!important;text-align:left!important;background:none!important}
+html:root #p-methode .bil-c .bil-t b{display:inline!important;font-size:1.12rem!important}
+html:root #p-methode .bil-c .bil-t small{display:inline!important;font-size:.92rem!important;margin:0 0 0 6px!important}
+html:root #p-methode .bil-c .bil-t small::before{content:"· ";opacity:.7}
+html:root #p-methode .bil-c .bil-v{grid-area:v;justify-self:start;width:auto!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:.95rem!important;text-align:left!important}
+html:root #p-methode .bil-c::after{content:"";grid-area:c;width:9px;height:9px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);opacity:.5;justify-self:end}
+html:root #p-methode .bil-n::after,html:root #p-methode .m-code::after{content:none!important;display:none!important}
+html:root #p-methode .scrolls{display:block!important;overflow:visible!important;scroll-snap-type:none!important;max-height:none!important;padding:0!important;margin-inline:0!important;-webkit-mask:none!important;mask:none!important}
+html:root #p-methode .scrolls .scroll{display:grid!important;grid-template-columns:44px minmax(0,1fr);grid-template-areas:"k t" "k p";column-gap:12px;row-gap:2px;align-items:center;width:100%!important;flex:none!important;max-width:none!important;min-height:0!important;height:auto!important;padding:12px 2px!important;margin:0!important;border:0!important;border-bottom:1px solid rgba(176,138,60,.32)!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:left!important;transform:none!important;opacity:1!important}
+html:root #p-methode .scrolls .scroll:first-child{border-top:1px solid rgba(176,138,60,.32)!important}
+html:root #p-methode .scrolls .scroll .k{grid-area:k;margin:0!important}
+html:root #p-methode .scrolls .scroll h3{grid-area:t;justify-self:start!important;margin:0!important;text-align:left!important}
+html:root #p-methode .scrolls .scroll p{grid-area:p;justify-self:start!important;margin:0!important;text-align:left!important}
+html:root #p-methode .m-code .depli{display:none!important}
+/* 5. Pied de page compact : sans les doublons du menu et de la barre du bas */
+html:root footer.pied{padding-top:28px!important;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}
+html:root footer.pied .pied-g{gap:0!important;row-gap:0!important}
+html:root footer.pied .pied-a{margin-bottom:10px!important}
+html:root footer.pied nav h3{min-height:48px!important;margin:0!important;padding-bottom:0!important;display:flex!important;align-items:center}
+html:root footer.pied .pied-c h3{display:none!important}
+html:root footer.pied .pied-a p{font-size:.92rem!important;line-height:1.4!important;margin-top:2px!important}
+html:root footer.pied .pied-c{margin-top:14px!important;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+html:root footer.pied .pied-c h3{flex-basis:100%;margin:0!important}
+html:root footer.pied .pied-c > a[href*="appele"],html:root footer.pied .pied-c > a[href*="call"],html:root footer.pied #confort,html:root footer.pied .theme-alt{display:none!important}
+html:root footer.pied .pied-l{display:grid!important;grid-template-columns:1fr 1fr;gap:0 14px;padding-top:12px!important;margin-top:16px!important}
+html:root footer.pied .pied-l > span{grid-column:1/-1;min-height:0!important;font-size:.82rem!important;line-height:1.5!important;opacity:.85}
+html:root footer.pied .pied-l > a{min-height:44px!important;display:flex!important;align-items:center}
+/* 6. Barre du bas : appeler ou être appelé, sous le pouce */
+.barre-bas{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(244,239,229,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(176,138,60,.38);box-shadow:0 -10px 26px -18px rgba(40,24,6,.45);transform:translateY(110%);transition:transform .22s ease-out;visibility:hidden}
+.barre-bas.on{transform:none;visibility:visible}
+.barre-bas a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border-radius:12px;font:600 1rem/1.1 Manrope,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.barre-bas .bb-tel{color:#8E1A12;background:rgba(255,250,240,.9);border:1px solid rgba(158,27,20,.55)}
+.barre-bas .bb-tel svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.barre-bas .bb-cta{color:#fff;font-weight:700;background:linear-gradient(#336B5B,#22473D);border:1px solid #E4C27A;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 20px -10px rgba(40,24,6,.5)}
+.barre-bas a:focus-visible{outline:3px solid #C9A55C;outline-offset:2px}
+html:not(.clair) .barre-bas{background:rgba(12,18,34,.93);border-top-color:rgba(201,165,92,.35)}
+html:not(.clair) .barre-bas .bb-tel{color:#F0D9A0;background:rgba(255,255,255,.05);border-color:rgba(201,165,92,.55)}
+html:is(.r-ouvert,.som-ouvert,.rp-ouvert) .barre-bas{transform:translateY(110%);visibility:hidden}
+/* la flèche « voir la suite » passe au-dessus de la barre */
+html:root.bb-vue .suite-fleche{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (prefers-reduced-motion:reduce){.barre-bas{transition:none}}
+@media (min-width:861px){.barre-bas{display:none}}

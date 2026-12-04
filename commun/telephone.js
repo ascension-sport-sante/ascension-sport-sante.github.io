@@ -94,3 +94,51 @@
   ecran();
   addEventListener("resize", ecran);
 })();
+
+/* Téléphone : barre du bas « Appeler · Être appelé », toujours à portée de pouce. Elle se cache en haut de page (le bouton est déjà là),
+   sur le pied de page, sur un formulaire, pendant la saisie, et quand le menu ou la fenêtre « Être appelé » est ouvert (règles du CSS). */
+(function () {
+  if (!window.matchMedia || !matchMedia("(max-width:860px)").matches) return;
+  var R = document.documentElement;
+  var bar = document.createElement("div");
+  bar.className = "barre-bas";
+  bar.setAttribute("role", "region");
+  bar.setAttribute("aria-label", "Contact rapide");
+  bar.innerHTML = '<a class="bb-tel" href="tel:+33782348791"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Appeler</span></a><a class="bb-cta" href="/etre-appele/">Être appelé</a>';
+  document.body.appendChild(bar);
+  // « Être appelé » ouvre la même petite fenêtre que le bouton du haut ; sans elle, le lien mène à la page
+  bar.querySelector(".bb-cta").addEventListener("click", function (e) {
+    var o = document.querySelector(".nv-cta");
+    if (o) { e.preventDefault(); o.click(); }
+  });
+  var hero = document.querySelector("main .page.on > section, main .page > section, main section");
+  var cachent = [].slice.call(document.querySelectorAll("footer, main form"));
+  var heroVu = true, cacheVu = false, tape = false;
+  function maj() {
+    var on = !heroVu && !cacheVu && !tape;
+    bar.classList.toggle("on", on);
+    R.classList.toggle("bb-vue", on);
+  }
+  // Haut de page : barre cachée tant que le premier écran est encore bien visible (même quand la première partie est très longue)
+  var raf = 0;
+  function haut() {
+    raf = 0;
+    var h = innerHeight, v = !!hero && scrollY < h * 0.65 && hero.getBoundingClientRect().bottom > h * 0.35;
+    if (v !== heroVu) { heroVu = v; maj(); }
+  }
+  function plusTard() { if (!raf) raf = requestAnimationFrame(haut); }
+  addEventListener("scroll", plusTard, { passive: true });
+  addEventListener("resize", plusTard);
+  haut();
+  if ("IntersectionObserver" in window) {
+    var vus = new Set();
+    var io = new IntersectionObserver(function (E) {
+      E.forEach(function (x) { if (x.isIntersecting) vus.add(x.target); else vus.delete(x.target); });
+      cacheVu = vus.size > 0; maj();
+    });
+    cachent.forEach(function (c) { io.observe(c); });
+  }
+  document.addEventListener("focusin", function (e) { tape = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName); maj(); });
+  document.addEventListener("focusout", function () { tape = false; setTimeout(maj, 50); });
+  maj();
+})();

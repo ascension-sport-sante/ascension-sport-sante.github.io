@@ -598,6 +598,18 @@
   [
    "Préciser (facultatif) : pour qui, quand vous appeler",
    "More details (optional): who it’s for, when to call you"
+  ],
+  [
+   "\"Contact rapide\"",
+   "\"Quick contact\""
+  ],
+  [
+   "<span>Appeler</span>",
+   "<span>Call</span>"
+  ],
+  [
+   "<a class=\"bb-cta\" href=\"/etre-appele/\">Être appelé</a>",
+   "<a class=\"bb-cta\" href=\"/en/call-back/\">Request a call</a>"
   ]
  ],
  "/commun/736ce84444.js": [
