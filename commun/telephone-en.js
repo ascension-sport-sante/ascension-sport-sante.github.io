@@ -97,7 +97,8 @@
 
 /* Téléphone : l'accueil, les parcours et Méthode se terminent par « Comment ça se passe » puis le formulaire, directement dans la page
    (le défilement mène jusqu'à lui, sans fenêtre ni bouton en plus). Sur l'accueil, toucher un parcours le déplie (« c'est moi »)
-   et le retient pour la demande. « Être appelé » (haut de l'accueil, barre du bas) descend en douceur jusqu'au formulaire.
+   et le retient pour la demande ; avant la fin, l'accueil montre aussi les exemples de bilans de Méthode et les formules de Tarifs
+   (textes et prix recopiés de ces deux pages : à changer ici aussi quand ils changent). « Être appelé » (haut de l'accueil, barre du bas) descend en douceur jusqu'au formulaire.
    La demande part par le même chemin que la fenêtre « Être appelé » (mêmes vérifications, même envoi, même confirmation). */
 (function () {
   if (!window.matchMedia || !matchMedia("(max-width:860px)").matches) return;
@@ -106,7 +107,7 @@
     var qb = document.getElementById("quiz-bloc"), qo = document.querySelector('.quiz-ouvre button[aria-controls="quiz-bloc"]');
     if (qb && qb.hidden) { qb.hidden = false; if (qo) qo.setAttribute("aria-expanded", "true"); }
   }
-  var T = {"sur": "The process", "titre": "How it works", "etapes": [["I’ll call you back", "To answer your questions and set up the first session, at your home.", ""], ["The first session, at your home", "It lasts 1 hour.", "<strong>1<sup>st</sup> session: €38</strong> · that is <span class=\"pv\">€19 for you</span> after tax credit* · satisfaction or your money back"], ["Your sessions", "Progressive, adapted to how you feel that day. The tests are repeated regularly: you see your progress in figures.", ""]], "note": "* 50% French tax credit for home services, conditions apply (article 199 sexdecies of the French General Tax Code), for French tax residents. Satisfaction or your money back: just let me know within 7 days of the first session.", "form": "Request a call", "lead": "Your first name and number are enough.", "prenom": "First name", "tel": "Phone", "go": "Request a call", "rassure": "I call you back myself. The call commits you to nothing. Your details are only used to call you back. <a href=\"/en/privacy/\">Privacy</a>", "appel": "Prefer to call?", "num": "+33 7 82 34 87 91", "choix": "Chosen program: ", "lire": "Read all about ", "envoye": "<strong>Request sent.</strong> I’ll call you back to schedule the assessment at your home. Your details are only used to call you back.", "errPrenom": "Please enter your first name.", "errVide": "Please enter your phone number.", "errCourt": "A digit is missing: a French number has 10 digits (for another country, start with +).", "errLong": "One digit too many: a French number has 10 digits (for another country, start with +).", "errInvalide": "This number doesn’t seem valid. Please check it.", "page": "/en/call-back/", "P": {"/en/adapted-physical-activity-at-home/": ["I help people who are starting from far to move again, at home, at their own pace and safely.", "Trained in adapted physical activity, <strong>I build each session around your health</strong> and how you feel that day, without rushing you.", 0, "Prendre soin de sa santé"], "/en/get-fit-at-home/": ["I help people who want to get back into exercise to keep it up over time, at home, with no gym and nobody watching.", "Energy, stamina, flexibility, posture, sleep: <strong>the program starts from you</strong>, at any age.", 0, "Être en forme"], "/en/athletic-training-at-home/": ["I help people who want to train harder to go further, at home, with a precise plan and measured progress.", "We work on <strong>strength, power, explosiveness and endurance</strong> according to your profile, step by step.", 0, "Être en forme"], "/en/children-and-teens/": ["I help children and teenagers develop a taste for sport and confidence in themselves, through play, at your home.", "Plume adapts to their goal: starting again gently, getting back in shape or progressing in their sport.", 1, "Enfants et ados"]}}, SVG = "<svg class=\"ic-tel\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.6 3.5l2.7.5 1.3 4.1-2 1.6a12.5 12.5 0 0 0 5.7 5.7l1.6-2 4.1 1.3.5 2.7c.1 1-.6 1.8-1.6 1.9C11.2 19.7 4.3 12.8 4.7 5.1c.1-1 .9-1.7 1.9-1.6z\"/></svg>";
+  var T = {"sur": "The process", "titre": "How it works", "etapes": [["I’ll call you back", "To answer your questions and set up the first session, at your home.", ""], ["The first session, at your home", "It lasts 1 hour.", "<strong>1<sup>st</sup> session: €38</strong> · that is <span class=\"pv\">€19 for you</span> after tax credit* · satisfaction or your money back"], ["Your sessions", "Progressive, adapted to how you feel that day. The tests are repeated regularly: you see your progress in figures.", ""]], "note": "* 50% French tax credit for home services, conditions apply (article 199 sexdecies of the French General Tax Code), for French tax residents. Satisfaction or your money back: just let me know within 7 days of the first session.", "form": "Request a call", "lead": "Your first name and number are enough.", "prenom": "First name", "tel": "Phone", "go": "Request a call", "rassure": "I call you back myself. The call commits you to nothing. Your details are only used to call you back. <a href=\"/en/privacy/\">Privacy</a>", "appel": "Prefer to call?", "num": "+33 7 82 34 87 91", "choix": "Chosen program: ", "lire": "Read all about ", "envoye": "<strong>Request sent.</strong> I’ll call you back to schedule the assessment at your home. Your details are only used to call you back.", "errPrenom": "Please enter your first name.", "errVide": "Please enter your phone number.", "errCourt": "A digit is missing: a French number has 10 digits (for another country, start with +).", "errLong": "One digit too many: a French number has 10 digits (for another country, start with +).", "errInvalide": "This number doesn’t seem valid. Please check it.", "page": "/en/call-back/", "A": {"bilLire": "See the full method", "bilLien": "/en/method/", "tarSur": "Pricing", "tarTitre": "The plans", "tarAide": "Tap a plan to choose it.", "tarLire": "See all terms", "tarLien": "/en/pricing/", "foChoix": "Chosen plan: ", "bil": {"sur": "Sample assessments", "titre": "Progress you can measure", "texte": "At the start, at 6 weeks and at the end, you receive a clear assessment report. Here are five examples.", "ex": [["odette", "eveil-senior", "Odette", "Éveil · after 60", "“Going to the bakery on my own”: 3 → 7 out of 10", "See her 3 assessments"], ["karim", "eveil-fauteuil", "Karim", "Éveil · wheelchair user", "“Getting up my building’s ramp on my own”: 3 → 8 out of 10", "See his 3 assessments"], ["thomas", "elan-adulte", "Thomas", "Élan · getting fit", "Recovery after exercise: 14 fewer beats", "See his 3 assessments"], ["lina", "plume-enfant", "Lina", "Plume · child", "“Playing tag without stopping”: 3 → 7 out of 10", "See her 3 assessments"], ["julien", "envol-adulte", "Julien", "Envol · already fit", "Standing long jump: 228 → 241 cm", "See his 3 assessments"]], "note": "Examples with fictional people. The reports themselves are in French."}, "tar": {"f": [["lc-nouvelle-lune", "formule-aube", "", "Aube", "1<sup>st</sup> session", "<small>€</small>38", "the first session", "That is <b>€19 for you</b> after tax credit*", "Aube", "€38 for the first session"], ["lc-clair-de-lune", "formule-eclat", "", "Éclat", "Per session", "<small>€</small>78", "per session", "That is <b>€39 for you</b> after tax credit*", "Éclat", "€78 per session"], ["lc-trois-lunes", "formule-zenith", "Recommended", "Zénith", "12 weeks · with commitment", "<small>€</small>58", "per session", "That is <b>€29 for you</b> after tax credit*", "Zénith", "€58 per session"], ["lc-eclipse", "formule-eclipse", "", "Éclipse", "For two · same tax household", "<small>€</small>98", "per session for two", "That is <b>€49 for you</b> after tax credit*", "Éclipse", "€98 per session for two"]], "notes": "Zénith: <strong>12-week commitment</strong>, with no automatic renewal: you can start another 12 weeks if you wish. You can stop at any time: free of charge and without notice for a legitimate reason (health, moving, job loss…), or with 2 weeks’ notice without a reason.", "mentions": "* 50% French tax credit for home services, within the annual ceilings, conditions apply (article 199 sexdecies of the French General Tax Code), for French tax residents: only sessions at your home, not paid in cash, are eligible. Prices per session including all taxes, travel and equipment included; VAT not applicable, art. 293 B of the French General Tax Code (“TVA non applicable, art. 293 B du CGI”). Type of service: provider (“prestataire”). The seller provides a personalized quote free of charge to any consumer to whom they offer a service or set of services with a total price of €100 incl. VAT or more, or to any consumer who asks for one. Contractual documents (quote, terms of sale, invoices) are in French."}}, "P": {"/en/adapted-physical-activity-at-home/": ["I help people who are starting from far to move again, at home, at their own pace and safely.", "Trained in adapted physical activity, <strong>I build each session around your health</strong> and how you feel that day, without rushing you.", 0, "Prendre soin de sa santé"], "/en/get-fit-at-home/": ["I help people who want to get back into exercise to keep it up over time, at home, with no gym and nobody watching.", "Energy, stamina, flexibility, posture, sleep: <strong>the program starts from you</strong>, at any age.", 0, "Être en forme"], "/en/athletic-training-at-home/": ["I help people who want to train harder to go further, at home, with a precise plan and measured progress.", "We work on <strong>strength, power, explosiveness and endurance</strong> according to your profile, step by step.", 0, "Être en forme"], "/en/children-and-teens/": ["I help children and teenagers develop a taste for sport and confidence in themselves, through play, at your home.", "Plume adapts to their goal: starting again gently, getting back in shape or progressing in their sport.", 1, "Enfants et ados"]}}, SVG = "<svg class=\"ic-tel\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.6 3.5l2.7.5 1.3 4.1-2 1.6a12.5 12.5 0 0 0 5.7 5.7l1.6-2 4.1 1.3.5 2.7c.1 1-.6 1.8-1.6 1.9C11.2 19.7 4.3 12.8 4.7 5.1c.1-1 .9-1.7 1.9-1.6z\"/></svg>";
   var accueil = document.getElementById("p-accueil");
   var voie = document.querySelector("#p-sante, #p-forme, #p-envol, #p-enfants");
   var page = accueil || voie || document.getElementById("p-methode");
@@ -119,24 +120,49 @@
   L.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
   var der = L[L.length - 1];
   if (!der) return;
+  var A = T.A, tar = null, formule = null;
+  if (accueil) {
+    // « Des progrès qui se mesurent » : les exemples de Méthode ; en toucher un ouvre ses bilans sur place (même visionneuse que Méthode)
+    var sb = document.createElement("section");
+    sb.className = "sec pro-sec bil-ex tel-bil";
+    sb.id = "tel-bil";
+    sb.setAttribute("aria-labelledby", "tb-t");
+    sb.innerHTML = '<div class="wrap"><div class="sec-head"><p class="eyebrow">' + A.bil.sur + '</p><h2 id="tb-t">' + A.bil.titre + '</h2><p class="body">' + A.bil.texte + '</p></div><div class="bil-g">' +
+      A.bil.ex.map(function (e) {
+        return '<button type="button" class="bil-c" data-bilan="' + e[0] + '"><img src="/sys/bilans/' + e[1] + '-vignette-200.webp" alt="" width="200" height="158" loading="lazy" decoding="async"><span class="bil-t"><b>' + e[2] + "</b><small>" + e[3] + '</small></span><span class="bil-l">' + e[4] + '</span><span class="bil-v">' + e[5] + "</span></button>";
+      }).join("") + '</div><p class="bil-n">' + A.bil.note + '</p><a class="tel-lire" href="' + A.bilLien + '">' + A.bilLire + "</a></div>";
+    // « Les formules » : les mêmes cartes que Tarifs ; en toucher une la note pour la demande et descend jusqu'au formulaire
+    tar = document.createElement("section");
+    tar.className = "sec pro-sec tel-tar";
+    tar.id = "tel-tar";
+    tar.setAttribute("aria-labelledby", "tz-t");
+    tar.innerHTML = '<div class="wrap"><div class="sec-head"><p class="eyebrow">' + A.tarSur + '</p><h2 id="tz-t">' + A.tarTitre + '</h2><p class="body">' + A.tarAide + '</p></div><div class="tf3"><div class="lunes"><div class="lunes-g">' +
+      A.tar.f.map(function (o) {
+        return '<div class="offre lune-c' + (o[2] ? " lune-reco" : "") + '" id="' + o[0] + '" role="button" tabindex="0" aria-pressed="false" data-formule="' + o[8] + '" data-prix="' + o[9] + '">' + (o[2] ? '<p class="lune-badge">' + o[2] + "</p>" : "") +
+          '<img class="lune-m" src="/sys/' + o[1] + '-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><h3>' + o[3] + '</h3><p class="lune-d lune-nom">' + o[4] + '</p><p class="lune-p"><b>' + o[5] + "</b><span>" + o[6] + '</span></p><p class="lune-v">' + o[7] + "</p></div>";
+      }).join("") + '</div></div></div><p class="tf-notes"><span>' + A.tar.notes + '</span></p><p class="tf-mentions">' + A.tar.mentions + '</p><a class="tel-lire" href="' + A.tarLien + '">' + A.tarLire + "</a></div>";
+    der.parentNode.insertBefore(sb, der.nextSibling);
+    der.parentNode.insertBefore(tar, sb.nextSibling);
+    der = tar;
+  }
   var sec = document.createElement("section");
   sec.className = "sec pro-sec tel-fin";
   sec.id = "tel-fin";
   sec.setAttribute("aria-labelledby", "tf-t");
   sec.innerHTML = '<div class="wrap"><div class="sec-head"><p class="eyebrow">' + T.sur + '</p><h2 id="tf-t">' + T.titre + "</h2></div>" +
     '<ol class="tf-etapes">' + T.etapes.map(function (e, i) {
-      return '<li><span class="tf-n" aria-hidden="true">' + (i + 1) + "</span><div><h3>" + e[0] + "</h3><p>" + e[1] + "</p>" + (e[2] ? '<p class="tf-prix">' + e[2] + "</p>" : "") + "</div></li>";
+      return '<li><span class="tf-n" aria-hidden="true">' + (i + 1) + "</span><div><h3>" + e[0] + "</h3><p>" + e[1] + "</p>" + (e[2] && !accueil ? '<p class="tf-prix">' + e[2] + "</p>" : "") + "</div></li>";
     }).join("") + "</ol>" +
     '<form class="tf-form" novalidate aria-label="' + T.form + '">' +
-    '<p class="tf-choix" hidden></p><p class="tf-lead">' + T.lead + "</p>" +
+    '<p class="tf-choix" hidden></p><p class="tf-choix tf-fo" hidden></p><p class="tf-lead">' + T.lead + "</p>" +
     '<div class="r-grid r-grid2"><label class="r-field"><span>' + T.prenom + '</span><input name="fin-prenom" autocomplete="given-name" aria-describedby="tf-e1"><small class="r-err-c" id="tf-e1" role="alert" hidden></small></label>' +
     '<label class="r-field"><span>' + T.tel + '</span><input name="fin-tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="tf-e2"><small class="r-err-c" id="tf-e2" role="alert" hidden></small></label></div>' +
     '<button type="submit" class="btn r-ici-go">' + T.go + '</button><p class="tf-ok" role="status" hidden></p>' +
     '<p class="r-ici-n">' + T.rassure + "</p>" +
     '<div class="r-appel"><span>' + T.appel + '</span><a class="tel-btn" href="tel:+33782348791">' + SVG + "<b>" + T.num + "</b></a></div></form>" +
-    '<p class="tf-note">' + T.note + "</p></div>";
+    (accueil ? "" : '<p class="tf-note">' + T.note + "</p>") + "</div>";
   der.parentNode.insertBefore(sec, der.nextSibling);
-  var f = sec.querySelector("form"), pr = f.elements["fin-prenom"], tl = f.elements["fin-tel"], ok = f.querySelector(".tf-ok"), vu = f.querySelector(".tf-choix");
+  var f = sec.querySelector("form"), pr = f.elements["fin-prenom"], tl = f.elements["fin-tel"], ok = f.querySelector(".tf-ok"), vu = f.querySelector(".tf-choix"), vf = f.querySelector(".tf-fo");
 
   function retenir(nom, pour, besoin) {
     choix.pour = pour; choix.besoin = besoin || "";
@@ -180,24 +206,56 @@
   }
 
   // 3) « Être appelé » : on descend en douceur jusqu'au formulaire, le curseur dans « Prénom »
-  function versFin() {
+  function glisse(el, apres) {
     var tete = document.querySelector("header.top"), hd = tete ? Math.max(0, tete.getBoundingClientRect().bottom) : 56;
-    var y = scrollY + f.getBoundingClientRect().top - hd - 16, d = doux(), fait = false;
+    var y = scrollY + el.getBoundingClientRect().top - hd - 16, d = doux(), fait = false;
     scrollTo({ top: Math.max(0, y), behavior: d ? "smooth" : "instant" });
     function arrive() {
       if (fait) return;
       fait = true;
       removeEventListener("scrollend", arrive);
-      try { pr.focus({ preventScroll: true }); } catch (x) { pr.focus(); }
+      if (apres) apres();
     }
     if (d && "onscrollend" in window) { addEventListener("scrollend", arrive); setTimeout(arrive, 1600); } else setTimeout(arrive, d ? 900 : 30);
   }
+  function versFin() {
+    glisse(f, function () { try { pr.focus({ preventScroll: true }); } catch (x) { pr.focus(); } });
+  }
   window.ascVersFin = versFin;
+  // Accueil : une formule touchée est notée pour la demande (comme « Choisir » sur Tarifs), puis on descend jusqu'au formulaire ;
+  // l'encadré du prix, en haut, descend jusqu'aux formules
+  function choisir(o) {
+    [].forEach.call(tar.querySelectorAll(".lune-c"), function (x) {
+      var on = x === o;
+      x.classList.toggle("choisie", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    formule = { f: o.getAttribute("data-formule"), p: o.getAttribute("data-prix") };
+    vf.textContent = A.foChoix + formule.f;
+    vf.hidden = false;
+    versFin();
+  }
+  function versFormules() { glisse(tar.querySelector(".sec-head")); }
+  if (tar) {
+    tar.addEventListener("keydown", function (e) {
+      var o = e.target.closest && e.target.closest(".lune-c[data-formule]");
+      if (o && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); choisir(o); }
+    });
+    var hc = accueil.querySelector(".hero .offre-une");
+    if (hc) {
+      hc.setAttribute("role", "link");
+      hc.setAttribute("tabindex", "0");
+      hc.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); versFormules(); } });
+    }
+  }
   addEventListener("click", function (e) {
     // (tablette tournée en paysage : la version PC reprend la main, les cartes redeviennent des liens)
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !e.target.closest || !matchMedia("(max-width:860px)").matches) return;
     var c = e.target.closest("#prestations .card-p[aria-expanded]");
     if (c) { e.preventDefault(); e.stopPropagation(); basculer(c); return; }
+    var o = tar && e.target.closest(".tel-tar .lune-c[data-formule]");
+    if (o) { e.preventDefault(); e.stopPropagation(); choisir(o); return; }
+    if (tar && e.target.closest("#p-accueil .hero .offre-une, #p-accueil .hero .offre-note")) { e.preventDefault(); e.stopPropagation(); versFormules(); return; }
     var b = e.target.closest('main a.btn[href="#contact"]');
     if (!b || b.closest(".r-modal, .at")) return;
     e.preventDefault(); e.stopPropagation();
@@ -232,7 +290,7 @@
     if (!F || !window.ascRappel) { location.href = T.page; return; }
     F.elements.prenom.value = pr.value.trim();
     F.elements.tel.value = tl.value.trim();
-    if (F.elements.formule) F.elements.formule.value = "";
+    if (F.elements.formule) F.elements.formule.value = formule ? formule.f + (formule.p ? " (" + formule.p + ")" : "") : "";
     var fo = F.querySelector(".r-formule");
     if (fo) { fo.hidden = true; fo.innerHTML = ""; }
     if (choix.pour !== null) {

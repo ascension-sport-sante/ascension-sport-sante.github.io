@@ -97,7 +97,8 @@
 
 /* Téléphone : l'accueil, les parcours et Méthode se terminent par « Comment ça se passe » puis le formulaire, directement dans la page
    (le défilement mène jusqu'à lui, sans fenêtre ni bouton en plus). Sur l'accueil, toucher un parcours le déplie (« c'est moi »)
-   et le retient pour la demande. « Être appelé » (haut de l'accueil, barre du bas) descend en douceur jusqu'au formulaire.
+   et le retient pour la demande ; avant la fin, l'accueil montre aussi les exemples de bilans de Méthode et les formules de Tarifs
+   (textes et prix recopiés de ces deux pages : à changer ici aussi quand ils changent). « Être appelé » (haut de l'accueil, barre du bas) descend en douceur jusqu'au formulaire.
    La demande part par le même chemin que la fenêtre « Être appelé » (mêmes vérifications, même envoi, même confirmation). */
 (function () {
   if (!window.matchMedia || !matchMedia("(max-width:860px)").matches) return;
@@ -106,7 +107,7 @@
     var qb = document.getElementById("quiz-bloc"), qo = document.querySelector('.quiz-ouvre button[aria-controls="quiz-bloc"]');
     if (qb && qb.hidden) { qb.hidden = false; if (qo) qo.setAttribute("aria-expanded", "true"); }
   }
-  var T = {"sur": "Le déroulé", "titre": "Comment ça se passe", "etapes": [["Je vous rappelle", "Pour répondre à vos questions et fixer la première séance, chez vous.", ""], ["La première séance, chez vous", "Elle dure 1 h.", "<strong>1<sup>re</sup> séance : 38€</strong> · soit <span class=\"pv\">19€ pour vous</span> après crédit d’impôt* · satisfait ou remboursé"], ["Vos séances", "Progressives, adaptées à votre forme du jour. Les tests sont refaits régulièrement : vous voyez vos progrès en chiffres.", ""]], "note": "* Crédit d’impôt de 50&nbsp;% des services à la personne, sous conditions (article 199 sexdecies du code général des impôts). Satisfait ou remboursé : à me signaler dans les 7 jours qui suivent la première séance.", "form": "Être appelé", "lead": "Votre prénom et votre numéro suffisent.", "prenom": "Prénom", "tel": "Téléphone", "go": "Être appelé", "rassure": "Je vous rappelle moi-même. L’appel ne vous engage à rien. Vos coordonnées servent uniquement à vous rappeler. <a href=\"/confidentialite/\">Confidentialité</a>", "appel": "Vous préférez appeler ?", "num": "07 82 34 87 91", "choix": "Parcours choisi : ", "lire": "Tout lire sur ", "envoye": "<strong>Demande envoyée.</strong> Je vous rappelle pour fixer le bilan chez vous. Vos coordonnées servent uniquement à vous rappeler.", "errPrenom": "Indiquez votre prénom.", "errVide": "Indiquez votre numéro de téléphone.", "errCourt": "Il manque un chiffre : un numéro compte 10 chiffres.", "errLong": "Il y a un chiffre de trop : un numéro compte 10 chiffres.", "errInvalide": "Ce numéro ne semble pas valide. Vérifiez-le.", "page": "/etre-appele/", "P": {"/activite-physique-adaptee-domicile/": ["J’aide celles et ceux qui repartent de loin à bouger de nouveau, chez eux, à leur rythme et en sécurité.", "Formé à l’activité physique adaptée, <strong>je construis chaque séance à partir de votre santé</strong> et de votre forme du jour, sans vous brusquer.", 0, "Prendre soin de sa santé"], "/remise-en-forme-domicile/": ["J’aide celles et ceux qui veulent se remettre au sport à tenir dans la durée, chez eux, sans salle de sport et sans le regard des autres.", "Énergie, endurance, souplesse, posture, sommeil : <strong>le programme part de vous</strong>, à tout âge.", 0, "Être en forme"], "/preparation-physique-domicile/": ["J’aide celles et ceux qui veulent s’entraîner plus intensément à aller plus loin, chez eux, avec un plan précis et des progrès mesurés.", "On travaille <strong>la force, la puissance, l’explosivité et l’endurance</strong> selon votre profil, pas à pas.", 0, "Être en forme"], "/coach-sportif-enfants/": ["J’aide les enfants et les ados à prendre goût au sport et confiance en eux, par le jeu, chez vous.", "Plume s’adapte à son objectif : reprendre en douceur, se remettre en forme ou progresser dans son sport.", 1, "Enfants et ados"]}}, SVG = "<svg class=\"ic-tel\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.6 3.5l2.7.5 1.3 4.1-2 1.6a12.5 12.5 0 0 0 5.7 5.7l1.6-2 4.1 1.3.5 2.7c.1 1-.6 1.8-1.6 1.9C11.2 19.7 4.3 12.8 4.7 5.1c.1-1 .9-1.7 1.9-1.6z\"/></svg>";
+  var T = {"sur": "Le déroulé", "titre": "Comment ça se passe", "etapes": [["Je vous rappelle", "Pour répondre à vos questions et fixer la première séance, chez vous.", ""], ["La première séance, chez vous", "Elle dure 1 h.", "<strong>1<sup>re</sup> séance : 38€</strong> · soit <span class=\"pv\">19€ pour vous</span> après crédit d’impôt* · satisfait ou remboursé"], ["Vos séances", "Progressives, adaptées à votre forme du jour. Les tests sont refaits régulièrement : vous voyez vos progrès en chiffres.", ""]], "note": "* Crédit d’impôt de 50&nbsp;% des services à la personne, sous conditions (article 199 sexdecies du code général des impôts). Satisfait ou remboursé : à me signaler dans les 7 jours qui suivent la première séance.", "form": "Être appelé", "lead": "Votre prénom et votre numéro suffisent.", "prenom": "Prénom", "tel": "Téléphone", "go": "Être appelé", "rassure": "Je vous rappelle moi-même. L’appel ne vous engage à rien. Vos coordonnées servent uniquement à vous rappeler. <a href=\"/confidentialite/\">Confidentialité</a>", "appel": "Vous préférez appeler ?", "num": "07 82 34 87 91", "choix": "Parcours choisi : ", "lire": "Tout lire sur ", "envoye": "<strong>Demande envoyée.</strong> Je vous rappelle pour fixer le bilan chez vous. Vos coordonnées servent uniquement à vous rappeler.", "errPrenom": "Indiquez votre prénom.", "errVide": "Indiquez votre numéro de téléphone.", "errCourt": "Il manque un chiffre : un numéro compte 10 chiffres.", "errLong": "Il y a un chiffre de trop : un numéro compte 10 chiffres.", "errInvalide": "Ce numéro ne semble pas valide. Vérifiez-le.", "page": "/etre-appele/", "A": {"bilLire": "Voir toute la méthode", "bilLien": "/methode/", "tarSur": "Tarifs", "tarTitre": "Les formules", "tarAide": "Appuyez sur une formule pour la choisir.", "tarLire": "Voir toutes les conditions", "tarLien": "/tarifs/", "foChoix": "Formule choisie : ", "bil": {"sur": "Exemples de bilans", "titre": "Des progrès qui se mesurent", "texte": "Au départ, à 6 semaines et à la fin, vous recevez un bilan clair. Voici cinq exemples.", "ex": [["odette", "eveil-senior", "Odette", "Éveil · après 60 ans", "« Aller seule à la boulangerie » : 3 → 7 sur 10", "Voir ses 3 bilans"], ["karim", "eveil-fauteuil", "Karim", "Éveil · en fauteuil", "« Monter seul la rampe de mon immeuble » : 3 → 8 sur 10", "Voir ses 3 bilans"], ["thomas", "elan-adulte", "Thomas", "Élan · remise en forme", "Récupération après l’effort : 14 battements de moins", "Voir ses 3 bilans"], ["lina", "plume-enfant", "Lina", "Plume · enfant", "« Jouer à chat sans m’arrêter » : 3 → 7 sur 10", "Voir ses 3 bilans"], ["julien", "envol-adulte", "Julien", "Envol · déjà en forme", "Saut sans élan : 228 → 241 cm", "Voir ses 3 bilans"]], "note": "Exemples avec des personnes fictives."}, "tar": {"f": [["lc-nouvelle-lune", "formule-aube", "", "Aube", "1<sup>re</sup> séance", "38<small>€</small>", "la première séance", "Soit <b>19€ pour vous</b> après crédit d’impôt*", "Aube", "38€ la première séance"], ["lc-clair-de-lune", "formule-eclat", "", "Éclat", "À la séance", "78<small>€</small>", "la séance", "Soit <b>39€ pour vous</b> après crédit d’impôt*", "Éclat", "78€ la séance"], ["lc-trois-lunes", "formule-zenith", "Recommandé", "Zénith", "12 semaines · avec engagement", "58<small>€</small>", "la séance", "Soit <b>29€ pour vous</b> après crédit d’impôt*", "Zénith", "58€ la séance"], ["lc-eclipse", "formule-eclipse", "", "Éclipse", "À deux · même foyer fiscal", "98<small>€</small>", "la séance pour deux", "Soit <b>49€ pour vous</b> après crédit d’impôt*", "Éclipse", "98€ la séance pour deux"]], "notes": "Zénith : <strong>engagement de 12 semaines</strong>, sans reconduction automatique : vous pouvez repartir pour 12 semaines si vous le souhaitez. Arrêt possible à tout moment : sans frais ni préavis pour un motif légitime (santé, déménagement, perte d’emploi…), ou sans motif avec un préavis de 2 semaines.", "mentions": "* Crédit d’impôt de 50&nbsp;% des services à la personne, dans la limite des plafonds annuels, sous conditions (article 199 sexdecies du code général des impôts) : seules les séances à votre domicile, non payées en espèces, y ouvrent droit. Prix TTC par séance, déplacement et matériel compris ; TVA non applicable, art. 293 B du CGI. Mode d’intervention : prestataire. Le vendeur remet gratuitement un devis personnalisé au consommateur à qui il propose une prestation ou un ensemble de prestations dont le prix total est supérieur ou égal à 100€ TTC ou au consommateur qui lui en fait la demande."}}, "P": {"/activite-physique-adaptee-domicile/": ["J’aide celles et ceux qui repartent de loin à bouger de nouveau, chez eux, à leur rythme et en sécurité.", "Formé à l’activité physique adaptée, <strong>je construis chaque séance à partir de votre santé</strong> et de votre forme du jour, sans vous brusquer.", 0, "Prendre soin de sa santé"], "/remise-en-forme-domicile/": ["J’aide celles et ceux qui veulent se remettre au sport à tenir dans la durée, chez eux, sans salle de sport et sans le regard des autres.", "Énergie, endurance, souplesse, posture, sommeil : <strong>le programme part de vous</strong>, à tout âge.", 0, "Être en forme"], "/preparation-physique-domicile/": ["J’aide celles et ceux qui veulent s’entraîner plus intensément à aller plus loin, chez eux, avec un plan précis et des progrès mesurés.", "On travaille <strong>la force, la puissance, l’explosivité et l’endurance</strong> selon votre profil, pas à pas.", 0, "Être en forme"], "/coach-sportif-enfants/": ["J’aide les enfants et les ados à prendre goût au sport et confiance en eux, par le jeu, chez vous.", "Plume s’adapte à son objectif : reprendre en douceur, se remettre en forme ou progresser dans son sport.", 1, "Enfants et ados"]}}, SVG = "<svg class=\"ic-tel\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.6 3.5l2.7.5 1.3 4.1-2 1.6a12.5 12.5 0 0 0 5.7 5.7l1.6-2 4.1 1.3.5 2.7c.1 1-.6 1.8-1.6 1.9C11.2 19.7 4.3 12.8 4.7 5.1c.1-1 .9-1.7 1.9-1.6z\"/></svg>";
   var accueil = document.getElementById("p-accueil");
   var voie = document.querySelector("#p-sante, #p-forme, #p-envol, #p-enfants");
   var page = accueil || voie || document.getElementById("p-methode");
@@ -119,24 +120,49 @@
   L.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
   var der = L[L.length - 1];
   if (!der) return;
+  var A = T.A, tar = null, formule = null;
+  if (accueil) {
+    // « Des progrès qui se mesurent » : les exemples de Méthode ; en toucher un ouvre ses bilans sur place (même visionneuse que Méthode)
+    var sb = document.createElement("section");
+    sb.className = "sec pro-sec bil-ex tel-bil";
+    sb.id = "tel-bil";
+    sb.setAttribute("aria-labelledby", "tb-t");
+    sb.innerHTML = '<div class="wrap"><div class="sec-head"><p class="eyebrow">' + A.bil.sur + '</p><h2 id="tb-t">' + A.bil.titre + '</h2><p class="body">' + A.bil.texte + '</p></div><div class="bil-g">' +
+      A.bil.ex.map(function (e) {
+        return '<button type="button" class="bil-c" data-bilan="' + e[0] + '"><img src="/sys/bilans/' + e[1] + '-vignette-200.webp" alt="" width="200" height="158" loading="lazy" decoding="async"><span class="bil-t"><b>' + e[2] + "</b><small>" + e[3] + '</small></span><span class="bil-l">' + e[4] + '</span><span class="bil-v">' + e[5] + "</span></button>";
+      }).join("") + '</div><p class="bil-n">' + A.bil.note + '</p><a class="tel-lire" href="' + A.bilLien + '">' + A.bilLire + "</a></div>";
+    // « Les formules » : les mêmes cartes que Tarifs ; en toucher une la note pour la demande et descend jusqu'au formulaire
+    tar = document.createElement("section");
+    tar.className = "sec pro-sec tel-tar";
+    tar.id = "tel-tar";
+    tar.setAttribute("aria-labelledby", "tz-t");
+    tar.innerHTML = '<div class="wrap"><div class="sec-head"><p class="eyebrow">' + A.tarSur + '</p><h2 id="tz-t">' + A.tarTitre + '</h2><p class="body">' + A.tarAide + '</p></div><div class="tf3"><div class="lunes"><div class="lunes-g">' +
+      A.tar.f.map(function (o) {
+        return '<div class="offre lune-c' + (o[2] ? " lune-reco" : "") + '" id="' + o[0] + '" role="button" tabindex="0" aria-pressed="false" data-formule="' + o[8] + '" data-prix="' + o[9] + '">' + (o[2] ? '<p class="lune-badge">' + o[2] + "</p>" : "") +
+          '<img class="lune-m" src="/sys/' + o[1] + '-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><h3>' + o[3] + '</h3><p class="lune-d lune-nom">' + o[4] + '</p><p class="lune-p"><b>' + o[5] + "</b><span>" + o[6] + '</span></p><p class="lune-v">' + o[7] + "</p></div>";
+      }).join("") + '</div></div></div><p class="tf-notes"><span>' + A.tar.notes + '</span></p><p class="tf-mentions">' + A.tar.mentions + '</p><a class="tel-lire" href="' + A.tarLien + '">' + A.tarLire + "</a></div>";
+    der.parentNode.insertBefore(sb, der.nextSibling);
+    der.parentNode.insertBefore(tar, sb.nextSibling);
+    der = tar;
+  }
   var sec = document.createElement("section");
   sec.className = "sec pro-sec tel-fin";
   sec.id = "tel-fin";
   sec.setAttribute("aria-labelledby", "tf-t");
   sec.innerHTML = '<div class="wrap"><div class="sec-head"><p class="eyebrow">' + T.sur + '</p><h2 id="tf-t">' + T.titre + "</h2></div>" +
     '<ol class="tf-etapes">' + T.etapes.map(function (e, i) {
-      return '<li><span class="tf-n" aria-hidden="true">' + (i + 1) + "</span><div><h3>" + e[0] + "</h3><p>" + e[1] + "</p>" + (e[2] ? '<p class="tf-prix">' + e[2] + "</p>" : "") + "</div></li>";
+      return '<li><span class="tf-n" aria-hidden="true">' + (i + 1) + "</span><div><h3>" + e[0] + "</h3><p>" + e[1] + "</p>" + (e[2] && !accueil ? '<p class="tf-prix">' + e[2] + "</p>" : "") + "</div></li>";
     }).join("") + "</ol>" +
     '<form class="tf-form" novalidate aria-label="' + T.form + '">' +
-    '<p class="tf-choix" hidden></p><p class="tf-lead">' + T.lead + "</p>" +
+    '<p class="tf-choix" hidden></p><p class="tf-choix tf-fo" hidden></p><p class="tf-lead">' + T.lead + "</p>" +
     '<div class="r-grid r-grid2"><label class="r-field"><span>' + T.prenom + '</span><input name="fin-prenom" autocomplete="given-name" aria-describedby="tf-e1"><small class="r-err-c" id="tf-e1" role="alert" hidden></small></label>' +
     '<label class="r-field"><span>' + T.tel + '</span><input name="fin-tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="tf-e2"><small class="r-err-c" id="tf-e2" role="alert" hidden></small></label></div>' +
     '<button type="submit" class="btn r-ici-go">' + T.go + '</button><p class="tf-ok" role="status" hidden></p>' +
     '<p class="r-ici-n">' + T.rassure + "</p>" +
     '<div class="r-appel"><span>' + T.appel + '</span><a class="tel-btn" href="tel:+33782348791">' + SVG + "<b>" + T.num + "</b></a></div></form>" +
-    '<p class="tf-note">' + T.note + "</p></div>";
+    (accueil ? "" : '<p class="tf-note">' + T.note + "</p>") + "</div>";
   der.parentNode.insertBefore(sec, der.nextSibling);
-  var f = sec.querySelector("form"), pr = f.elements["fin-prenom"], tl = f.elements["fin-tel"], ok = f.querySelector(".tf-ok"), vu = f.querySelector(".tf-choix");
+  var f = sec.querySelector("form"), pr = f.elements["fin-prenom"], tl = f.elements["fin-tel"], ok = f.querySelector(".tf-ok"), vu = f.querySelector(".tf-choix"), vf = f.querySelector(".tf-fo");
 
   function retenir(nom, pour, besoin) {
     choix.pour = pour; choix.besoin = besoin || "";
@@ -180,24 +206,56 @@
   }
 
   // 3) « Être appelé » : on descend en douceur jusqu'au formulaire, le curseur dans « Prénom »
-  function versFin() {
+  function glisse(el, apres) {
     var tete = document.querySelector("header.top"), hd = tete ? Math.max(0, tete.getBoundingClientRect().bottom) : 56;
-    var y = scrollY + f.getBoundingClientRect().top - hd - 16, d = doux(), fait = false;
+    var y = scrollY + el.getBoundingClientRect().top - hd - 16, d = doux(), fait = false;
     scrollTo({ top: Math.max(0, y), behavior: d ? "smooth" : "instant" });
     function arrive() {
       if (fait) return;
       fait = true;
       removeEventListener("scrollend", arrive);
-      try { pr.focus({ preventScroll: true }); } catch (x) { pr.focus(); }
+      if (apres) apres();
     }
     if (d && "onscrollend" in window) { addEventListener("scrollend", arrive); setTimeout(arrive, 1600); } else setTimeout(arrive, d ? 900 : 30);
   }
+  function versFin() {
+    glisse(f, function () { try { pr.focus({ preventScroll: true }); } catch (x) { pr.focus(); } });
+  }
   window.ascVersFin = versFin;
+  // Accueil : une formule touchée est notée pour la demande (comme « Choisir » sur Tarifs), puis on descend jusqu'au formulaire ;
+  // l'encadré du prix, en haut, descend jusqu'aux formules
+  function choisir(o) {
+    [].forEach.call(tar.querySelectorAll(".lune-c"), function (x) {
+      var on = x === o;
+      x.classList.toggle("choisie", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    formule = { f: o.getAttribute("data-formule"), p: o.getAttribute("data-prix") };
+    vf.textContent = A.foChoix + formule.f;
+    vf.hidden = false;
+    versFin();
+  }
+  function versFormules() { glisse(tar.querySelector(".sec-head")); }
+  if (tar) {
+    tar.addEventListener("keydown", function (e) {
+      var o = e.target.closest && e.target.closest(".lune-c[data-formule]");
+      if (o && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); choisir(o); }
+    });
+    var hc = accueil.querySelector(".hero .offre-une");
+    if (hc) {
+      hc.setAttribute("role", "link");
+      hc.setAttribute("tabindex", "0");
+      hc.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); versFormules(); } });
+    }
+  }
   addEventListener("click", function (e) {
     // (tablette tournée en paysage : la version PC reprend la main, les cartes redeviennent des liens)
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !e.target.closest || !matchMedia("(max-width:860px)").matches) return;
     var c = e.target.closest("#prestations .card-p[aria-expanded]");
     if (c) { e.preventDefault(); e.stopPropagation(); basculer(c); return; }
+    var o = tar && e.target.closest(".tel-tar .lune-c[data-formule]");
+    if (o) { e.preventDefault(); e.stopPropagation(); choisir(o); return; }
+    if (tar && e.target.closest("#p-accueil .hero .offre-une, #p-accueil .hero .offre-note")) { e.preventDefault(); e.stopPropagation(); versFormules(); return; }
     var b = e.target.closest('main a.btn[href="#contact"]');
     if (!b || b.closest(".r-modal, .at")) return;
     e.preventDefault(); e.stopPropagation();
@@ -232,7 +290,7 @@
     if (!F || !window.ascRappel) { location.href = T.page; return; }
     F.elements.prenom.value = pr.value.trim();
     F.elements.tel.value = tl.value.trim();
-    if (F.elements.formule) F.elements.formule.value = "";
+    if (F.elements.formule) F.elements.formule.value = formule ? formule.f + (formule.p ? " (" + formule.p + ")" : "") : "";
     var fo = F.querySelector(".r-formule");
     if (fo) { fo.hidden = true; fo.innerHTML = ""; }
     if (choix.pour !== null) {
