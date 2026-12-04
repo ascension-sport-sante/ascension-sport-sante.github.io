@@ -1606,3 +1606,12 @@ html.confort .tf3 .lunes-g .lune-c .lune-p{margin-top:6px!important}
 html:not(.confort) .tf3 #lc-eclipse .lune-p span{max-width:5.2em;text-align:left;line-height:1.2}
 html[lang=en]:not(.confort) .tf3 #lc-eclipse .lune-p span{max-width:6.3em}
 }
+/* Téléphone : le fond fixe (peinture, voile, grain, image du thème sombre) garde la hauteur de l'écran barre d'adresse repliée
+   (100lvh, sinon 100vh, qui ne bougent pas). Avec inset:0, il suivait la barre du navigateur qui apparaît et disparaît au
+   défilement, et l'image en « cover » se recadrait d'environ 12 % d'un coup : c'était le saut en quittant le haut de page.
+   Même chose pour la lueur du thème sombre (dégradé « fixed » du body) : max(100%, 100lvh) la cale sur la grande hauteur là
+   où « fixed » marche (Android), et ne change rien là où il est ignoré (iPhone : 100 % = toute la page). */
+@media (max-width:860px){
+html.clair.illus:not(.besoin) body::before,html.nogl body:after,html:not(.fond):not(.nogl):not(.gl-on) body:after,.fondvid,.bes-fond,.lucioles,.voile,.grain{bottom:auto!important;height:100vh!important;height:100lvh!important}
+html.nogl body{background-size:100% max(100%,100vh)!important;background-size:100% max(100%,100lvh)!important}
+}
