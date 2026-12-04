@@ -1827,3 +1827,20 @@ html:root body #p-tarifs #lc-clair-de-lune .lune-v b{color:var(--pillt)!importan
 }
 @media (max-width:860px) and (max-height:700px){html:root:root:lang(en) #p-accueil .hero .lede-tel{font-size:1.02rem!important}}
 @media (max-width:860px) and (max-height:600px){html:root:root:lang(en) #p-accueil .hero .lede-tel{font-size:.94rem!important;line-height:1.28!important}html:root:root:lang(en) #p-accueil .hero .offre-note{font-size:.74rem!important}html:root:root:lang(en) #p-accueil .hero{padding-top:58px!important}html:root:root:lang(en) #p-accueil .hero .tel-hero{margin-top:0!important}html:root:root:lang(en) #p-accueil .hero h1{margin-bottom:4px!important}html:root:root:lang(en) #p-accueil .hero .lede-tel{margin:6px 0 8px!important}html:root:root:lang(en) #p-accueil .hero .offre-une{margin-top:6px!important}}
+
+/* Téléphone : haut de Qui suis-je, Méthode, Être appelé, Kit et des 4 parcours. Le fil d'Ariane passait sous la barre du haut
+   (en sombre, il se superposait au logo) et la photo ou le médaillon touchait presque la barre : même espacement que Questions et CGV. */
+@media (max-width:860px){
+ html body main .page > section.sec:is(#sensei,#grades,#contact,#kit-intro,#equilibre,#vitesse,#envol-haut,#force){padding-top:calc(var(--hd, 55px) + 11px)!important}
+}
+
+/* Qui suis-je ? : la photo d'Ilyas dans un cercle, la tête dépasse par le haut. Mêmes couleurs, même filet et même halo qu'avant ;
+   une seule photo détourée pour le clair et le sombre (le cercle reprend le fond de l'ancienne photo). Téléphone : 150 → 200 px. */
+#p-coach .ap-portrait.ap-hors-cadre{overflow:visible!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;position:relative}
+#p-coach .ap-hors-cadre::before{content:"";position:absolute;left:0;right:0;bottom:0;aspect-ratio:1;border-radius:50%;box-sizing:border-box;
+ background:#E9D3A1;border:1px solid rgba(176,138,62,.75);box-shadow:0 0 0 6px rgba(251,248,242,.6),0 26px 50px -28px rgba(60,40,10,.45)}
+html:not(.clair) #p-coach .ap-hors-cadre::before{background:#161E32;border-color:rgba(201,165,92,.35);box-shadow:none}
+#p-coach .ap-hors-cadre .ph-img{z-index:1;
+ -webkit-mask:linear-gradient(#000 0 0) top/100% 55% no-repeat,radial-gradient(circle closest-side,#000 calc(100% - 1.5px),transparent calc(100% - 1px)) bottom/100% 80% no-repeat;
+ mask:linear-gradient(#000 0 0) top/100% 55% no-repeat,radial-gradient(circle closest-side,#000 calc(100% - 1.5px),transparent calc(100% - 1px)) bottom/100% 80% no-repeat}
+@media (max-width:860px){#p-coach .ap-portrait.ap-hors-cadre{width:200px;max-width:200px!important}}
