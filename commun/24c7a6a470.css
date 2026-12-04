@@ -1689,3 +1689,67 @@ html:root.bb-vue .suite-fleche{bottom:calc(84px + env(safe-area-inset-bottom,0px
 }
 @media (prefers-reduced-motion:reduce){.barre-bas{transition:none}}
 @media (min-width:861px){.barre-bas{display:none}}
+/* Très petit téléphone avec « Textes plus grands » : le titre des pages situation se réduit juste assez pour que son mot le plus long
+   tienne dans l'écran (« independent. » sur la page anglaise des plus de 60 ans dépassait de 6 px) ; ailleurs, taille inchangée. */
+@media (max-width:360px){html.besoin .bes-hero h1{font-size:min(2.2rem,13vw)}}
+/* Accueil, téléphone : haut de page « A, épuré » (choix du 4 décembre 2026). Tout sur un seul bord à gauche, trois niveaux (qui, promesse, bouton), puis le prix dans une carte de papier. La peinture reste visible sous un voile très léger ; les lettres gardent un liseré net au lieu du grand halo. Rien ne change au-dessus de 860 px. */
+@media (max-width:860px){
+html:root #p-accueil .hero{padding-top:84px!important}
+html:root #p-accueil .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(251,248,242,.16) 0%,rgba(251,248,242,.28) 45%,rgba(251,248,242,.18) 100%)}
+html:root:not(.clair) #p-accueil .hero::before{background:linear-gradient(180deg,rgba(8,12,26,.12) 0%,rgba(8,12,26,.24) 45%,rgba(8,12,26,.14) 100%)}
+html:root #p-accueil .hero .wrap{position:relative;z-index:1}
+html:root #p-accueil .hero .wrap,html:root #p-accueil .hero .h-txt{text-align:left!important;justify-items:start!important}
+html:root #p-accueil .hero .h-txt{gap:0!important;row-gap:0!important}
+html:root #p-accueil .hero .h-txt > *{justify-self:stretch!important;text-align:left!important;margin-left:0!important;margin-right:0!important;text-shadow:none!important}
+html:root #p-accueil .hero h1.eyebrow{display:block!important;margin:0 0 10px!important;justify-content:flex-start!important}
+html:root #p-accueil .hero h1.eyebrow .to-f{display:none!important}
+html:root #p-accueil .hero h1.eyebrow .to-t{display:block!important;width:auto!important;text-align:left!important;justify-items:start!important}
+html:root #p-accueil .hero h1.eyebrow .to-t::before{display:none!important}
+html:root #p-accueil .hero h1.eyebrow .to-t b{display:block!important;text-align:left!important;font:700 1.02rem/1.25 Cinzel,Georgia,serif!important;letter-spacing:.14em!important;color:#8A6A2A!important}
+html:root #p-accueil .hero h1.eyebrow .to-m{text-align:left!important;font:700 1.32rem/1.15 Cinzel,Georgia,serif!important;letter-spacing:.07em!important;color:#1E1810!important;text-shadow:none!important;filter:drop-shadow(0 0 1px #FBF8F2) drop-shadow(0 0 5px rgba(251,248,242,.9))}
+html:root #p-accueil .hero h1.eyebrow .to-t small{display:block!important;text-align:left!important;padding:2px 0 0!important;font:600 .95rem/1.35 Manrope,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#4A3F33!important}
+html:root #p-accueil .hero h1.eyebrow .to-t small::before,html:root #p-accueil .hero h1.eyebrow .to-t small::after{display:none!important}
+html:root #p-accueil .hero .slogan{font-size:clamp(2.3rem,10.6vw,2.9rem)!important;line-height:1.04!important;letter-spacing:-.015em!important;margin:0 0 20px!important;color:#14100C!important}
+html:root #p-accueil .hero .slogan em{display:block!important;color:#9E1B14!important}
+html:root #p-accueil .hero .actions{order:1!important;margin:0!important;align-items:stretch!important}
+html:root #p-accueil .hero .actions .btn:not(.ghost){min-height:54px!important;font-size:1.06rem!important;border-radius:12px!important}
+html:root #p-accueil .hero .tel-hero{order:2!important;display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:10px!important;width:auto!important;margin:12px 0 0!important;font-weight:600!important;color:#3A3128!important;font-size:.95rem!important}
+html:root #p-accueil .hero .tel-hero .tel-btn{min-height:44px!important;background:transparent!important;border:0!important;padding:0 4px!important;color:#7A1610!important;font-size:1.08rem!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+html:root #p-accueil .hero .offre-une{order:5!important;margin:18px 0 0!important;padding:14px 16px 10px!important;border:1px solid rgba(176,138,60,.55)!important;border-bottom:0!important;border-radius:14px 14px 0 0!important;background:rgba(253,250,243,.9)!important;font-size:.97rem!important;line-height:1.5!important;color:#2B241D!important}
+html:root #p-accueil .hero .offre-note{order:6!important;margin:0!important;padding:0 16px 14px!important;border:1px solid rgba(176,138,60,.55)!important;border-top:0!important;border-radius:0 0 14px 14px!important;background:rgba(253,250,243,.9)!important;font-size:.78rem!important;line-height:1.45!important;color:#4A4036!important;max-width:none!important}
+html:root #p-accueil .hero .lede-tel{order:7!important;margin:18px 0 0!important;font-size:1rem!important;line-height:1.5!important;color:#2B241D!important}
+html:root:root #p-accueil .hero :is(h1.eyebrow small,.lede-tel){text-shadow:0 0 1px #FBF8F2,0 0 2px #FBF8F2,0 0 7px rgba(251,248,242,.95),0 0 14px rgba(251,248,242,.6)!important}
+html:root:root #p-accueil .hero .h-txt > .slogan,html:root:root #p-accueil .hero .slogan em{text-shadow:0 0 2px rgba(251,248,242,.95),0 0 9px rgba(251,248,242,.8),0 0 18px rgba(251,248,242,.45)!important}
+html:root:root #p-accueil .hero .h-txt > .tel-hero{text-shadow:0 0 1px #FBF8F2,0 0 2px #FBF8F2,0 0 6px #FBF8F2,0 0 12px rgba(251,248,242,.8)!important}
+html:root:not(.clair) #p-accueil .hero h1.eyebrow .to-m{color:#E4C27A!important;filter:drop-shadow(0 0 2px #0C1222) drop-shadow(0 0 7px rgba(12,18,34,.95))}
+html:root:not(.clair) #p-accueil .hero h1.eyebrow .to-t b{color:#E4C27A!important}
+html:root:not(.clair) #p-accueil .hero h1.eyebrow .to-t small{color:#E9E1D2!important}
+html:root:not(.clair) #p-accueil .hero .slogan{color:#F6F1E7!important}
+html:root:not(.clair) #p-accueil .hero .slogan em{color:#E4C27A!important}
+html:root:not(.clair) #p-accueil .hero .tel-hero{color:#E9E1D2!important}
+html:root:not(.clair) #p-accueil .hero .tel-hero .tel-btn{color:#F0D9A0!important}
+html:root:not(.clair) #p-accueil .hero :is(.offre-une,.offre-note){background:rgba(12,18,34,.78)!important;border-color:rgba(201,165,92,.45)!important;color:#E9E1D2!important}
+html:root:not(.clair) #p-accueil .hero .lede-tel{color:#E9E1D2!important}
+html:root:root:not(.clair) #p-accueil .hero :is(h1.eyebrow small,.lede-tel,.slogan,.slogan em,.tel-hero){text-shadow:0 0 2px #0C1222,0 0 8px rgba(12,18,34,.95),0 0 16px rgba(12,18,34,.6)!important}
+}
+@media (max-width:360px){
+html:root #p-accueil .hero .tel-hero{font-size:.86rem!important;gap:6px!important}
+html:root #p-accueil .hero .tel-hero .tel-btn{font-size:1rem!important;padding:0 2px!important}
+}
+/* « 19€ pour vous » : plus de pastille vert menthe. Le montant prend une couleur franche (rouge vif le jour, or la nuit), souligné d'un trait plein de 3 px aux bouts arrondis (or le jour, vermillon la nuit) ; il ne se coupe jamais en deux lignes. Texte inchangé (choix du 4 décembre 2026).
+   Arrêté du 17 mars 2015, art. 5 (Légifrance, en vigueur, lu le 04/12/2026) : l'avantage fiscal est « exprimée dans une police de caractère d'imprimerie de taille inférieure à celle de l'information sur le prix » : le prix (« 1re séance : 38€ ») reste donc toujours écrit plus grand que le « 19€ pour vous ». */
+html:root .offre-une strong{font-size:1.12em}
+html:root .offre-une .pv{display:inline;position:relative;white-space:nowrap;background:none!important;color:#B3261E!important;border-radius:0!important;padding:0 1px!important;font-weight:800!important;font-size:1em!important;letter-spacing:0;text-shadow:0 0 1px #FAF6EE,0 0 3px #FAF6EE,0 0 6px rgba(250,246,238,.95),0 0 12px rgba(250,246,238,.85)!important}
+html:root .offre-une .pv::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;border-radius:3px;background:linear-gradient(90deg,#A8741A,#D1A24A 50%,#A8741A);pointer-events:none}
+html:root:not(.clair) .offre-une .pv{color:#FFD27A!important;text-shadow:0 0 3px rgba(8,12,24,.95),0 0 10px rgba(8,12,24,.95)!important}
+html:root:not(.clair) .offre-une .pv::after{background:linear-gradient(90deg,#E0572E,#F27A4E 50%,#E0572E)}
+@media (max-width:860px){
+html:root #p-accueil .hero .offre-une strong{font:700 1.42em/1.25 var(--f-display)!important;letter-spacing:-.005em}
+html:root .offre-une .pv{text-shadow:none!important;font-size:1.04em!important}
+}
+/* Tarifs : même idée, sans pastille ; le montant après crédit d'impôt prend la police des prix, la couleur lisible de sa carte et un trait plein de 3 px, de la couleur qui ressort le mieux sur chaque carte. */
+#lc-nouvelle-lune{--trait:#FF9A66}#lc-clair-de-lune{--trait:#B8862A}#lc-trois-lunes{--trait:#B3261E}#lc-eclipse{--trait:#FF8A3D}
+html:root body #p-tarifs .tf3 .lunes-g .lune-c .lune-v b{position:relative;background:none!important;border-radius:0!important;padding:0 2px 7px!important;color:var(--pill)!important;text-shadow:none!important;font:700 1.3rem/1.15 var(--f-display)!important}
+html:root body #p-tarifs .tf3 .lunes-g .lune-c .lune-v b::before{content:"";position:absolute;left:0;right:0;bottom:1px;height:3px;border-radius:3px;background:var(--trait,var(--bord));pointer-events:none}
+html:root body #p-tarifs #lc-clair-de-lune .lune-v b{color:var(--pillt)!important}
+@media (max-width:860px){html:root body #p-tarifs .tf3 .lunes-g .lune-c .lune-v b{font-size:1.08rem!important}}
