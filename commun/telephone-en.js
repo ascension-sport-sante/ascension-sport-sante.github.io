@@ -285,3 +285,39 @@
   }
   addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); });
 })();
+
+/* Téléphone : toujours la dernière version. Le téléphone garde les pages en mémoire (jusqu'à 10 min chez GitHub, parfois plus
+   quand l'onglet reste ouvert ou que le site est sur l'écran d'accueil). À l'ouverture et au retour sur le site, une petite
+   demande (en-tête seulement, sans télécharger la page) compare la date de la page affichée à celle du serveur ; si le serveur
+   a plus récent, la page est rechargée une fois. Jamais pendant une saisie, jamais en boucle. */
+(function () {
+  if (!window.matchMedia || !matchMedia("(max-width:860px)").matches || !window.fetch) return;
+  if (!/^https?:$/.test(location.protocol)) return;
+  var url = location.pathname + location.search, dernier = 0;
+  function date(s) { // document.lastModified : « MM/JJ/AAAA hh:mm:ss » en heure locale
+    var m = /(\d+)\/(\d+)\/(\d+) (\d+):(\d+):(\d+)/.exec(s || "");
+    return m ? new Date(+m[3], m[1] - 1, +m[2], +m[4], +m[5], +m[6]).getTime() : NaN;
+  }
+  function saisie() {
+    var a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+    return [].some.call(document.querySelectorAll("form input:not([type=hidden]):not([type=radio]):not([type=checkbox]), form textarea"), function (c) { return c.value; });
+  }
+  function verifier() {
+    var t = Date.now();
+    if (t - dernier < 30000 || document.hidden) return;
+    dernier = t;
+    var ici = date(document.lastModified);
+    if (isNaN(ici)) return;
+    fetch(url, { method: "HEAD", cache: "no-store" }).then(function (r) {
+      var lm = r.ok && r.headers.get("last-modified"), serveur = lm ? Date.parse(lm) : NaN;
+      if (isNaN(serveur) || serveur - ici < 2000 || saisie()) return;
+      try { if (sessionStorage.getItem("ascension-maj") === lm) return; sessionStorage.setItem("ascension-maj", lm); } catch (x) { return; }
+      // la nouvelle page remplace l'ancienne dans la mémoire du téléphone, puis on l'affiche
+      fetch(url, { cache: "reload" }).then(function () { location.reload(); }, function () {});
+    }, function () {});
+  }
+  verifier();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) verifier(); });
+  addEventListener("pageshow", function (e) { if (e.persisted) { dernier = 0; verifier(); } });
+})();
