@@ -610,6 +610,30 @@
   [
    "<a class=\"bb-cta\" href=\"/etre-appele/\">Être appelé</a>",
    "<a class=\"bb-cta\" href=\"/en/call-back/\">Request a call</a>"
+  ],
+  [
+   "\"Sur cette page\"",
+   "\"On this page\""
+  ],
+  [
+   "aria-hidden=\"true\">Sur cette page</p>",
+   "aria-hidden=\"true\">On this page</p>"
+  ],
+  [
+   "\"Voir les N autres textes\"",
+   "\"See the N other texts\""
+  ],
+  [
+   "\"Voir l’autre texte\"",
+   "\"See the other text\""
+  ],
+  [
+   "\"Faites glisser pour lire la suite\"",
+   "\"Swipe to read more\""
+  ],
+  [
+   "\"/site.webmanifest\"",
+   "\"/site-en.webmanifest\""
   ]
  ],
  "/commun/736ce84444.js": [

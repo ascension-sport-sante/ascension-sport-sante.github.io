@@ -1717,7 +1717,7 @@ html:root #p-accueil .hero .tel-hero{order:2!important;display:flex!important;ju
 html:root #p-accueil .hero .tel-hero .tel-btn{min-height:44px!important;background:transparent!important;border:0!important;padding:0 4px!important;color:#7A1610!important;font-size:1.08rem!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 html:root #p-accueil .hero .offre-une{order:5!important;margin:18px 0 0!important;padding:14px 16px 10px!important;border:1px solid rgba(176,138,60,.55)!important;border-bottom:0!important;border-radius:14px 14px 0 0!important;background:rgba(253,250,243,.9)!important;font-size:.97rem!important;line-height:1.5!important;color:#2B241D!important}
 html:root #p-accueil .hero .offre-note{order:6!important;margin:0!important;padding:0 16px 14px!important;border:1px solid rgba(176,138,60,.55)!important;border-top:0!important;border-radius:0 0 14px 14px!important;background:rgba(253,250,243,.9)!important;font-size:.78rem!important;line-height:1.45!important;color:#4A4036!important;max-width:none!important}
-html:root #p-accueil .hero .lede-tel{order:7!important;margin:18px 0 0!important;font-size:1rem!important;line-height:1.5!important;color:#2B241D!important}
+html:root #p-accueil .hero .lede-tel{order:0!important;margin:12px 0 20px!important;font:600 1.16rem/1.45 var(--f-body)!important;letter-spacing:-.005em;color:#1F1A14!important}
 html:root:root #p-accueil .hero :is(h1.eyebrow small,.lede-tel){text-shadow:0 0 1px #FBF8F2,0 0 2px #FBF8F2,0 0 7px rgba(251,248,242,.95),0 0 14px rgba(251,248,242,.6)!important}
 html:root:root #p-accueil .hero .h-txt > .slogan,html:root:root #p-accueil .hero .slogan em{text-shadow:0 0 2px rgba(251,248,242,.95),0 0 9px rgba(251,248,242,.8),0 0 18px rgba(251,248,242,.45)!important}
 html:root:root #p-accueil .hero .h-txt > .tel-hero{text-shadow:0 0 1px #FBF8F2,0 0 2px #FBF8F2,0 0 6px #FBF8F2,0 0 12px rgba(251,248,242,.8)!important}
@@ -1729,7 +1729,7 @@ html:root:not(.clair) #p-accueil .hero .slogan em{color:#E4C27A!important}
 html:root:not(.clair) #p-accueil .hero .tel-hero{color:#E9E1D2!important}
 html:root:not(.clair) #p-accueil .hero .tel-hero .tel-btn{color:#F0D9A0!important}
 html:root:not(.clair) #p-accueil .hero :is(.offre-une,.offre-note){background:rgba(12,18,34,.78)!important;border-color:rgba(201,165,92,.45)!important;color:#E9E1D2!important}
-html:root:not(.clair) #p-accueil .hero .lede-tel{color:#E9E1D2!important}
+html:root:not(.clair) #p-accueil .hero .lede-tel{color:#F6EFE2!important}
 html:root:root:not(.clair) #p-accueil .hero :is(h1.eyebrow small,.lede-tel,.slogan,.slogan em,.tel-hero){text-shadow:0 0 2px #0C1222,0 0 8px rgba(12,18,34,.95),0 0 16px rgba(12,18,34,.6)!important}
 }
 @media (max-width:360px){
@@ -1753,3 +1753,77 @@ html:root body #p-tarifs .tf3 .lunes-g .lune-c .lune-v b{position:relative;backg
 html:root body #p-tarifs .tf3 .lunes-g .lune-c .lune-v b::before{content:"";position:absolute;left:0;right:0;bottom:1px;height:3px;border-radius:3px;background:var(--trait,var(--bord));pointer-events:none}
 html:root body #p-tarifs #lc-clair-de-lune .lune-v b{color:var(--pillt)!important}
 @media (max-width:860px){html:root body #p-tarifs .tf3 .lunes-g .lune-c .lune-v b{font-size:1.08rem!important}}
+/* Téléphone : sommaire des pages longues, extraits de sources repliés, zones à glisser signalées, étapes et carte de l'auteur resserrées */
+.tel-som,.cites-plus,.glisse-aide,.pst-tel.glisse-tel{display:none}
+@media (max-width:860px){
+ html:root .tel-som{display:block;position:relative;z-index:2;margin:4px 20px 8px;padding:12px 16px 4px;border:1px solid rgba(201,165,92,.4);border-radius:var(--r-c,16px);background:rgba(12,18,34,.78)}
+ html.clair .tel-som{border-color:rgba(176,138,60,.38);background:rgba(243,237,227,.86)}
+ .tel-som-t{margin:0 0 2px!important;font:700 .84rem/1.3 var(--f-body)!important;letter-spacing:.03em;color:var(--gold)!important}
+ .tel-som ul{list-style:none;margin:0;padding:0}
+ .tel-som li{margin:0;padding:0}
+ .tel-som li+li{border-top:1px solid var(--line)}
+ .tel-som a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;padding:8px 0;color:var(--fort,#FFF7E6)!important;font:600 1rem/1.3 var(--f-body)!important;text-decoration:none!important}
+ .tel-som a::after{content:"";flex:none;width:7px;height:7px;margin:-5px 4px 0 0;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg)}
+ .tel-som a:active{opacity:.7}
+ .cite-repli{display:none!important}
+ html:root .cites-plus{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin:12px 0 0;padding:10px 16px;border:1px solid rgba(201,165,92,.45);border-radius:var(--r-c,16px);background:rgba(12,18,34,.6);color:var(--fort,#FFF7E6);font:700 1rem/1.2 var(--f-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+ html.clair .cites-plus{border-color:rgba(176,138,60,.45);background:rgba(243,237,227,.86)}
+ .cites-plus::after{content:"";flex:none;width:7px;height:7px;margin-top:-5px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg)}
+ .cites-plus:active{opacity:.75}
+ html:root .pst-tel.glisse-tel{display:flex}
+ .glisse-tel .pst-tel-b i{animation:none!important;transform:scaleX(.33);transition:transform .12s linear}
+ html:root .estampes+.glisse-tel .pst-tel-n{color:#8A7550}
+ html:root .glisse-aide{display:block;margin:6px 0 0;text-align:center;font-size:.88rem;line-height:1.3;color:var(--text-2);opacity:.85}
+}
+@media (max-width:760px){
+ html:root .chemin:not(.frise){gap:14px}
+ html:root .chemin:not(.frise)::before,html:root .chemin:not(.frise)::after{display:none}
+ html:root .chemin:not(.frise)>.etape{display:block;position:relative}
+ html:root .chemin:not(.frise)>.etape .k{position:absolute;left:14px;top:14px;width:46px;height:46px;z-index:2}
+ html:root .chemin:not(.frise)>.etape .et-t{padding:14px 16px 16px}
+ html:root .chemin:not(.frise)>.etape .et-t :is(small,h3){margin-left:58px}
+ html:root .chemin:not(.frise)>.etape .et-t small{padding-top:5px}
+ html:root .chemin:not(.frise)>.etape .et-t h3{min-height:28px}
+ html:root .chemin:not(.frise)>.etape .et-t p{margin-top:6px}
+ html:root .bes-coach{display:block}
+ html:root .bes-coach .sigil{float:left;width:48px;height:48px;margin:2px 12px 2px 0}
+ html:root .bes-coach>div{display:block}
+ html:root .bes-coach>div>p+p{margin-top:8px}
+}
+/* Téléphone : haut de l'accueil au millimètre. Titre sur deux lignes à toutes les largeurs ; l'encadré 38 € / 19 € et sa note
+   tiennent sur le premier écran (barres du navigateur ouvertes), du plus petit iPhone aux grands Android. Trois paliers de hauteur. */
+@media (max-width:860px){
+ html:root:root #p-accueil .hero{padding-top:80px!important}
+ html:root:root #p-accueil .hero h1{margin-bottom:8px!important}
+ html:root:root #p-accueil .hero .slogan{font-size:min(37px,calc((100vw - 40px) / 10.05))!important;line-height:1.04!important;margin-bottom:0!important}
+ html:root:root #p-accueil .hero .slogan em{display:block}
+ html:root:root #p-accueil .hero .lede-tel{margin:12px 0 20px!important;line-height:1.42!important}
+ html:root:root #p-accueil .hero .actions .btn{min-height:52px!important}
+ html:root:root #p-accueil .hero .tel-hero{margin-top:10px!important}
+ html:root:root #p-accueil .hero .offre-une{margin-top:16px!important;padding-top:13px!important}
+ html:root:root #p-accueil .hero .offre-note{line-height:1.42!important;padding-bottom:13px!important}
+}
+@media (max-width:380px){
+ html:root:root #p-accueil .hero .lede-tel{font-size:1.06rem!important}
+}
+@media (max-width:860px) and (max-height:700px){
+ html:root:root #p-accueil .hero{padding-top:70px!important}
+ html:root:root #p-accueil .hero h1{margin-bottom:6px!important}
+ html:root:root #p-accueil .hero .slogan{font-size:min(35px,calc((100vw - 40px) / 10.05))!important}
+ html:root:root #p-accueil .hero .lede-tel{margin:10px 0 16px!important;line-height:1.4!important}
+ html:root:root #p-accueil .hero .actions .btn{min-height:50px!important}
+ html:root:root #p-accueil .hero .tel-hero{margin-top:8px!important}
+ html:root:root #p-accueil .hero .offre-une{margin-top:12px!important;padding-top:12px!important}
+ html:root:root #p-accueil .hero .offre-note{line-height:1.36!important;padding-bottom:12px!important}
+}
+@media (max-width:860px) and (max-height:600px){
+ html:root:root #p-accueil .hero{padding-top:58px!important}
+ html:root:root #p-accueil .hero .slogan{font-size:min(30px,calc((100vw - 40px) / 10.05))!important}
+ html:root:root #p-accueil .hero .lede-tel{font-size:1rem!important;line-height:1.35!important;margin:8px 0 10px!important}
+ html:root:root #p-accueil .hero .actions .btn{min-height:46px!important}
+ html:root:root #p-accueil .hero .tel-hero{margin-top:2px!important}
+ html:root:root #p-accueil .hero .offre-une{margin-top:8px!important;padding-top:9px!important;line-height:1.38!important}
+ html:root:root #p-accueil .hero .offre-note{font-size:.76rem!important;line-height:1.28!important;padding-bottom:9px!important}
+}
+@media (max-width:860px) and (max-height:700px){html:root:root:lang(en) #p-accueil .hero .lede-tel{font-size:1.02rem!important}}
+@media (max-width:860px) and (max-height:600px){html:root:root:lang(en) #p-accueil .hero .lede-tel{font-size:.94rem!important;line-height:1.28!important}html:root:root:lang(en) #p-accueil .hero .offre-note{font-size:.74rem!important}html:root:root:lang(en) #p-accueil .hero{padding-top:58px!important}html:root:root:lang(en) #p-accueil .hero .tel-hero{margin-top:0!important}html:root:root:lang(en) #p-accueil .hero h1{margin-bottom:4px!important}html:root:root:lang(en) #p-accueil .hero .lede-tel{margin:6px 0 8px!important}html:root:root:lang(en) #p-accueil .hero .offre-une{margin-top:6px!important}}

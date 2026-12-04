@@ -142,3 +142,119 @@
   document.addEventListener("focusout", function () { tape = false; setTimeout(maj, 50); });
   maj();
 })();
+
+/* Téléphone : pages longues. Sommaire « Sur cette page » juste sous le haut de page (situations, À propos, Méthode),
+   et extraits de sources empilés repliés : le premier reste visible, les autres s'ouvrent d'un toucher (chacun garde sa source) */
+(function () {
+  if (!window.matchMedia || !matchMedia("(max-width:860px)").matches) return;
+  var main = document.querySelector("main");
+  if (!main) return;
+  var hero = main.querySelector("section.bes-hero, #sensei, #grades");
+  var parent = hero && hero.parentNode;
+  if (hero && !parent.querySelector(".tel-som")) {
+    var parties = [], s = hero.nextElementSibling;
+    for (; s; s = s.nextElementSibling) {
+      if (s.tagName !== "SECTION" || s.hidden) continue;
+      var h = s.querySelector("h2");
+      if (!h) continue;
+      var t = (h.innerText || h.textContent).replace(/\s+/g, " ").trim();
+      if (!t) continue;
+      if (!s.id) s.id = "s-" + t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+      parties.push([s.id, t]);
+    }
+    if (parties.length >= 3) {
+      var nav = document.createElement("nav");
+      nav.className = "tel-som";
+      nav.setAttribute("aria-label", "On this page");
+      var html = '<p class="tel-som-t" aria-hidden="true">On this page</p><ul>';
+      parties.forEach(function (p) { html += '<li><a href="#' + p[0] + '"></a></li>'; });
+      nav.innerHTML = html + "</ul>";
+      [].forEach.call(nav.querySelectorAll("a"), function (a, i) { a.textContent = parties[i][1]; });
+      parent.insertBefore(nav, hero.nextSibling);
+      nav.addEventListener("click", function (e) {
+        var a = e.target.closest("a");
+        var cible = a && document.getElementById(a.getAttribute("href").slice(1));
+        if (!cible) return;
+        e.preventDefault();
+        var tete = document.querySelector("header.top");
+        var hd = tete ? tete.offsetHeight : 56;
+        var debut = cible.querySelector(".sec-head, .eyebrow, h2") || cible;
+        var y = debut.getBoundingClientRect().top + scrollY - hd - 14;
+        scrollTo({ top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        var h2 = cible.querySelector("h2");
+        if (h2) { h2.setAttribute("tabindex", "-1"); h2.focus({ preventScroll: true }); }
+      });
+    }
+  }
+  [].forEach.call(main.querySelectorAll(".bes-cites"), function (c) {
+    if (c.closest(".fusion") || /auto|scroll/.test(getComputedStyle(c).overflowX)) return;
+    var L = [].filter.call(c.children, function (x) { return x.classList.contains("washi-c"); });
+    if (L.length < 2) return;
+    var reste = L.slice(1);
+    reste.forEach(function (x) { x.classList.add("cite-repli"); });
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "cites-plus";
+    b.textContent = reste.length > 1 ? "See the N other texts".replace("N", reste.length) : "See the other text";
+    c.parentNode.insertBefore(b, c.nextSibling);
+    b.addEventListener("click", function () {
+      reste.forEach(function (x) { x.classList.remove("cite-repli"); });
+      b.parentNode.removeChild(b);
+      reste[0].setAttribute("tabindex", "-1");
+      reste[0].focus({ preventScroll: true });
+    });
+  });
+})();
+
+/* Téléphone : les zones à faire glisser se voient (barre d'avancement + « 1 / 3 », comme sur Méthode) */
+(function () {
+  if (!window.matchMedia || !matchMedia("(max-width:860px)").matches) return;
+  [].forEach.call(document.querySelectorAll("main .fusion .bes-cites, main ol.estampes"), function (z) {
+    var L = [].filter.call(z.children, function (x) { return x.offsetWidth > 0; });
+    if (L.length < 2 || z.scrollWidth <= z.clientWidth + 10) return;
+    var t = document.createElement("div");
+    t.className = "pst-tel glisse-tel";
+    t.setAttribute("aria-hidden", "true");
+    t.innerHTML = '<div class="pst-tel-b"><i></i></div><span class="pst-tel-n"></span>';
+    z.parentNode.insertBefore(t, z.nextSibling);
+    if (z.classList.contains("bes-cites")) {
+      var aide = document.createElement("p");
+      aide.className = "glisse-aide";
+      aide.setAttribute("aria-hidden", "true");
+      aide.textContent = "Swipe to read more";
+      t.parentNode.insertBefore(aide, t.nextSibling);
+    }
+    var barre = t.querySelector("i"), n = t.querySelector(".pst-tel-n"), raf = 0;
+    function maj() {
+      raf = 0;
+      var max = z.scrollWidth - z.clientWidth, p = max > 0 ? Math.min(1, Math.max(0, z.scrollLeft / max)) : 0;
+      var c = z.getBoundingClientRect(), m = c.left + c.width / 2, best = 0, d = 1e9;
+      L.forEach(function (x, i) { var r = x.getBoundingClientRect(), e = Math.abs(r.left + r.width / 2 - m); if (e < d) { d = e; best = i; } });
+      if (p > 0.98) best = L.length - 1;
+      barre.style.transform = "scaleX(" + (1 / L.length + (1 - 1 / L.length) * p).toFixed(3) + ")";
+      n.textContent = best + 1 + " / " + L.length;
+    }
+    z.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(maj); }, { passive: true });
+    maj();
+  });
+})();
+
+/* Téléphone : couleur de la barre du navigateur accordée à l'en-tête (clair ou sombre), et ajout possible à l'écran d'accueil */
+(function () {
+  if (!window.matchMedia || !matchMedia("(max-width:860px)").matches) return;
+  var R = document.documentElement;
+  var meta = document.querySelector('meta[name="theme-color"][media]');
+  if (meta && window.MutationObserver) {
+    var teinte = function () { meta.setAttribute("content", R.classList.contains("clair") ? "#32584E" : "#0C1222"); };
+    teinte();
+    new MutationObserver(teinte).observe(R, { attributes: true, attributeFilter: ["class"] });
+  }
+  // Ajout à l'écran d'accueil (menu du navigateur) : nom court, icône, ouverture sur l'accueil ; le navigateur ne le propose pas tout seul
+  if (!document.querySelector('link[rel="manifest"]')) {
+    var l = document.createElement("link");
+    l.rel = "manifest";
+    l.href = "/site-en.webmanifest";
+    document.head.appendChild(l);
+  }
+  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); });
+})();
