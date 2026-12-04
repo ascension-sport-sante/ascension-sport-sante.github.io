@@ -1901,7 +1901,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Téléphone : fin de l'accueil, des parcours et de Méthode = « Comment ça se passe » puis le formulaire dans la page (ajoutés par telephone.js) ;
    sur l'accueil, un parcours touché se déplie (deux phrases de sa page, un lien pour tout lire) */
 @media (max-width:860px){
- html:root .tel-fin{position:relative;z-index:2;min-height:0!important;padding:30px 0 44px!important;background:none!important}
+ html:root .tel-fin{position:relative;z-index:2;min-height:0!important}
+ /* le même papier que les autres parties (texte jamais posé sur la peinture) ; fondu court en bas pour que la note reste sur le papier */
+ html:root body main section.sec.tel-fin:not(#z){padding-bottom:64px!important}
+ html.clair .tel-fin{background:linear-gradient(180deg,#f3ede300,#f3ede3e3 96px,#f3ede3e3 calc(100% - 48px),#f3ede300)!important}
+ html:not(.clair) .tel-fin{background:linear-gradient(180deg,#0c122200,#0c1222e3 96px,#0c1222e3 calc(100% - 48px),#0c122200)!important}
  html:root .tel-fin .wrap{max-width:560px;margin:0 auto;padding:0 20px}
  html:root .tel-fin .sec-head{margin:0 0 20px!important;text-align:left!important}
  .tf-etapes{list-style:none;margin:0;padding:0;position:relative}
