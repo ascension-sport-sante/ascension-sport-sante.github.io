@@ -1561,3 +1561,48 @@ html:not(.clair) .pst-tel-n{color:#C9B48A}
 html.confort .d-appui{transform:none!important}
 html.confort .pst-in{transform:none!important}
 html.confort .pst-h{opacity:1!important;transform:none!important}
+
+/* ===== Audit mobile, étape 1 (4 décembre 2026) : lisibilité sur téléphone. L’ordinateur ne change pas. ===== */
+@media (max-width:860px){
+/* F9 : à la première visite, les portes s’ouvrent dès 0,25 s par la feuille de style, sans attendre le script */
+.shoji .sd-l{animation:sj-l2 .5s cubic-bezier(.77,0,.18,1) .25s forwards!important}
+.shoji .sd-r{animation:sj-r2 .5s cubic-bezier(.77,0,.18,1) .25s forwards!important}
+.shoji{animation:sj-off 0s linear .8s forwards!important}
+.shoji:after{display:none}
+/* F9 : les portes peuvent s’ouvrir avant le script ; le texte du haut attend alors le script pour monter une seule fois (pas d’apparition, disparition, réapparition) */
+html.sj-wait:not(.js-anim) .hero .reveal:not(.titre-or){opacity:0}
+/* F3 : papier presque uni derrière les sections de texte ; la peinture respire entre les sections */
+html.clair :is(.pro-sec,.seance,.suite-sec){background:linear-gradient(180deg,#f3ede300,#f3ede3e3 9%,#f3ede3e3 91%,#f3ede300)!important}
+html:not(.clair) :is(.pro-sec,.seance,.suite-sec){background:linear-gradient(180deg,#0c122200,#0c1222e3 9%,#0c1222e3 91%,#0c122200)!important}
+/* F3 : petits textes posés sur la peinture du haut de page : une lueur de papier les détache */
+html.clair :is(.hero,.p-hero,.bes-hero) :is(.eyebrow,.kicker,nav.fil,.bes-ariane,.to-t small,p.lede,p.body,p.bes-promesse){text-shadow:0 0 .35em #f3ede3,0 0 .8em #f3ede3,0 0 1.4em #f3ede3cc}
+html:not(.clair) :is(.hero,.p-hero,.bes-hero) :is(.eyebrow,.kicker,nav.fil,.bes-ariane,.to-t small,p.lede,p.body,p.bes-promesse){text-shadow:0 0 .35em #0c1222,0 0 .8em #0c1222,0 0 1.4em #0c1222cc}
+/* F10 : haut des pages situation (Séniors, Mal de dos…) : le sur-titre redit le titre, il laisse la place ; une accroche nette puis le texte */
+.bes-hero p.eyebrow{display:none!important}
+html:not(.confort) .bes-hero .bes-promesse{font-size:1.125rem!important;line-height:1.4!important;margin-top:10px!important}
+html:not(.confort) .bes-hero p.lede{font-size:1rem!important;line-height:1.55!important}
+/* F2 : une échelle de texte. Texte courant 16 px, notes 14 px au minimum (mode normal ; « Textes plus grands » agrandit déjà tout) */
+html:not(.confort) :is(#principal,#contenu) p.body{font-size:1rem!important}
+html:not(.confort) #principal #prestations .card-p p:not(.cp-tag){font-size:1rem!important;line-height:1.45!important;-webkit-line-clamp:3}
+html:not(.confort) #principal #prestations .card-p .cp-tag{font-size:.875rem!important}
+html:not(.confort) #principal #apropos .col-txt p{font-size:1rem!important}
+html:not(.confort) #principal .aida .peurs-q{font-size:1.0625rem!important}
+html:not(.confort) #principal .aida .peurs-a{font-size:1rem!important;line-height:1.5!important}
+html:not(.confort) #principal .fusion .bes-cites figcaption{font-size:.875rem!important}
+html:not(.confort) :is(#principal,#contenu) :is(.medecin p,.est-t,.cha-p p,.voie-c p,.bil-v,.r-ici-x,.peurs-a){font-size:1rem!important}
+html:not(.confort) :is(#principal,#contenu) .cha-lead{font-size:1.0625rem!important}
+html:not(.confort) :is(#principal,#contenu) :is(.apr-src,.apr-src a,.st,.st span,.voies-source,.voies-source small,.tf-mentions,.tf-notes,.tf-notes span,figcaption,figcaption a,.scroll p,.lune-p span,.lune-d,.ema-p,.est-s,.peurs-ex,.peurs-ex a,.bil-t small,.r-sub small){font-size:.875rem!important}
+html:not(.confort) :is(nav.fil,nav.fil a,nav.fil span,.bes-ariane,.bes-ariane a,.bes-ariane span){font-size:.875rem!important}
+/* F7 : les longs paragraphes hors haut de page s’alignent à gauche */
+:is(#principal,#contenu) :is(#la-voie .sec-head p.body,.voies-source,.r-ici-x,.ap-texte p.body,.est-t,.est-s){text-align:left!important}
+/* F16 : liens du fil d’Ariane plus faciles à toucher, sans rien déplacer */
+:is(nav.fil,.bes-ariane) a{display:inline-block;padding:10px 6px;margin:-10px -6px}
+/* F13 : « Textes plus grands » : la plume seule dans l’en-tête ; sur les cartes Tarifs, le prix passe sous le nom (le nom n’est plus recouvert) */
+html.confort .top .brand>span:not(.mini){display:none}
+html.confort .tf3 .lunes-g .lune-c{grid-template-columns:52px minmax(0,1fr)!important;grid-template-areas:"img t" "img n" "img p" "img v"!important}
+html.confort .tf3 .lunes-g .lune-c :is(.lune-p,.lune-v){justify-self:start!important}
+html.confort .tf3 .lunes-g .lune-c .lune-p{margin-top:6px!important}
+/* Carte Éclipse : « la séance pour deux » (« per session for two ») sur deux lignes, pour que « À deux · même foyer fiscal » ait la place */
+html:not(.confort) .tf3 #lc-eclipse .lune-p span{max-width:5.2em;text-align:left;line-height:1.2}
+html[lang=en]:not(.confort) .tf3 #lc-eclipse .lune-p span{max-width:6.3em}
+}
