@@ -95,60 +95,30 @@
   addEventListener("resize", ecran);
 })();
 
-/* Téléphone : « Être appelé » aux seuls moments où l'on décide : fin du quiz (les deux réponses reprises dans le formulaire), Tarifs
-   (sous les formules et leurs notes) et fin de Méthode et des quatre parcours. Jamais deux boutons d'appel à l'écran : la barre du bas
-   se cache quand l'un d'eux est visible. Même fenêtre « Être appelé » que le haut. */
+/* Téléphone : en fin de page, un seul lien vers la question suivante (pas de bouton d'appel en plus : la barre du bas suffit).
+   Fin d'un parcours → les tarifs ; fin de Méthode → le quiz de l'accueil, ouvert à l'arrivée. */
 (function () {
   if (!window.matchMedia || !matchMedia("(max-width:860px)").matches) return;
-  var T = { appel: "Request a call", etape: "Next step", texte: "I’ll call you back to answer your questions. The call commits you to nothing.", tel: "Prefer to call?", num: "+33 7 82 34 87 91", page: "/en/call-back/" };
-  var fenetre = !!document.querySelector("#rituel, .source-rituel");
-  function bouton(cls, modele) {
-    var a = document.createElement("a");
-    a.className = "btn" + (cls ? " " + cls : "");
-    a.href = fenetre ? "#contact" : T.page;
-    a.textContent = modele ? modele.textContent.trim() : T.appel;
-    if (modele) ["data-pour", "data-besoin"].forEach(function (k) { var v = modele.getAttribute(k); if (v != null) a.setAttribute(k, v); });
-    return a;
+  var T = { prix: ["How much does it cost? See the prices", "/en/pricing/"], quiz: ["Which program is right for me? Two questions to find it", "/en/#trouver"] };
+  // Arrivée sur l'accueil par le lien du quiz : le quiz est déjà ouvert
+  if (location.hash === "#trouver") {
+    var qb = document.getElementById("quiz-bloc"), qo = document.querySelector('.quiz-ouvre button[aria-controls="quiz-bloc"]');
+    if (qb && qb.hidden) { qb.hidden = false; if (qo) qo.setAttribute("aria-expanded", "true"); }
   }
-  function bloc(modele) {
-    var d = document.createElement("div");
-    d.className = "tel-suite";
-    d.innerHTML = '<p class="tel-suite-e">' + T.etape + '</p><p class="tel-suite-p">' + T.texte + '</p>';
-    d.appendChild(bouton("", modele));
-    var p = document.createElement("p");
-    p.className = "tel-suite-tel";
-    p.innerHTML = T.tel + ' <a href="tel:+33782348791">' + T.num + '</a>';
-    d.appendChild(p);
-    return d;
-  }
-  // 1) Quiz : « Être appelé » sous « Découvrir … » ; pour qui et le besoin passent dans le formulaire (mêmes valeurs que les pages parcours)
-  var quiz = document.querySelector(".quiz"), act = quiz && quiz.querySelector(".q-act");
-  if (act && !act.querySelector(".q-appel")) {
-    var qa = bouton("ghost q-appel"), voir = act.querySelector(".q-voir");
-    act.insertBefore(qa, voir ? voir.nextSibling : act.firstChild);
-    var POUR = { moi: "0", enfant: "1", proche: "2" }, BESOIN = { eveil: "Prendre soin de sa santé", elan: "Être en forme", envol: "Être en forme" };
-    quiz.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("button");
-      if (!b) return;
-      if (b.dataset.pour) {
-        qa.setAttribute("data-pour", POUR[b.dataset.pour] || "0");
-        if (b.dataset.pour === "enfant") qa.setAttribute("data-besoin", "Enfants et ados"); else qa.removeAttribute("data-besoin");
-      } else if (b.dataset.p && BESOIN[b.dataset.p]) qa.setAttribute("data-besoin", BESOIN[b.dataset.p]);
-    });
-  }
-  // 2) Tarifs : après les formules et leurs notes (l'astérisque reste juste sous les prix), avant le lien vers les questions
-  var faq = document.querySelector("#formules .tf-faq");
-  if (faq && !document.querySelector(".tel-suite")) faq.parentNode.insertBefore(bloc(), faq);
-  // 3) Fin de Méthode et des quatre parcours : « Prochaine étape », si la dernière partie n'a pas déjà de bouton
-  var page = document.querySelector("#p-sante, #p-forme, #p-envol, #p-enfants, #p-methode");
-  if (page && !document.querySelector(".tel-suite")) {
-    var L = [].filter.call(page.querySelectorAll("section"), function (s) { return !s.hidden && !s.parentElement.closest("section") && s.offsetHeight > 40; });
-    L.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
-    var der = L[L.length - 1];
-    if (der && !der.querySelector('a.btn[href="#contact"], a.btn[href$="/etre-appele/"], a.btn[href$="/call-back/"]')) {
-      (der.querySelector(":scope > .wrap") || der).appendChild(bloc(document.querySelector('.p-hero .actions a.btn[href="#contact"]')));
-    }
-  }
+  var lien = document.querySelector("#p-sante, #p-forme, #p-envol, #p-enfants") ? T.prix : document.querySelector("#p-methode") ? T.quiz : null;
+  if (!lien || document.querySelector(".tel-suivant")) return;
+  var page = document.querySelector("main .page") || document.querySelector("main");
+  var L = [].filter.call(page.querySelectorAll("section"), function (s) { return !s.hidden && !s.parentElement.closest("section") && s.offsetHeight > 40; });
+  L.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+  var der = L[L.length - 1];
+  if (!der) return;
+  var p = document.createElement("p");
+  p.className = "tel-suivant";
+  var a = document.createElement("a");
+  a.href = lien[1];
+  a.textContent = lien[0];
+  p.appendChild(a);
+  (der.querySelector(":scope > .wrap") || der).appendChild(p);
 })();
 
 /* Téléphone : barre du bas « Appeler · Être appelé », toujours à portée de pouce. Elle se cache en haut de page (le bouton est déjà là),
