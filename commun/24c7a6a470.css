@@ -2024,3 +2024,12 @@ html.clair :is(a.card-p,.lune-c,.bil-c,.btn,.tel-btn,.r-ici-go,summary,button:no
 html:not(.clair) :is(a.card-p,.lune-c,.bil-c,.btn,.tel-btn,.r-ici-go,summary,button:not(.hud)):active{transform:scale(.97);filter:brightness(1.15)}
 @media (prefers-reduced-motion:reduce){:is(a.card-p,.lune-c,.bil-c,.btn,.tel-btn,.r-ici-go,summary,button):active{transform:none!important}}
 }
+/* Téléphone : petit rond « Être appelé » dans la barre du haut, posé dans l'espace libre (rien ne bouge), une fois le haut de page passé */
+.haut-cta{display:none}
+@media (max-width:860px){
+header.top .haut-cta.on{display:block;position:absolute;width:40px;height:40px;z-index:2;animation:hc-in .25s ease both}
+header.top .haut-cta .bb-cta{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid #D9B45F99;background:#D9B45F1F;color:#E9CF8A!important;text-decoration:none}
+header.top .haut-cta svg{width:18px;height:18px;fill:currentColor}
+@keyframes hc-in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){header.top .haut-cta.on{animation:none}}
+}

@@ -313,17 +313,25 @@
   });
 })();
 
-/* Téléphone : barre du bas « Appeler · Être appelé », toujours à portée de pouce. Elle se cache en haut de page (le bouton est déjà là),
+/* Téléphone : bouton « Être appelé » dans la barre du haut (plus de barre en bas). Il se cache en haut de page (le bouton est déjà là),
    dès qu'un autre bouton d'appel est à l'écran (jamais deux à la fois), sur le pied de page, sur un formulaire, pendant la saisie, et quand le menu ou la fenêtre « Être appelé » est ouvert (règles du CSS). */
 (function () {
   if (!window.matchMedia || !matchMedia("(max-width:860px)").matches) return;
   var R = document.documentElement;
   var bar = document.createElement("div");
-  bar.className = "barre-bas";
-  bar.setAttribute("role", "region");
-  bar.setAttribute("aria-label", "Contact rapide");
-  bar.innerHTML = '<a class="bb-tel" href="tel:+33782348791"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Appeler</span></a><a class="bb-cta" href="/etre-appele/">Être appelé</a>';
-  document.body.appendChild(bar);
+  bar.className = "haut-cta";
+  bar.innerHTML = '<a class="bb-cta" href="/etre-appele/" aria-label="Être appelé" title="Être appelé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l2.7.5 1.3 4.1-2 1.6a12.5 12.5 0 0 0 5.7 5.7l1.6-2 4.1 1.3.5 2.7c.1 1-.6 1.8-1.6 1.9C11.2 19.7 4.3 12.8 4.7 5.1c.1-1 .9-1.7 1.9-1.6z"/></svg></a>';
+  var hd = document.querySelector("header.top");
+  if (!hd) return;
+  hd.appendChild(bar);
+  // Petit rond posé par-dessus l'espace libre entre le nom et le menu : rien ne bouge dans la barre
+  function place() {
+    var nom = hd.querySelector(".brand b") || hd.querySelector(".brand"), menu = hd.querySelector(".som-btn, .nv-menu-btn"), h = hd.getBoundingClientRect();
+    if (!nom || !menu) return;
+    var a = nom.getBoundingClientRect(), m = menu.getBoundingClientRect();
+    bar.style.left = Math.round((a.right + m.left) / 2 - h.left - 20) + "px";
+    bar.style.top = Math.round(m.top + m.height / 2 - h.top - 20) + "px";
+  }
   // « Être appelé » descend jusqu'au formulaire de la page s'il y en a un ; sinon il ouvre la même petite fenêtre que le bouton du haut ; sans elle, le lien mène à la page
   bar.querySelector(".bb-cta").addEventListener("click", function (e) {
     if (window.ascVersFin) { e.preventDefault(); window.ascVersFin(); return; }
@@ -336,8 +344,9 @@
   var heroVu = true, cacheVu = false, tape = false;
   function maj() {
     var on = !heroVu && !cacheVu && !tape;
+    if (on && !bar.classList.contains("on")) place();
     bar.classList.toggle("on", on);
-    R.classList.toggle("bb-vue", on);
+    R.classList.toggle("hc-vue", on);
   }
   // Haut de page : barre cachée tant que le premier écran est encore bien visible (même quand la première partie est très longue)
   var raf = 0;
@@ -348,7 +357,7 @@
   }
   function plusTard() { if (!raf) raf = requestAnimationFrame(haut); }
   addEventListener("scroll", plusTard, { passive: true });
-  addEventListener("resize", plusTard);
+  addEventListener("resize", function () { plusTard(); place(); });
   haut();
   if ("IntersectionObserver" in window) {
     var vus = new Set();

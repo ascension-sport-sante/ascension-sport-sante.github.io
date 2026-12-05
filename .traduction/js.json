@@ -600,16 +600,8 @@
    "More details (optional): who it’s for, when to call you"
   ],
   [
-   "\"Contact rapide\"",
-   "\"Quick contact\""
-  ],
-  [
-   "<span>Appeler</span>",
-   "<span>Call</span>"
-  ],
-  [
-   "<a class=\"bb-cta\" href=\"/etre-appele/\">Être appelé</a>",
-   "<a class=\"bb-cta\" href=\"/en/call-back/\">Request a call</a>"
+   "<a class=\"bb-cta\" href=\"/etre-appele/\" aria-label=\"Être appelé\" title=\"Être appelé\">",
+   "<a class=\"bb-cta\" href=\"/en/call-back/\" aria-label=\"Request a call\" title=\"Request a call\">"
   ],
   [
    "\"Sur cette page\"",
