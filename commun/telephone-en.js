@@ -514,3 +514,15 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden) verifier(); });
   addEventListener("pageshow", function (e) { if (e.persisted) { dernier = 0; verifier(); } });
 })();
+
+/* Téléphone : un trait de pinceau entre les sections */
+(function () {
+  if (!window.matchMedia || !matchMedia("(max-width:860px)").matches) return;
+  var secs = [].filter.call(document.querySelectorAll("main .page > section.sec"), function (s) { return !s.hidden; });
+  secs.slice(1).forEach(function (s) {
+    var t = document.createElement("div");
+    t.className = "trait";
+    t.setAttribute("aria-hidden", "true");
+    s.parentNode.insertBefore(t, s);
+  });
+})();
