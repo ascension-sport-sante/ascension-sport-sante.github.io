@@ -1960,15 +1960,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  html:root :is(.tel-vis,.tel-tar) .wrap{max-width:560px;margin:0 auto;padding:0 20px}
 html:root :is(.tel-vis,.tel-tar) .sec-head{margin:0 0 16px!important;text-align:left!important}
 html:root :is(.tel-vis,.tel-tar) .sec-head p.body{margin:8px 0 0!important;text-align:left!important}
-.tv-l{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:22px}
-.tv-l li{margin:0;padding:2px 0 2px 16px;border-left:2px solid #B8893A}
-.tv-l p{margin:0!important;text-align:left!important}
-html:root .tv-l .tv-e{font:italic 500 .95rem/1.3 var(--f-display);color:#7A5520}
-html:root .tv-l .tv-p{margin-top:4px!important;font:600 1.25rem/1.3 var(--f-display)}
-html:root .tv-l .tv-d{margin-top:6px!important;font:400 .95rem/1.55 var(--f-body);opacity:.85}
-html:root .tel-vis .tv-f{margin:28px 0 4px!important;font:italic 600 1.35rem/1.3 var(--f-display);text-align:center!important}
-html:not(.clair) .tv-l .tv-e{color:#E2C27A}
-html:not(.clair) .tv-l li{border-left-color:#D9B45F}
+html:root .tel-vis .tv-g{list-style:none;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:4px -20px 0!important;padding:4px 20px 10px!important;scroll-padding-inline:20px}
+html:root .tel-vis .tv-g::-webkit-scrollbar{display:none}
+html:root .tel-vis .tv-c{flex:0 0 84%;scroll-snap-align:start;display:flex;flex-direction:column;margin:0;padding:20px 18px 14px;border-radius:14px;border:1px solid #B8893A66;border-top:3px solid #B8893A}
+html.clair .tel-vis .tv-c{background:#FBF8F2}
+html:not(.clair) .tel-vis .tv-c{background:#141B2E;border-color:#D9B45F55;border-top-color:#D9B45F}
+html:root .tel-vis .tv-c h3{margin:0 0 10px!important;font:600 1.2rem/1.25 var(--f-display)!important;text-align:left!important}
+html:root .tel-vis .tv-c p{margin:0!important;font:400 .95rem/1.55 var(--f-body)!important;text-align:left!important}
+html:root .tel-vis .tv-n{margin-top:auto;padding-top:12px;font:500 .8rem/1 var(--f-body);opacity:.6;text-align:right}
+html:root .tel-vis .tv-g:focus-visible{outline:2px solid #B8893A;outline-offset:2px}
  html:root .tel-tar .tf3{margin:0!important}
  html:root .tel-tar .lune-c{cursor:pointer}
  html:root .tel-tar :is(.tf-notes,.tf-mentions){margin:14px 0 0!important;font:500 .875rem/1.55 var(--f-body)!important;text-align:left!important;max-width:none!important}
