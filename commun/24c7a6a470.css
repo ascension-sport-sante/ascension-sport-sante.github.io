@@ -2051,3 +2051,26 @@ html:not(.clair) .sap-sceau b{color:#E9CF8A}
 html:not(.clair) .sap-sceau svg{fill:#D9B45F}
 html:not(.clair) .sap-sceau svg .ck{stroke:#141B2E}
 @media (max-width:860px){html:root .pe-hero .sap-sceau{order:7;margin:10px 0 0}}
+/* Accueil, 9 décembre : haut sans prix ni numéro (un seul bouton vers les parcours), formules et « On en parle ? » sur PC, garantie sous le bouton d'appel */
+html:root body #p-accueil .pe-hero .h-txt > :is(.tel-hero,.offre-l,.offre-une,.offre-note){display:none!important}
+#p-accueil .pe-hero .actions .h-parcours svg{transform:rotate(90deg)}
+@media (min-width:861px){html:root:root body:has(#p-accueil) header.top .wrap > .nv-tel{display:none!important}}
+#p-accueil > section#formules{min-height:0;padding-block:clamp(26px,3vw,44px) clamp(10px,2vw,24px)}
+#p-accueil > section#formules .wrap{max-width:1180px;margin:0 auto;text-align:center}
+#p-accueil > section#formules .lunes-titre{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin:0 0 clamp(14px,2vw,24px)}
+#p-accueil > section#formules :is(.tf3,.lunes){display:block;width:100%}
+#p-accueil > section#formules .lunes-g{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px;max-width:1090px;margin:0 auto}
+#p-accueil > section#formules .sap-sceau{margin:12px auto 0}
+#p-accueil > .fin-pc{min-height:0;padding-block:clamp(26px,3vw,40px) clamp(60px,7vw,100px);text-align:center}
+.fin-pc h2{margin:0 0 10px}
+.fin-pc .body{max-width:34rem;margin:0 auto 20px}
+.fin-pc .fp-tel{margin:16px 0 0;font-size:.95rem}
+.fin-pc .fp-tel a{white-space:nowrap;font-weight:600}
+@media (max-width:860px){#p-accueil > :is(#formules,#on-en-parle){display:none!important}}
+.garantie{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px auto 0;font:600 .9rem/1.4 var(--f-body);color:#1F4A3E;text-align:left}
+.garantie svg{flex:0 0 20px;width:20px;height:20px;fill:#2E6B58}
+.garantie svg .ck{fill:none;stroke:#FBF8F2;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html:not(.clair) .garantie{color:#E9CF8A}
+html:not(.clair) .garantie svg{fill:#D9B45F}
+html:not(.clair) .garantie svg .ck{stroke:#141B2E}
+.tel-tar .sap-sceau{margin:12px 0 0}
