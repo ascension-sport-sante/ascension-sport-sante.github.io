@@ -2074,3 +2074,6 @@ html:not(.clair) .garantie{color:#E9CF8A}
 html:not(.clair) .garantie svg{fill:#D9B45F}
 html:not(.clair) .garantie svg .ck{stroke:#141B2E}
 .tel-tar .sap-sceau{margin:12px 0 0}
+/* Accueil PC, thème clair : halo doux derrière la phrase d'accroche (les montagnes s'estompent sous le texte) */
+@media (min-width:861px){html.clair #p-accueil .pe-hero .h-txt > .lede:not(.lede-tel){position:relative;isolation:isolate}
+html.clair #p-accueil .pe-hero .h-txt > .lede:not(.lede-tel)::before{content:"";position:absolute;inset:-34px -90px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#FBF6EAF0 0%,#FBF6EACC 50%,#FBF6EA66 78%,#FBF6EA00 100%)}}
