@@ -5,5 +5,9 @@
  "<a1>Trouver mon parcours</a1>": "<a1>Find my program</a1>",
  "Laissez votre prénom et votre numéro : je vous rappelle moi-même. L’appel ne vous engage à rien.": "Leave your first name and number: I call you back myself. The call commits you to nothing.",
  "<svg1/><span2>Première séance satisfait ou remboursé, à me signaler dans les 7 jours.</span2>": "<svg1/><span2>First session: satisfaction or your money back, just let me know within 7 days.</span2>",
- "Vous préférez appeler ? <a1>07 82 34 87 91</a1>": "Prefer to call? <a1>+33 7 82 34 87 91</a1>"
+ "Vous préférez appeler ? <a1>07 82 34 87 91</a1>": "Prefer to call? <a1>+33 7 82 34 87 91</a1>",
+ "<span1><svg2/></span1><b3>Muscles</b3>": "<span1><svg2/></span1><b3>Muscles</b3>",
+ "<span1><svg2/></span1><b3>Articulations</b3>": "<span1><svg2/></span1><b3>Joints</b3>",
+ "<span1><svg2/></span1><b3>Cœur</b3>": "<span1><svg2/></span1><b3>Heart</b3>",
+ "<span1><svg2/></span1><b3>Cerveau</b3>": "<span1><svg2/></span1><b3>Brain</b3>"
 }
