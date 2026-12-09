@@ -2041,3 +2041,13 @@ html:not(.clair) #p-accueil .pe-hero::after{content:"";position:absolute;left:0;
 #p-accueil>section.sec:not(.pe-hero)::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(/fond/washi-fibres.webp) 0 0/320px 320px;opacity:.8}
 html:not(.clair) #p-accueil>section.sec:not(.pe-hero)::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23D9B45F'%3E%3Ccircle cx='109' cy='134' r='1.2' fill-opacity='1'/%3E%3Ccircle cx='122' cy='140' r='0.8' fill-opacity='1'/%3E%3Ccircle cx='150' cy='189' r='0.6' fill-opacity='1'/%3E%3Ccircle cx='74' cy='24' r='0.6' fill-opacity='1'/%3E%3Ccircle cx='229' cy='156' r='0.8' fill-opacity='0.45'/%3E%3Ccircle cx='198' cy='18' r='0.6' fill-opacity='0.6'/%3E%3Ccircle cx='209' cy='143' r='1.2' fill-opacity='0.8'/%3E%3Ccircle cx='106' cy='200' r='0.8' fill-opacity='0.8'/%3E%3Ccircle cx='120' cy='158' r='1.2' fill-opacity='0.8'/%3E%3Ccircle cx='98' cy='132' r='0.6' fill-opacity='0.8'/%3E%3Ccircle cx='77' cy='57' r='1' fill-opacity='0.45'/%3E%3Ccircle cx='19' cy='182' r='1.2' fill-opacity='0.45'/%3E%3Ccircle cx='201' cy='93' r='0.6' fill-opacity='0.45'/%3E%3Ccircle cx='53' cy='220' r='0.6' fill-opacity='1'/%3E%3Ccircle cx='91' cy='169' r='1.2' fill-opacity='0.45'/%3E%3Ccircle cx='136' cy='49' r='1' fill-opacity='0.8'/%3E%3Ccircle cx='23' cy='81' r='1.2' fill-opacity='0.45'/%3E%3Ccircle cx='34' cy='168' r='0.6' fill-opacity='0.45'/%3E%3Ccircle cx='112' cy='117' r='0.8' fill-opacity='1'/%3E%3Ccircle cx='122' cy='234' r='0.8' fill-opacity='1'/%3E%3C/g%3E%3C/svg%3E") 0 0/240px 240px;opacity:.6}
 }
+/* Sceau « Organisme de services à la personne déclaré » à côté du prix (accueil et Tarifs, PC et téléphone) */
+html:root .sap-sceau{display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;margin:10px auto 0;padding:7px 14px 7px 9px;border:1px solid #B8893A59;border-radius:14px;background:#FBF8F2E8;font:500 .8rem/1.35 var(--f-body);color:#3A342D;text-align:left;text-shadow:none}
+html:root .sap-sceau b{font-weight:700;color:#1F4A3E}
+.sap-sceau svg{flex:0 0 24px;width:24px;height:24px;fill:#2E6B58}
+.sap-sceau svg .ck{fill:none;stroke:#FBF8F2;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html:not(.clair) .sap-sceau{background:#141B2EE0;border-color:#D9B45F59;color:#D9D2C5}
+html:not(.clair) .sap-sceau b{color:#E9CF8A}
+html:not(.clair) .sap-sceau svg{fill:#D9B45F}
+html:not(.clair) .sap-sceau svg .ck{stroke:#141B2E}
+@media (max-width:860px){html:root .pe-hero .sap-sceau{order:7;margin:10px 0 0}}
