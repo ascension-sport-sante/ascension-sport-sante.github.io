@@ -2096,3 +2096,7 @@ html:not(.clair) #p-accueil .h-conf li::before{background-image:url("data:image/
 html:not(.clair) .prix-fin{color:#E9E2D4}html:not(.clair) .prix-fin b{color:#E9CF8A}html:not(.clair) .prix-fin small{color:#B9B3A6}
 html:not(.clair) .note-credit{color:#A9A395}
 @media (max-width:860px){.tel-fin .prix-fin{margin:14px 0 12px}.tel-fin .prix-fin b{font-size:1.3rem}}
+.fp-wa{margin:10px 0 0;display:flex;justify-content:center}
+.fp-wa a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600}
+.ic-wa{width:20px;height:20px;flex:none}
+.tel-fin .tel-wa{margin-top:12px}
