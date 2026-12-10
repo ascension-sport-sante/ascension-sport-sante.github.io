@@ -2100,3 +2100,9 @@ html:not(.clair) .note-credit{color:#A9A395}
 .fp-wa a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600}
 .ic-wa{width:20px;height:20px;flex:none}
 .tel-fin .tel-wa{margin-top:12px}
+#p-accueil .h-conf li a{color:inherit;text-decoration:underline;text-decoration-color:rgba(201,165,92,.75);text-decoration-thickness:1px;text-underline-offset:4px;display:inline-block;padding:8px 2px;margin:-8px -2px;transition:text-decoration-color .15s}
+#p-accueil .h-conf li a:hover,#p-accueil .h-conf li a:focus-visible{text-decoration-color:#C9A55C;text-decoration-thickness:2px}
+#p-accueil .h-conf li a:focus-visible{outline:2px solid #C9A55C;outline-offset:2px;border-radius:4px}
+html.clair #p-accueil .h-conf li a{text-decoration-color:rgba(158,27,20,.55)}
+html.clair #p-accueil .h-conf li a:hover,html.clair #p-accueil .h-conf li a:focus-visible{text-decoration-color:#9E1B14}
+html.clair #p-accueil .h-conf li a:focus-visible{outline-color:#9E1B14}
