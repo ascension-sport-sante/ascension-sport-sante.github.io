@@ -138,7 +138,7 @@
       VE.map(function (e) {
         return '<div class="ema-txt" id="' + e[0] + '" hidden><h3>' + e[3] + "</h3>" + e[5] + "</div>";
       }).join("") +
-      '<a class="tel-lire" href="' + A.visLien + '">' + A.visLire + '</a><dialog class="ema-dlg" aria-labelledby="ema-dlg-t"><div class="ema-dlg-h"><p class="ema-dlg-k">' + A.vis.sur + '</p><h3 id="ema-dlg-t"></h3><button type="button" class="ema-dlg-x" aria-label="' + A.vis.fermer + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ema-dlg-b"></div></dialog></div>';
+      '<dialog class="ema-dlg" aria-labelledby="ema-dlg-t"><div class="ema-dlg-h"><p class="ema-dlg-k">' + A.vis.sur + '</p><h3 id="ema-dlg-t"></h3><button type="button" class="ema-dlg-x" aria-label="' + A.vis.fermer + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ema-dlg-b"></div></dialog></div>';
     // « Les formules » : les mêmes cartes que Tarifs ; en toucher une la note pour la demande et descend jusqu'au formulaire
     tar = document.createElement("section");
     tar.className = "sec pro-sec tel-tar";
