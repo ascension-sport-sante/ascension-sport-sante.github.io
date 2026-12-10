@@ -2051,6 +2051,25 @@ html:not(.clair) .sap-sceau b{color:#E9CF8A}
 html:not(.clair) .sap-sceau svg{fill:#D9B45F}
 html:not(.clair) .sap-sceau svg .ck{stroke:#141B2E}
 @media (max-width:860px){html:root .pe-hero .sap-sceau{order:7;margin:10px 0 0}}
+/* Encadré « Avance immédiate » sous les prix (Tarifs et accueil PC) : mentions demandées par l'Urssaf pour l'habilitation */
+html:root .ai-boite{box-sizing:border-box;max-width:760px;margin:16px auto 4px;padding:20px 24px 16px;border:1px solid #B8893A73;border-radius:18px;background:#FBF8F2F2;box-shadow:0 18px 36px -28px rgba(30,20,10,.55);color:#3A342D;text-align:left;text-shadow:none;font:500 .95rem/1.55 var(--f-body)}
+.ai-boite .ai-tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 8px}
+html:root .ai-boite h3{margin:0;font:600 1.4rem/1.2 var(--f-display);letter-spacing:.01em;color:#1F4A3E;text-align:left}
+.ai-boite .ai-bientot{margin:0;padding:4px 12px;border-radius:999px;background:#1F4A3E;color:#F2D98A;font:700 .72rem/1.35 var(--f-body);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.ai-boite .ai-intro{margin:0 0 12px}
+.ai-boite .ai-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ai-boite .ai-l li{position:relative;margin:0;padding:0 0 0 20px}
+.ai-boite .ai-l li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:#C9A55C}
+.ai-boite .ai-l strong{font-weight:700;color:#1F4A3E}
+.ai-boite .ai-pied{margin:14px 0 0;padding:10px 0 0;border-top:1px solid #B8893A40;font-size:.88rem;line-height:1.5}
+.ai-boite .ai-pied a{color:#1F4A3E;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+html:not(.clair) .ai-boite{background:#141B2EE6;border-color:#D9B45F59;color:#DDD6C9}
+html:not(.clair) .ai-boite h3,html:not(.clair) .ai-boite .ai-l strong{color:#E9CF8A}
+html:not(.clair) .ai-boite .ai-bientot{background:#E9CF8A;color:#141B2E}
+html:not(.clair) .ai-boite .ai-l li::before{background:#D9B45F}
+html:not(.clair) .ai-boite .ai-pied{border-top-color:#D9B45F40}
+html:not(.clair) .ai-boite .ai-pied a{color:#CDE9DE}
+@media (max-width:860px){html:root .ai-boite{margin:14px 0 4px;padding:16px 16px 14px;font-size:.92rem}html:root .ai-boite h3{font-size:1.2rem}}
 /* Accueil, 9 décembre : haut sans prix ni numéro (un seul bouton vers les parcours), formules et « On en parle ? » sur PC, garantie sous le bouton d'appel */
 html:root body #p-accueil .pe-hero .h-txt > :is(.tel-hero,.offre-l,.offre-une,.offre-note){display:none!important}
 #p-accueil .pe-hero .actions .h-parcours svg{transform:rotate(90deg)}
