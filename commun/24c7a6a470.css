@@ -2087,3 +2087,12 @@ html:not(.clair) #p-accueil .h-conf{background:#141B2EDD;border-color:#E9CF8A66;
 html:not(.clair) #p-accueil .h-conf li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%23E9CF8A'/%3E%3Cpath d='M5.6 10.4l3 3 5.8-6.4' fill='none' stroke='%23141B2E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 @media (max-width:860px){html:root #p-accueil .hero .h-txt>.h-conf{margin-top:16px!important;border-radius:18px;padding:9px 14px;gap:5px 14px;font-size:.8rem}
 #p-accueil .h-conf li::before{width:14px;height:14px;vertical-align:-2px;margin-right:7px}}
+
+/* accueil : prix de la 1re séance près du dernier bouton « Être appelé » */
+.prix-fin{margin:6px auto 16px;text-align:center;color:#2A241E;font:500 1.02rem/1.4 var(--f-body)}
+.prix-fin b{font:800 1.4rem/1.2 var(--f-body);color:#1F4A3E;letter-spacing:.2px}
+.prix-fin small{font-size:.84rem;color:#5B5245;font-weight:500}
+.note-credit{margin:10px auto 0;text-align:center;font:500 .74rem/1.4 var(--f-body);color:#6B6254;max-width:34rem}
+html:not(.clair) .prix-fin{color:#E9E2D4}html:not(.clair) .prix-fin b{color:#E9CF8A}html:not(.clair) .prix-fin small{color:#B9B3A6}
+html:not(.clair) .note-credit{color:#A9A395}
+@media (max-width:860px){.tel-fin .prix-fin{margin:14px 0 12px}.tel-fin .prix-fin b{font-size:1.3rem}}
