@@ -2077,3 +2077,13 @@ html:not(.clair) .garantie svg .ck{stroke:#141B2E}
 /* Accueil PC, thème clair : halo doux derrière la phrase d'accroche (les montagnes s'estompent sous le texte) */
 @media (min-width:861px){html.clair #p-accueil .pe-hero .h-txt > .lede:not(.lede-tel){position:relative;isolation:isolate}
 html.clair #p-accueil .pe-hero .h-txt > .lede:not(.lede-tel)::before{content:"";position:absolute;inset:-34px -90px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#FBF6EAF0 0%,#FBF6EACC 50%,#FBF6EA66 78%,#FBF6EA00 100%)}}
+
+/* accueil : bandeau de confiance sous le bouton du haut */
+#p-accueil .h-conf{list-style:none;margin:20px auto 0;padding:9px 22px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;width:fit-content;max-width:100%;background:#FBF8F2DD;border:1px solid #D9B45F88;border-radius:999px;box-shadow:0 6px 20px #0002;font:600 .92rem/1.35 var(--f-body);color:#2A241E;order:2}
+#p-accueil .h-conf li{display:block;white-space:nowrap}
+#p-accueil .h-conf li::before{content:"";display:inline-block;vertical-align:-3px;margin-right:8px;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%231F4A3E'/%3E%3Cpath d='M5.6 10.4l3 3 5.8-6.4' fill='none' stroke='%23F2D98A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#p-accueil .h-conf sup{font-size:.62em;line-height:0}
+html:not(.clair) #p-accueil .h-conf{background:#141B2EDD;border-color:#E9CF8A66;color:#E9E2D4}
+html:not(.clair) #p-accueil .h-conf li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%23E9CF8A'/%3E%3Cpath d='M5.6 10.4l3 3 5.8-6.4' fill='none' stroke='%23141B2E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (max-width:860px){html:root #p-accueil .hero .h-txt>.h-conf{margin-top:16px!important;border-radius:18px;padding:9px 14px;gap:5px 14px;font-size:.8rem}
+#p-accueil .h-conf li::before{width:14px;height:14px;vertical-align:-2px;margin-right:7px}}
