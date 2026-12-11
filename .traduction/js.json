@@ -728,8 +728,8 @@
    "\"sap\": \"<b>Registered personal-services provider</b> · SAP no. 133247395\""
   ],
   [
-   "\"prix\": \"Première séance : <b>38 €</b> <small>(19 € après crédit d’impôt*)</small>\"",
-   "\"prix\": \"First session: <b>€38</b> <small>(€19 after tax credit*)</small>\""
+   "\"prix\": \"Première séance : <b>38 €</b> · soit <span class='pvx'><strong>19 € pour vous</strong></span> <span class='apr'>après crédit d’impôt*</span>\"",
+   "\"prix\": \"First session: <b>€38</b> · so <span class='pvx'><strong>€19 for you</strong></span> <span class='apr'>after tax credit*</span>\""
   ],
   [
    "\"wa\": \"Écrire sur WhatsApp\"",

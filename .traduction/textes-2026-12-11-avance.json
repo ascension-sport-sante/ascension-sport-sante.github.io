@@ -1,0 +1,11 @@
+{
+ "Vous ne payez que la moitié de la séance.": "You only pay half of the session.",
+ "Le crédit d’impôt de 50 % est avancé pour vous par l’Urssaf et la Direction générale des Finances publiques (DGFiP) : vous n’attendez pas l’année suivante.": "The 50% tax credit is advanced for you by the Urssaf and the French public finances directorate (Direction générale des Finances publiques, DGFiP): you do not have to wait until the following year.",
+ "Exemple : la première séance": "Example: the first session",
+ "<span1>Prix de la séance</span1><b2>38 €</b2>": "<span1>Price of the session</span1><b2>€38</b2>",
+ "<span1>Crédit d’impôt de 50 %, avancé par l’Urssaf</span1><b2>− 19 €</b2>": "<span1>50% tax credit, advanced by the Urssaf</span1><b2>− €19</b2>",
+ "<span1>Vous payez</span1><b2>19 €</b2>": "<span1>You pay</span1><b2>€19</b2>",
+ "Dans la limite des plafonds annuels du crédit d’impôt, sous conditions.": "Within the annual tax-credit ceilings, subject to conditions.",
+ "Voir comment ça fonctionne": "See how it works",
+ "Première séance : <b1>38 €</b1> · soit <span2><strong3>19 € pour vous</strong3></span2> <span4>après crédit d’impôt*</span4>": "First session: <b1>€38</b1> · so <span2><strong3>€19 for you</strong3></span2> <span4>after tax credit*</span4>"
+}
