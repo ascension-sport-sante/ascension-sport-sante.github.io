@@ -210,8 +210,8 @@
    "\"Please enter your phone number.\""
   ],
   [
-   "L=[fo?\"Bonjour Ilyas, je souhaite être rappelé pour la formule \"+fo.split(\" (\")[0]+\".\":\"Bonjour Ilyas, je souhaite être rappelé pour un bilan à domicile.\"]",
-   "L=[fo?\"Hello Ilyas, I’d like a call back about the plan \"+fo.split(\" (\")[0]+\".\":\"Hello Ilyas, I’d like a call back about a home assessment.\"]"
+   "L=[fo?\"Bonjour Ilyas, je souhaite être rappelé pour la formule \"+fo.split(\" (\")[0]+\".\":\"Bonjour Ilyas, je souhaite être rappelé pour une première séance à domicile.\"]",
+   "L=[fo?\"Hello Ilyas, I’d like a call back about the plan \"+fo.split(\" (\")[0]+\".\":\"Hello Ilyas, I’d like a call back about a first session at home.\"]"
   ],
   [
    "fo&&L.push(\"Formule : \"+fo)",
@@ -242,8 +242,8 @@
    "adr&&L.push(\"Address: \"+adr),val(\"quand\")&&L.push(\"Best time to call me back: \"+__en(val(\"quand\")))"
   ],
   [
-   "(fo?\"Demande \"+fo.split(\" (\")[0]:\"Demande de bilan\")",
-   "(fo?\"Request \"+fo.split(\" (\")[0]:\"Assessment request\")"
+   "(fo?\"Demande \"+fo.split(\" (\")[0]:\"Demande de rappel\")",
+   "(fo?\"Request \"+fo.split(\" (\")[0]:\"Call-back request\")"
   ],
   [
    "message:((fo?\"Formule : \"+fo+\". \":\"\")+val(\"mot\")).slice(0,500)",
@@ -330,8 +330,8 @@
    "cp.textContent=\"Selected: copy it\""
   ],
   [
-   "VTXT=[{cta:\"Être appelé\"},{cta:\"Demander le bilan de mon enfant\"},{cta:\"Demander un bilan\"}]",
-   "VTXT=[{cta:\"Request a call\"},{cta:\"Request my child’s assessment\"},{cta:\"Request an assessment\"}]"
+   "VTXT=[{cta:\"Être appelé\"},{cta:\"Être appelé pour mon enfant\"},{cta:\"Être appelé\"}]",
+   "VTXT=[{cta:\"Request a call\"},{cta:\"Request a call for my child\"},{cta:\"Request a call\"}]"
   ],
   [
    "\"Votre voie\"",
@@ -390,8 +390,8 @@
    "MOTS={accueil:\"at home.\",forme:\"feel good.\",sante:\"with confidence.\",envol:\"aim higher.\",enfants:\"at ease in their body.\",coach:\"Ilyas.\",methode:\"stand up eight.\",tarifs:\"clear.\",reserver:\"call back.\"}"
   ],
   [
-   "tests:\"Pendant la première séance d’1 h (Aube) : votre santé, vos habitudes, ce que vous avez déjà essayé, puis des tests simples d’endurance cardiovasculaire et de force. Ils donnent votre point de départ.\"",
-   "tests:\"During the first 1-hour session (Aube): your health, your habits, what you’ve already tried, then simple cardiovascular endurance and strength tests. They give your starting point.\""
+   "tests:\"Avec Zénith, lors de la première séance : votre santé, vos habitudes, ce que vous avez déjà essayé, puis des tests simples d’endurance cardiovasculaire et de force. Ils donnent votre point de départ.\"",
+   "tests:\"With Zénith, at the first session: your health, your habits, what you’ve already tried, then simple cardiovascular endurance and strength tests. They give your starting point.\""
   ],
   [
    "objectifs:\"Perdre du poids sans vous dégoûter du sport, retrouver de l’endurance cardiovasculaire et de l’énergie, et tenir dans la durée.\"",
@@ -406,8 +406,8 @@
    "coeur:\"Whole-body strengthening and endurance work, at an intensity that makes you progress without wearing you out.\""
   ],
   [
-   "tests:\"Pendant la première séance d’1 h (Aube) : votre pratique, vos blessures passées, vos envies, puis des tests de force et de gainage : pompes, tractions, maintien, mobilité des épaules.\"",
-   "tests:\"During the first 1-hour session (Aube): your training, past injuries, what you want, then strength and core tests: push-ups, pull-ups, holds, shoulder mobility.\""
+   "tests:\"Avec Zénith, lors de la première séance : votre pratique, vos blessures passées, vos envies, puis des tests de force et de gainage : pompes, tractions, maintien, mobilité des épaules.\"",
+   "tests:\"With Zénith, at the first session: your training, past injuries, what you want, then strength and core tests: push-ups, pull-ups, holds, shoulder mobility.\""
   ],
   [
    "objectifs:\"Enchaîner vos premières pompes, réussir une traction, tenir l’équilibre sur les mains, gagner en force sans salle de sport.\"",
@@ -422,8 +422,8 @@
    "coeur:\"Precise bodyweight progressions, playing with speed, range and tempo. Every level you reach shows.\""
   ],
   [
-   "tests:\"Pendant la première séance d’1 h (Aube) : vos activités, vos envies, puis des tests d’équilibre, de réaction et de coordination des bras et des jambes.\"",
-   "tests:\"During the first 1-hour session (Aube): your activities, what you want, then tests of balance, reaction and arm and leg coordination.\""
+   "tests:\"Avec Zénith, lors de la première séance : vos activités, vos envies, puis des tests d’équilibre, de réaction et de coordination des bras et des jambes.\"",
+   "tests:\"With Zénith, at the first session: your activities, what you want, then tests of balance, reaction and arm and leg coordination.\""
   ],
   [
    "objectifs:\"Être plus agile et plus précis, réagir plus vite, mieux maîtriser votre corps, dans votre sport ou au quotidien.\"",
@@ -438,8 +438,8 @@
    "coeur:\"Rhythm, balance, reaction and dissociation, with sequences that get more complex as you progress.\""
   ],
   [
-   "tests:\"Pendant la première séance d’1 h (Aube) : votre santé, vos traitements, vos douleurs, vos objectifs, puis des tests simples d’équilibre, de force, de souplesse et d’endurance.\"",
-   "tests:\"During the first 1-hour session (Aube): your health, your treatments, your pain, your goals, then simple tests of balance, strength, flexibility and endurance.\""
+   "tests:\"Avec Zénith, lors de la première séance : votre santé, vos traitements, vos douleurs, vos objectifs, puis des tests simples d’équilibre, de force, de souplesse et d’endurance.\"",
+   "tests:\"With Zénith, at the first session: your health, your treatments, your pain, your goals, then simple tests of balance, strength, flexibility and endurance.\""
   ],
   [
    "objectifs:\"Retrouver un dos tranquille, reprendre confiance après une opération, mieux vivre avec une maladie chronique.\"",
@@ -454,8 +454,8 @@
    "coeur:\"Exercises adapted to your health and your treatments, with an intensity adjusted to how you feel that day.\""
   ],
   [
-   "tests:\"Pendant la première séance d’1 h (Aube) : votre santé, vos traitements, votre quotidien, puis des tests simples : se lever d’une chaise, tenir en équilibre, marcher quelques minutes.\"",
-   "tests:\"During the first 1-hour session (Aube): your health, your treatments, your daily life, then simple tests: getting up from a chair, keeping your balance, walking for a few minutes.\""
+   "tests:\"Avec Zénith, lors de la première séance : votre santé, vos traitements, votre quotidien, puis des tests simples : se lever d’une chaise, tenir en équilibre, marcher quelques minutes.\"",
+   "tests:\"With Zénith, at the first session: your health, your treatments, your daily life, then simple tests: getting up from a chair, keeping your balance, walking for a few minutes.\""
   ],
   [
    "objectifs:\"Monter vos escaliers sans vous arrêter, vous relever seul du sol, marcher plus longtemps sans crainte de tomber.\"",
@@ -470,8 +470,8 @@
    "coeur:\"Leg strength, balance, getting up from the floor: safely, at your own pace.\""
   ],
   [
-   "tests:\"Pendant la première séance d’1 h (Aube), avec l’enfant et ses parents : ses envies, ses activités, puis des tests sous forme de jeux : sauter, lancer, garder l’équilibre.\"",
-   "tests:\"During the first 1-hour session (Aube), with the child and their parents: what they like, their activities, then tests in the form of games: jumping, throwing, keeping their balance.\""
+   "tests:\"Avec Zénith, lors de la première séance, avec l’enfant et ses parents : ses envies, ses activités, puis des tests sous forme de jeux : sauter, lancer, garder l’équilibre.\"",
+   "tests:\"With Zénith, at the first session, with the child and their parents: what they like, their activities, then tests in the form of games: jumping, throwing, keeping their balance.\""
   ],
   [
    "objectifs:\"Prendre confiance, mieux coordonner ses mouvements, retrouver le plaisir de bouger, progresser dans son sport.\"",
@@ -684,8 +684,8 @@
    "\"lire\": \"Read all about \""
   ],
   [
-   "\"envoye\": \"<strong>Demande envoyée.</strong> Je vous rappelle pour fixer le bilan chez vous. Vos coordonnées servent uniquement à vous rappeler.\"",
-   "\"envoye\": \"<strong>Request sent.</strong> I’ll call you back to schedule the assessment at your home. Your details are only used to call you back.\""
+   "\"envoye\": \"<strong>Demande envoyée.</strong> Je vous rappelle pour fixer une heure chez vous. Vos coordonnées servent uniquement à vous rappeler.\"",
+   "\"envoye\": \"<strong>Request sent.</strong> I’ll call you back to set a time at your home. Your details are only used to call you back.\""
   ],
   [
    "\"errPrenom\": \"Indiquez votre prénom.\"",
@@ -884,8 +884,8 @@
    "\"Your request has been sent. I’ll call you back.\""
   ],
   [
-   "var L = [\"Bonjour Ilyas, je souhaite être rappelé pour un bilan à domicile.\"];",
-   "var L = [\"Hello Ilyas, I’d like a call back about a home assessment.\"];"
+   "var L = [\"Bonjour Ilyas, je souhaite être rappelé pour une première séance à domicile.\"];",
+   "var L = [\"Hello Ilyas, I’d like a call back about a first session at home.\"];"
   ],
   [
    "if (d.pour) L.push(\"Pour : \" + d.pour); if (d.besoin) L.push(\"Recherche : \" + d.besoin);",
@@ -912,8 +912,8 @@
    "<p>I’ll call you back myself on <strong"
   ],
   [
-   ">Corriger</button>, sous 48 h, pour fixer le bilan chez vous.</p>",
-   ">Correct</button>, within 48 hours, to schedule the assessment at your home.</p>"
+   ">Corriger</button>, sous 48 h, pour fixer une heure chez vous.</p>",
+   ">Correct</button>, within 48 hours, to set a time at your home.</p>"
   ],
   [
    ">Mon numéro : <strong>",
@@ -932,8 +932,8 @@
    "\"Correct your number, then send the request again: I’ll keep the right one.\""
   ],
   [
-   "\"Demande de bilan, \"",
-   "\"Assessment request, \""
+   "\"Demande de rappel, \"",
+   "\"Call-back request, \""
   ],
   [
    "Pas encore envoyée</p>",
