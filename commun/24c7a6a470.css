@@ -1092,7 +1092,7 @@ html:not(.clair) .ema-dlg h3,html:not(.clair) .ema-dlg-x{color:#f3e7cf!important
  html:not(.confort) #principal #prestations .card-p h3{font-size:1.08rem!important}
  html:not(.confort) #principal .fusion .bes-cites blockquote{font-size:1rem!important;line-height:1.45!important}
  html:not(.confort) #principal .fusion .bes-cites figcaption{font-size:.78rem!important}
- html:not(.confort) #principal #apropos .col-txt p{font-size:.95rem!important;line-height:1.5}
+ html:not(.confort) #principal #apropos .col-txt :is(p,.pasbon li){font-size:.95rem!important;line-height:1.5}
  #apropos .sceaux{gap:8px!important}
 }
 @media (max-width:860px){
@@ -1585,7 +1585,7 @@ html:not(.confort) .bes-hero p.lede{font-size:1rem!important;line-height:1.55!im
 html:not(.confort) :is(#principal,#contenu) p.body{font-size:1rem!important}
 html:not(.confort) #principal #prestations .card-p p:not(.cp-tag){font-size:1rem!important;line-height:1.45!important;-webkit-line-clamp:3}
 html:not(.confort) #principal #prestations .card-p .cp-tag{font-size:.875rem!important}
-html:not(.confort) #principal #apropos .col-txt p{font-size:1rem!important}
+html:not(.confort) #principal #apropos .col-txt :is(p,.pasbon li){font-size:1rem!important}
 html:not(.confort) #principal .aida .peurs-q{font-size:1.0625rem!important}
 html:not(.confort) #principal .aida .peurs-a{font-size:1rem!important;line-height:1.5!important}
 html:not(.confort) #principal .fusion .bes-cites figcaption{font-size:.875rem!important}
@@ -2238,3 +2238,10 @@ html:not(.clair) .bh-n{color:#B9B3A6}
  .bh-alt{text-align:left;font-size:.95rem;margin-top:14px}
  .bh-n{text-align:left}
 }
+/* Accueil, « Qui vient chez vous » : liste « Je ne suis pas le bon coach pour vous si… » (même point doré que les listes de la boîte Avance immédiate) */
+#apropos .pasbon-t{margin:6px 0 0;font:700 1.15rem/1.3 var(--f-display);color:#1F4A3E}
+html:not(.clair) #apropos .pasbon-t{color:#E9CF8A}
+#apropos .pasbon{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#apropos .pasbon li{position:relative;margin:0;padding:0 0 0 20px}
+#apropos .pasbon li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:#C9A55C}
+html:not(.clair) #apropos .pasbon li::before{background:#D9B45F}
