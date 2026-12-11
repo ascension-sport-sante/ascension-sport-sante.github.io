@@ -482,8 +482,8 @@
    "seances:\"Through play, with a challenge every session, at their own pace.\""
   ],
   [
-   "coeur:\"Des jeux et des défis qui travaillent la motricité, la coordination, la vitesse de réaction et la confiance.\"",
-   "coeur:\"Games and challenges that work on motor skills, coordination, reaction speed and confidence.\""
+   "coeur:\"Des jeux et des défis qui travaillent la coordination, les muscles, les articulations, l’endurance et la confiance.\"",
+   "coeur:\"Games and challenges that work on coordination, muscles, joints, endurance and confidence.\""
   ],
   [
    "\"Les exemples ci-dessous parlent de : \"+b.textContent.toLowerCase()+\". Touchez à nouveau pour tout revoir.\"",
