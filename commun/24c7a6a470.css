@@ -801,9 +801,9 @@ html:not(.clair) #p-methode .voie-go{color:#e8c77e}
 /* Bilans d'exemple : la visionneuse s'ouvre en grand, avec son propre zoom (pincer, boutons + et −, double toucher, glisser pour se déplacer) */
 html body .bilv{z-index:1000}
 html body .bilv-w{position:relative;flex:1;min-height:0;display:flex}
-html body .bilv-p{flex:1;min-width:0;display:block!important;overflow:auto;padding:0!important;touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html body .bilv-p{flex:1;min-width:0;display:block!important;justify-items:start!important;align-items:start!important;align-content:start!important;overflow:auto;padding:0!important;touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html body .bilv-p:focus-visible{outline:3px solid #B8893A;outline-offset:-3px}
-html body .bilv-z{display:grid;justify-items:center;gap:14px;box-sizing:border-box}
+html body .bilv-z{display:grid;justify-items:center;justify-self:start;gap:14px;box-sizing:border-box}
 html body .bilv-z img{display:block;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 html body .bilv-p.bilv-zm{cursor:grab}
 html body .bilv-p.bilv-gr{cursor:grabbing;user-select:none}
