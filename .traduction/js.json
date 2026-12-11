@@ -666,16 +666,24 @@
    "B[id].n + \"’s assessments\""
   ],
   [
-   "\"Revenir aux pages entières\"",
-   "\"Back to whole pages\""
-  ],
-  [
-   "\"Agrandir cette page\"",
-   "\"Enlarge this page\""
-  ],
-  [
    "\"Étape \"",
    "\"Step \""
+  ],
+  [
+   "aria-label=\"Zoom arrière\"",
+   "aria-label=\"Zoom out\""
+  ],
+  [
+   "aria-label=\"Zoom avant\"",
+   "aria-label=\"Zoom in\""
+  ],
+  [
+   "aria-label=\"Remettre à la taille de l’écran\"",
+   "aria-label=\"Fit to screen\""
+  ],
+  [
+   "aria-label=\"Pages du bilan\"",
+   "aria-label=\"Report pages\""
   ]
  ],
  "pages": [

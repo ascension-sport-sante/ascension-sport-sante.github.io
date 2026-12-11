@@ -798,24 +798,39 @@ html:not(.clair) #p-methode .voie-go{color:#e8c77e}
  #p-methode .scroll p{font-size:.9rem!important}
  #p-methode .principes .sec-head p.body{font-size:.98rem}
 }
-/* Bilans d'exemple : la visionneuse s'ouvre en grand (pages entières côte à côte sur ordinateur, plein écran sur téléphone) */
+/* Bilans d'exemple : la visionneuse s'ouvre en grand, avec son propre zoom (pincer, boutons + et −, double toucher, glisser pour se déplacer) */
 html body .bilv{z-index:1000}
+html body .bilv-w{position:relative;flex:1;min-height:0;display:flex}
+html body .bilv-p{flex:1;min-width:0;display:block!important;overflow:auto;padding:0!important;touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html body .bilv-p:focus-visible{outline:3px solid #B8893A;outline-offset:-3px}
+html body .bilv-z{display:grid;justify-items:center;gap:14px;box-sizing:border-box}
+html body .bilv-z img{display:block;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+html body .bilv-p.bilv-zm{cursor:grab}
+html body .bilv-p.bilv-gr{cursor:grabbing;user-select:none}
+html body .bilv-zb{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(12,18,34,.9);border:1px solid rgba(201,165,92,.55);color:#ECE6D8;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+html body .bilv-zb button{min-width:44px;height:44px;padding:0 8px;border-radius:999px;border:0;background:transparent;color:inherit;font:700 .9rem/1 var(--f-body);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+html body .bilv-zb button svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
+html body .bilv-zb button:disabled{opacity:.35;cursor:default}
+html body .bilv-zb button:focus-visible{outline:3px solid #E9CF8A;outline-offset:1px}
+html.clair body .bilv-zb{background:rgba(251,248,242,.96);color:#2C2924;border-color:rgba(176,138,60,.6)}
+@media (hover:hover){html body .bilv-zb button:not(:disabled):hover{background:rgba(201,165,92,.28)}}
 @media (min-width:861px){
  html body .bilv-b{width:min(1480px,96vw)!important;height:94vh!important;max-height:none!important}
- html body .bilv-p{display:flex!important;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:18px;padding:16px 18px 20px}
- html body .bilv-p img{width:auto!important;max-width:100%!important;height:calc(94vh - 250px)!important;max-height:1287px;object-fit:contain;cursor:zoom-in}
- html body .bilv-p.bilv-zoom img{height:auto!important;width:min(100%,980px)!important;cursor:zoom-out}
+ html body .bilv-z{display:flex;justify-content:center;gap:18px;width:max-content;min-width:100%;padding:16px 18px 20px}
+ html body .bilv-z img{width:auto!important;max-width:none!important;height:calc((94vh - 250px) * var(--z,1))!important;object-fit:contain;cursor:zoom-in}
+ html body .bilv-p.bilv-zm .bilv-z img{cursor:inherit}
 }
 @media (max-width:860px){
- html body .bilv-b{width:100%!important;height:100vh!important;height:100dvh!important;max-height:none!important;border-radius:0!important}
+ html body .bilv-b{width:100%!important;height:100vh!important;height:100dvh!important;max-height:none!important;border-radius:0!important;box-shadow:none!important}
  html body .bilv-h{padding:10px 12px 2px}
  html body .bilv-h h3{font-size:1.15rem}
  html body .bilv-x{width:40px;height:40px}
  html body .bilv-tabs{padding:6px 12px 8px;gap:6px}
  html body .bilv-tabs button{min-height:40px;padding:6px 12px;font-size:.9rem}
- html body .bilv-p{padding:8px 6px;gap:10px}
- html body .bilv-p img{max-width:100%!important;border-radius:4px}
+ html body .bilv-z{width:calc(100% * var(--z,1));min-width:100%;padding:8px 6px}
+ html body .bilv-z img{width:100%!important;max-width:none!important;height:auto!important;border-radius:4px;box-shadow:none}
  html body .bilv-pied{padding:8px 12px 12px}
+ html.bilv-fige body > :not(.bilv){visibility:hidden}
 }
 /* Méthode, « Vos progrès » : les 4 bilans en bande à faire glisser sur téléphone, plus petits sur les écrans bas */
 @media (max-width:860px){
