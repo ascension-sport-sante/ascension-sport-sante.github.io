@@ -3,7 +3,7 @@
 > Coach sport-santé et enseignant en activité physique adaptée, à domicile, à Paris et en proche banlieue, depuis Paris 18e. Séances individuelles d'une heure pour enfants, adultes et personnes de plus de 60 ans, avec ou sans pathologie. Matériel fourni.
 
 ## Ce que je propose
-- Première séance (Aube, 1 h à domicile) : 20 min de bilan (santé, force, équilibre, endurance, mobilité) et 40 min de séance, satisfait ou remboursé (à signaler dans les 7 jours, voir les conditions de vente) : https://ascension-sport-sante.github.io/etre-appele/
+- Première séance (Aube, 1 h à domicile) : séance découverte de la méthode (coordination, muscles, articulations, cardio), satisfait ou remboursé (à signaler dans les 7 jours, voir les conditions de vente) : https://ascension-sport-sante.github.io/etre-appele/
 - Éveil, activité physique adaptée à domicile (douleurs, maladie chronique, handicap, âge) : https://ascension-sport-sante.github.io/activite-physique-adaptee-domicile/
 - Élan, remise en forme à domicile (énergie, force, endurance, souplesse) : https://ascension-sport-sante.github.io/remise-en-forme-domicile/
 - Envol, préparation physique à domicile (s'entraîner plus intensément) : https://ascension-sport-sante.github.io/preparation-physique-domicile/
