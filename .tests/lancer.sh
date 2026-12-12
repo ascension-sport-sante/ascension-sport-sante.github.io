@@ -15,7 +15,7 @@ node .tests/controles/pages-et-erreurs.cjs | tail -5
 echo "=== 2/5 Questions fréquentes"
 node .tests/controles/faq.cjs "$BASE/" | tail -3
 echo "=== 3/5 Formulaire « Être appelé » (aucune demande réelle n'est envoyée)"
-node .tests/controles/formulaire.cjs "$SORTIE/formulaire" | grep -E '"scenario"|"texteEchec"|"texteOk"' | head -20
+node .tests/controles/formulaire.cjs "$SORTIE/formulaire" | sed -n '/== Bilan formulaire/,$p'
 echo "=== 4/5 Sauts de page au chargement (limite : 0,1)"
 node .tests/controles/sauts-de-page.cjs "/,/etre-appele/,/tarifs/,/en/" | grep '^##'
 echo "=== 5/5 Bilans d'exemple : accueil et zoom"

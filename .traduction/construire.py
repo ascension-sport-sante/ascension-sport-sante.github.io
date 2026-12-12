@@ -51,6 +51,9 @@ def url_en(u):
     chemin = m.group(2)
     if chemin in ('/index.html',): chemin = '/'
     if chemin in PAGES: return (m.group(1) or '') + PAGES[chemin] + (m.group(3) or '')
+    mi = re.match(r'^/apercu/([a-z0-9-]+)\.jpg$', chemin)   # image d'aperçu : version anglaise si elle existe
+    if mi and os.path.exists(os.path.join(RACINE, 'apercu', mi.group(1) + '-en.jpg')):
+        return (m.group(1) or '') + '/apercu/' + mi.group(1) + '-en.jpg' + (m.group(3) or '')
     return u
 
 def bascule(fr_chemin, en_chemin, langue):

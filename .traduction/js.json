@@ -166,6 +166,10 @@
    "Your request wasn’t sent: the connection didn’t respond."
   ],
   [
+   "Votre demande n’est pas arrivée : le service qui reçoit les demandes a renvoyé une erreur.",
+   "Your request didn’t arrive: the service that receives requests returned an error."
+  ],
+  [
    " Appelez-moi, ou envoyez-la en un geste, elle est déjà rédigée.",
    " Call me, or send it in one tap: it’s already written."
   ],

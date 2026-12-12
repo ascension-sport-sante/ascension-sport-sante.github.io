@@ -18,7 +18,7 @@ Il faut Node.js et Playwright (avec Chromium). Pour tout lancer d'un coup, depui
 | `bilans-accueil.cjs` | Contrôle la carte « bilans d'exemple » de l'accueil (boutons, pastille). Un seul écart connu : le lien caché de Tarifs. |
 | `bilans-zoom.cjs` | Teste la fenêtre de zoom des bilans : boutons, pincement, double-toucher, glisser, bords visibles. |
 | `points-de-suspension.cjs` | Vérifie que les « … » sont dessinés sur la ligne (pas dans les airs). |
-| `formulaire.cjs` | Teste le formulaire « Être appelé » : succès, erreur du serveur, connexion coupée, lenteur, hors ligne. |
+| `formulaire.cjs` | Teste le formulaire « Être appelé » avec des réponses de Google simulées : succès, erreur 500, page d'erreur, refus, connexion coupée, lenteur, hors ligne. Chaque cas annonce ce que le visiteur doit voir ; attendu : « écarts 0 ». Limite : il ne dit pas si ton vrai script Google répond de façon lisible (seul un vrai envoi le montre). |
 | `sauts-de-page.cjs` | Mesure les sauts de mise en page pendant le chargement (téléphone ralenti). Limite « bonne » : 0,1. |
 | `comparer-rendu.cjs` | Compare le rendu de deux copies du site (styles de tous les éléments). Sert avant/après un nettoyage. |
 
@@ -27,6 +27,11 @@ Il faut Node.js et Playwright (avec Chromium). Pour tout lancer d'un coup, depui
 - `nettoyer-css.py` : retire des feuilles de style les règles qui visent une classe qui n'existe nulle part,
   et les réglages recouverts par une règle plus tardive. Sans option, il **simule** et n'écrit rien ;
   avec `--ecrire`, il modifie les fichiers. À toujours suivre de `comparer-rendu.cjs`.
+
+- `cartes-de-partage.cjs` : fabrique les images d'aperçu (celles qui s'affichent quand on envoie le lien d'une page
+  dans WhatsApp ou par SMS), une par page, en français et en anglais, dans `apercu/`. Les textes sont ceux déjà
+  écrits sur le site ; pour changer une carte, modifier le tableau en haut du fichier puis relancer
+  (`node .tests/outils/cartes-de-partage.cjs`), puis `python3 .traduction/construire.py` pour les pages anglaises.
 
 ## Règle d'or
 
