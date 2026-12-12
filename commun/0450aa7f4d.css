@@ -10,7 +10,7 @@
 .som.sm .sm-offres .sm-tu.ici:has(.sm-ici) .sm-ch{display:none}
 .som.sm .sm-offres .sm-tu{position:relative}
 .som.sm .sm-offres .sm-tu.ici .sm-ici{display:inline-block; position:absolute; top:10px; right:12px; padding:3px 9px; font-size:.7rem}
-.som.sm .sm-puces{display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none}
+
 .som.sm .sm-pu{display:inline-flex; align-items:center; min-height:44px; padding:8px 16px; border-radius:999px; border:1px solid rgba(201,165,92,.35); background:rgba(236,230,216,.05);
   color:var(--fort, #F3E9D2); font:600 .95rem/1.2 var(--f-body); text-decoration:none; -webkit-tap-highlight-color:transparent}
 .som.sm .sm-pu:active{background:rgba(236,230,216,.1)}
