@@ -2187,19 +2187,17 @@ html:root #contact form.r-ici:not(:has(> .r-opt)) > .r-sub:first-of-type{visibil
 }
 /* Accueil, téléphone : un visage, l'appel et les trois diplômes dès le premier écran ; les parcours, un exemple de bilan et « Qui vient chez vous » ensuite ;
    une phrase de prix (les formules complètes sont sur Tarifs). Sur PC, rien de ceci ne s'affiche. */
-html:root #p-accueil .h-nom,html:root #p-accueil .h-appel,html:root #p-accueil .h-rass,html:root #p-accueil .h-creds-l,html:root #p-accueil #tel-prix{display:none!important}
+html:root #p-accueil .h-appel,html:root #p-accueil .h-rass,html:root #p-accueil .h-creds-l,html:root #p-accueil #tel-prix{display:none!important}
 @media (max-width:860px){
 html:root #tel-vis,html:root #tel-tar,html:root #p-accueil>.trait,html:root #p-accueil>.kseam{display:none!important}
 /* contenu aligné en haut (marge haute qui grandit avec l'écran) : les diplômes, ajoutés par le script, ne font bouger rien de visible */
-html:root #p-accueil .hero.hero-pro{min-height:100svh!important;display:flex!important;align-items:flex-start!important;padding:clamp(80px,calc((100svh - 600px) / 2 + 14px),200px) 0 20px!important}
+html:root #p-accueil .hero.hero-pro{min-height:100svh!important;display:flex!important;align-items:flex-start!important;padding:clamp(80px,calc((100svh - 572px) / 2 + 14px),200px) 0 20px!important}
 html:root #p-accueil .hero .h-txt{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:0}
 html:root #p-accueil .hero .h-txt :is(h1,.slogan,.lede){text-align:center!important}
 html:root #p-accueil .hero h1.eyebrow{justify-content:center;align-self:center!important;margin:0 auto 8px!important;width:auto!important}
 html:root #p-accueil .hero h1.eyebrow .to-t{text-align:center!important}
 html:root #p-accueil .hero .slogan{margin:2px 0 12px!important}
 html:root #p-accueil .hero .lede-tel{margin:0 0 16px!important;max-width:34ch}
-html:root #p-accueil .h-nom{display:block!important;margin:0 0 6px;font-weight:700;font-size:17px;letter-spacing:.06em;color:#8a6d2f}
-html:root:not(.clair) #p-accueil .h-nom{color:#E9CF8A}
 /* deux gestes : appeler, ou chercher son parcours */
 html:root #p-accueil .hero .actions{display:flex!important;flex-direction:column;align-items:stretch;width:100%;gap:12px;margin:0!important}
 html:root #p-accueil .h-appel{display:flex!important;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;background:#1f5a47;color:#fff!important;font-weight:700;font-size:17px;line-height:1;text-decoration:none;box-shadow:0 10px 22px -12px rgba(20,60,45,.7)}
@@ -2221,7 +2219,6 @@ html:root .h-creds .tx{gap:0!important}
 html:root .h-creds .tx b{font-size:12.5px;line-height:1.25}
 html:root .h-creds .tx span{font-size:11.5px;line-height:1.25}
 /* l'ordre des éléments du premier écran */
-html:root #p-accueil .hero .h-txt>.h-nom{order:2!important}
 html:root #p-accueil .hero .h-txt>h1{order:3!important}
 html:root #p-accueil .hero .h-txt>.slogan{order:4!important}
 html:root #p-accueil .hero .h-txt>.lede{order:5!important}
