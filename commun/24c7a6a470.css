@@ -2187,22 +2187,18 @@ html:root #contact form.r-ici:not(:has(> .r-opt)) > .r-sub:first-of-type{visibil
 }
 /* Accueil, téléphone : un visage, l'appel et les trois diplômes dès le premier écran ; les parcours, un exemple de bilan et « Qui vient chez vous » ensuite ;
    une phrase de prix (les formules complètes sont sur Tarifs). Sur PC, rien de ceci ne s'affiche. */
-html:root #p-accueil .h-ph,html:root #p-accueil .h-nom,html:root #p-accueil .h-appel,html:root #p-accueil .h-rass,html:root #p-accueil .h-creds-l,html:root #p-accueil #tel-prix{display:none!important}
+html:root #p-accueil .h-nom,html:root #p-accueil .h-appel,html:root #p-accueil .h-rass,html:root #p-accueil .h-creds-l,html:root #p-accueil #tel-prix{display:none!important}
 @media (max-width:860px){
 html:root #tel-vis,html:root #tel-tar,html:root #p-accueil>.trait,html:root #p-accueil>.kseam{display:none!important}
 /* contenu aligné en haut (marge haute qui grandit avec l'écran) : les diplômes, ajoutés par le script, ne font bouger rien de visible */
-html:root #p-accueil .hero.hero-pro{min-height:100svh!important;display:flex!important;align-items:flex-start!important;padding:clamp(74px,calc((100svh - 840px) / 2 + 74px),150px) 0 20px!important}
+html:root #p-accueil .hero.hero-pro{min-height:100svh!important;display:flex!important;align-items:flex-start!important;padding:clamp(80px,calc((100svh - 600px) / 2 + 14px),200px) 0 20px!important}
 html:root #p-accueil .hero .h-txt{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:0}
 html:root #p-accueil .hero .h-txt :is(h1,.slogan,.lede){text-align:center!important}
 html:root #p-accueil .hero h1.eyebrow{justify-content:center;align-self:center!important;margin:0 auto 8px!important;width:auto!important}
 html:root #p-accueil .hero h1.eyebrow .to-t{text-align:center!important}
 html:root #p-accueil .hero .slogan{margin:2px 0 12px!important}
 html:root #p-accueil .hero .lede-tel{margin:0 0 16px!important;max-width:34ch}
-/* le visage et le prénom */
-html:root #p-accueil .h-ph{display:block!important;position:relative;margin:0;width:92px;aspect-ratio:4/5;border-radius:46px 46px 14px 14px;overflow:hidden;border:1.5px solid rgba(176,138,62,.8);box-shadow:0 0 0 5px rgba(251,248,242,.55),0 18px 30px -16px rgba(60,40,10,.5);background:#F6EEDC}
-html:root #p-accueil .h-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-html:root:not(.clair) #p-accueil .h-ph .ph-clair,html:root.clair #p-accueil .h-ph .ph-sombre{display:none}
-html:root #p-accueil .h-nom{display:block!important;margin:8px 0 14px;font-weight:700;font-size:17px;letter-spacing:.06em;color:#8a6d2f}
+html:root #p-accueil .h-nom{display:block!important;margin:0 0 6px;font-weight:700;font-size:17px;letter-spacing:.06em;color:#8a6d2f}
 html:root:not(.clair) #p-accueil .h-nom{color:#E9CF8A}
 /* deux gestes : appeler, ou chercher son parcours */
 html:root #p-accueil .hero .actions{display:flex!important;flex-direction:column;align-items:stretch;width:100%;gap:12px;margin:0!important}
@@ -2225,7 +2221,6 @@ html:root .h-creds .tx{gap:0!important}
 html:root .h-creds .tx b{font-size:12.5px;line-height:1.25}
 html:root .h-creds .tx span{font-size:11.5px;line-height:1.25}
 /* l'ordre des éléments du premier écran */
-html:root #p-accueil .hero .h-txt>.h-ph{order:1!important}
 html:root #p-accueil .hero .h-txt>.h-nom{order:2!important}
 html:root #p-accueil .hero .h-txt>h1{order:3!important}
 html:root #p-accueil .hero .h-txt>.slogan{order:4!important}
@@ -2235,7 +2230,14 @@ html:root #p-accueil .hero .h-txt>.h-rass{order:7!important}
 html:root #p-accueil .hero .h-txt>.h-creds-l{order:8!important}
 /* ce qui est repris plus bas ou remplacé */
 html:root #p-accueil .hero .h-conf,html:root #p-accueil .hero .tel-hero,html:root #p-accueil .hero .offre-l,html:root #p-accueil .hero .offre-une,html:root #p-accueil .hero .offre-note{display:none!important}
-html:root #p-accueil #apropos .creds,html:root #p-accueil #apropos .photo-res{display:none!important}
+html:root #p-accueil #apropos .creds{display:none!important}
+html:root #p-accueil #apropos .photo-res.ph-ok{display:grid!important;max-width:240px!important;margin:0 auto 22px!important}
+html:root #p-accueil #apropos .col-txt{text-align:center;justify-items:center}
+html:root #p-accueil #apropos .col-txt :is(.eyebrow,h2,h3,p){text-align:center!important}
+html:root #p-accueil #apropos .pasbon{justify-items:center}
+html:root #p-accueil #apropos .pasbon li{padding:0!important;text-align:center!important;max-width:34ch}
+html:root #p-accueil #apropos .pasbon li::before{position:static!important;display:block;margin:0 auto 6px;width:7px;height:7px}
+html:root #p-accueil #apropos .lien{display:flex;justify-content:center;width:max-content;max-width:100%;margin-inline:auto}
 html:root #p-accueil #apropos .wrap.two{display:block!important}
 /* un seul exemple de bilan, avec sa note « personnes fictives » */
 html:root #bilan-accueil{padding-top:28px;padding-bottom:12px}
