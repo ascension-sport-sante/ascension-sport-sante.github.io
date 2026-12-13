@@ -170,6 +170,23 @@
     '<div class="r-appel"><span>' + T.appel + '</span><a class="tel-btn" href="tel:+33782348791">' + SVG + "<b>" + T.num + "</b></a>" + (accueil ? '<a class="tel-btn tel-wa" href="https://wa.me/33782348791" target="_blank" rel="noopener noreferrer">' + BULLE + "<b>" + T.wa + "</b></a>" : "") + "</div></form>" +
     (accueil ? "" : '<p class="tf-note">' + T.note + "</p>") + "</div>";
   der.parentNode.insertBefore(sec, der.nextSibling);
+  // Accueil, téléphone : le haut montre un visage, l'appel et les trois diplômes ; les parcours viennent tout de suite après,
+  // puis un exemple de bilan, « Qui vient chez vous », une phrase de prix (les formules complètes sont sur Tarifs) et le formulaire
+  if (accueil) {
+    var hc = accueil.querySelector(".h-creds-l"), dc = document.querySelector("#apropos .creds");
+    if (hc && dc && dc.children.length) {
+      var cl = dc.cloneNode(true);
+      cl.className = "creds h-creds";
+      hc.appendChild(cl);
+    }
+    var bil = document.getElementById("bilan-accueil"), pre = document.getElementById("prestations"), apr = document.getElementById("apropos");
+    if (bil && pre && bil.parentNode) bil.parentNode.insertBefore(pre, bil);
+    if (bil && apr && bil.parentNode) bil.parentNode.insertBefore(apr, bil.nextSibling);
+    var pn = accueil.querySelector(".tp-n"), on = accueil.querySelector(".hero .offre-note");
+    if (pn && on) pn.innerHTML = on.innerHTML;
+    var pp = document.getElementById("tel-prix");
+    if (pp && sec.parentNode) sec.parentNode.insertBefore(pp, sec);
+  }
   var f = sec.querySelector("form"), pr = f.elements["fin-prenom"], tl = f.elements["fin-tel"], ok = f.querySelector(".tf-ok"), vu = f.querySelector(".tf-choix"), vf = f.querySelector(".tf-fo");
 
   function retenir(nom, pour, besoin) {

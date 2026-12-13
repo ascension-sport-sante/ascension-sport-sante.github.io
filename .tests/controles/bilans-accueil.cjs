@@ -13,8 +13,9 @@ let pb=0; const ko=(m)=>{pb++;console.log('PROBLÈME',m)};
     const sc=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1); if(sc) ko(`${nom} ${lg} défilement horizontal`);
     // les 4 parcours : bouton sur l'image
     const tabs=await p.$$('#bilan-accueil [role=tab]');
-    for(let i=0;i<4;i++){
-      await tabs[i].click(); await p.waitForTimeout(250);
+    // téléphone : l'accueil n'affiche qu'un exemple (Odette) et cache les onglets ; seul le premier parcours se teste
+    for(let i=0;i<(mobile?1:4);i++){
+      if(!mobile){ await tabs[i].click(); await p.waitForTimeout(250); }
       const btn=await p.$('.bh-pan:not([hidden]) .bh-doc-b');
       const lab=await btn.getAttribute('aria-label'); 
       if(!lab||!lab.includes(noms[i])) ko(`${nom} ${lg} libellé bouton ${i}: ${lab}`);
