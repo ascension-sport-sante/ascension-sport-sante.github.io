@@ -48,3 +48,4 @@ Les avis sont cachés tant qu'il n'y en a aucun. Pour en afficher :
 Ne jamais publier d'avis inventé : c'est une pratique commerciale trompeuse, interdite.
 
 Les demandes de bilan partent directement vers la feuille Google privée du coach : aucune donnée de client n'est enregistrée dans ce dépôt.
+
