@@ -540,8 +540,8 @@
    "\"titre\": \"How it works\""
   ],
   [
-   "\"etapes\": [[\"Je vous rappelle\", \"Pour répondre à vos questions et fixer la première séance, chez vous.\", \"\"], [\"La première séance, chez vous\", \"Elle dure 1 h.\", \"<strong>1<sup>re</sup> séance : 38€</strong> · soit <span class=\\\"pv\\\">19€ pour vous</span> après crédit d’impôt* · satisfait ou remboursé\"], [\"Vos séances\", \"Progressives, adaptées à votre forme du jour. Les tests sont refaits régulièrement : vous voyez vos progrès en chiffres.\", \"\"]]",
-   "\"etapes\": [[\"I’ll call you back\", \"To answer your questions and set up the first session, at your home.\", \"\"], [\"The first session, at your home\", \"It lasts 1 hour.\", \"<strong>1<sup>st</sup> session: €38</strong> · that is <span class=\\\"pv\\\">€19 for you</span> after tax credit* · satisfaction or your money back\"], [\"Your sessions\", \"Progressive, adapted to how you feel that day. The tests are repeated regularly: you see your progress in figures.\", \"\"]]"
+   "\"etapes\": [[\"Je vous rappelle\", \"Pour répondre à vos questions et fixer la première séance, chez vous.\", \"\"], [\"La première séance, chez vous\", \"Elle dure 1 h.\", \"<strong>1<sup>re</sup> séance : 38€</strong> · soit <span class=\\\"pv\\\">19€ pour vous</span> après crédit d’impôt*\"], [\"Vos séances\", \"Progressives, adaptées à votre forme du jour. Les tests sont refaits régulièrement : vous voyez vos progrès en chiffres.\", \"\"]]",
+   "\"etapes\": [[\"I’ll call you back\", \"To answer your questions and set up the first session, at your home.\", \"\"], [\"The first session, at your home\", \"It lasts 1 hour.\", \"<strong>1<sup>st</sup> session: €38</strong> · that is <span class=\\\"pv\\\">€19 for you</span> after tax credit*\"], [\"Your sessions\", \"Progressive, adapted to how you feel that day. The tests are repeated regularly: you see your progress in figures.\", \"\"]]"
   ],
   [
    "\"note\": \"* Crédit d’impôt de 50&nbsp;% des services à la personne, sous conditions (article 199 sexdecies du code général des impôts). Satisfait ou remboursé : à me signaler dans les 7 jours qui suivent la première séance.\"",

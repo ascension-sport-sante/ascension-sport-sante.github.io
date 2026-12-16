@@ -7,7 +7,7 @@ En ligne : https://ascension-sport-sante.github.io
 ## Ce que contient ce dépôt
 
 - `index.html` : le site principal (accueil, Santé, Forme, Enfants, Méthode, À propos, Tarifs, Contact, pages légales), sur une seule page.
-- Un dossier par page « par besoin », chacun avec son `index.html` : `mal-de-dos/`, `sport-sur-ordonnance/`, `reprise-apres-maladie/`, `coach-sportif-enfants/`, `coach-sportif-senior/`, `coach-sportif-domicile-paris/`, `tarifs/`.
+- Un dossier par page « par besoin », chacun avec son `index.html` : `mal-de-dos/`, `sport-sur-ordonnance/`, `reprise-apres-maladie/`, `coach-sportif-enfants/`, `coach-sportif-senior/`, `tarifs/`. L’ancienne adresse `coach-sportif-domicile-paris/` renvoie vers `remise-en-forme-domicile/`.
 - `fond/` : les paysages en vidéo (`fond/` pour le téléphone, `fond/pc/` et `fond/pc720/` pour l'ordinateur).
 - `sil/` : les silhouettes animées ; `sys/` : les illustrations des trois systèmes ; `polices/` : les polices de caractères.
 - `sitemap.xml`, `robots.txt`, `llms.txt` : pour Google et les assistants.

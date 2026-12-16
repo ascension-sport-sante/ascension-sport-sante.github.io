@@ -2270,4 +2270,7 @@ html:root #tel-fin .prix-fin,html:root #tel-fin .note-credit{display:none!import
  html:root body main .page:not(#p-accueil):not(#p-cgv):not(#p-confidentialite):not(#p-mentions) :is(.voies-source,.voies-source small,.apr-sous,.frise-aide,.rouleau-hint,.tf-faq,.tf-court,.tf-note,.peurs-ex,.ap-texte p,.ap-texte .body){text-align:center!important}
  html:root body main .page:not(#p-accueil) .sap-sceau{justify-content:center!important;text-align:center!important}
  html:root body main .page:not(#p-accueil) .ap-texte{justify-items:center!important}
+ /* 4. Bas de page : le prix, dit une seule fois, juste avant le bouton */
+ html:root body main .page:not(#p-accueil) .tel-fin .tf-form .tf-prix{margin:14px 0 12px!important;text-align:center!important;font:500 1rem/1.45 var(--f-body)!important}
+ html:root body main .page:not(#p-accueil) .tel-fin .tf-form .tf-prix strong{font-weight:800}
 }
