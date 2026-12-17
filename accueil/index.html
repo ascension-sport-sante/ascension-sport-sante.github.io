@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>/* Accueil ordinateur (1200 px et plus). En dessous : l'accueil habituel. Thème et lecture confort mémorisés comme sur le reste du site. */
+(function(){var R=document.documentElement,L=location;
+try{if(!matchMedia("(min-width:1200px)").matches){L.replace("/"+L.search+L.hash);return}}catch(e){}
+try{if(sessionStorage.getItem("ascension-theme")==="nuit")R.classList.add("nuit")}catch(e){}
+try{if(localStorage.getItem("ascension-confort")==="1")R.classList.add("confort")}catch(e){}
+try{if(L.pathname!=="/")history.replaceState(history.state,"","/"+L.search+L.hash)}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coach sportif et APA à domicile, Paris 18e | Ascension</title>
+<meta name="description" content="Coach sport-santé et enseignant APA diplômé, à domicile à Paris 18e et proche banlieue. Première séance 38€, satisfait ou remboursé.">
+<link rel="canonical" href="https://ascension-sport-sante.github.io/">
+<link rel="alternate" hreflang="fr" href="https://ascension-sport-sante.github.io/">
+<link rel="alternate" hreflang="en" href="https://ascension-sport-sante.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://ascension-sport-sante.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Coach sport-santé et APA à domicile à Paris | Ascension">
+<meta property="og:description" content="Coach sport-santé et enseignant APA diplômé, à domicile à Paris 18e et proche banlieue. Première séance 38€, satisfait ou remboursé.">
+<meta property="og:image" content="https://ascension-sport-sante.github.io/apercu.jpg">
+<meta property="og:url" content="https://ascension-sport-sante.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15100B">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preload" href="/accueil/img/hero.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/accueil/polices/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/accueil/polices/SourceSans3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/accueil/polices/Cinzel-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:500 700;font-display:swap;src:url(/accueil/polices/Cinzel-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:500 700;font-display:swap;src:url(/accueil/polices/Cinzel-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 700;font-display:swap;src:url(/accueil/polices/CormorantGaramond-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 700;font-display:swap;src:url(/accueil/polices/CormorantGaramond-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500 700;font-display:swap;src:url(/accueil/polices/CormorantGaramond-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500 700;font-display:swap;src:url(/accueil/polices/CormorantGaramond-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 700;font-display:swap;src:url(/accueil/polices/SourceSans3-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 700;font-display:swap;src:url(/accueil/polices/SourceSans3-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Source Sans 3';font-style:italic;font-weight:400 700;font-display:swap;src:url(/accueil/polices/SourceSans3-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --nuit:#15100B; --nuit-2:#1B140D; --ombre:#241A12;
+  --parchemin:#F4EAD5; --texte:#E7DABF; --texte-doux:#CDBC9D;
+  --or:#D2A95E; --or-clair:#EDCD8A; --bronze:#A27A44; --bronze-fonce:#76531F;
+  --cire:#8F2B1F; --cire-2:#A63A28; --cire-texte:#FCF0DC;
+  --marbre:#F2EBDF; --marbre-2:#E7DCC8; --encre:#2B1E14; --encre-2:#5B4532;
+  --f-titre:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --f-grave:'Cinzel','Cormorant Garamond',Georgia,serif;
+  --f-texte:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  --large:min(1200px, 100% - 64px);
+  --marge:max(32px, calc((100% - 1200px) / 2));
+}
+*{box-sizing:border-box}
+html.doux{scroll-behavior:smooth}
+body{margin:0; font-variant-numeric:lining-nums; background:var(--nuit); color:var(--texte); font:400 1.1875rem/1.62 var(--f-texte); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+img{display:block; max-width:100%}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0; font-weight:600}
+sup{font-size:.62em; line-height:0}
+.vh{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+:focus-visible{outline:3px solid var(--or-clair); outline-offset:3px; border-radius:6px}
+
+/* titres communs */
+.chapeau{display:flex; align-items:center; gap:.55em; font:italic 600 1.5rem/1.2 var(--f-titre); color:var(--or-clair); letter-spacing:.01em}
+.chapeau::before{content:""; width:26px; height:24px; background:url(/accueil/img/laurier.webp) center/contain no-repeat; flex:none}
+.titre{font:600 clamp(2.5rem, 3.5vw, 3.75rem)/1.06 var(--f-titre); color:var(--parchemin); letter-spacing:-.005em; text-wrap:balance}
+.souligne{display:block; width:min(360px, 70%); height:24px; margin-top:14px; background:url(/accueil/img/souligne.webp) left center/contain no-repeat}
+.centre .souligne{margin-inline:auto; background-position:center}
+
+/* boutons */
+.btn-cire{display:inline-flex; align-items:center; justify-content:center; gap:.5em; min-height:56px; padding:0 30px; border-radius:999px; text-decoration:none; font:700 1.0625rem/1 var(--f-texte); letter-spacing:.01em; color:var(--cire-texte);
+  background:radial-gradient(120% 140% at 30% 20%, #B4472F 0%, var(--cire) 55%, #6A1D14 100%);
+  box-shadow:inset 0 1px 0 rgba(255,214,170,.35), inset 0 -2px 0 rgba(0,0,0,.25), 0 0 0 1px rgba(237,205,138,.55), 0 10px 24px -10px rgba(0,0,0,.8)}
+.btn-cire:hover{filter:brightness(1.08)}
+.btn-plaque{display:inline-flex; align-items:center; justify-content:center; min-height:72px; padding:0 54px; text-decoration:none; font:700 1.125rem/1 var(--f-texte); letter-spacing:.02em; color:#FBF0D8; text-shadow:0 1px 2px rgba(0,0,0,.7);
+  background:url(/accueil/img/plaque.webp) center/100% 100% no-repeat; filter:drop-shadow(0 12px 18px rgba(0,0,0,.55))}
+.btn-plaque:hover{filter:drop-shadow(0 12px 18px rgba(0,0,0,.55)) brightness(1.12)}
+.btn-trait{display:inline-flex; align-items:center; min-height:52px; padding:0 26px; border-radius:999px; border:1px solid rgba(210,169,94,.75); background:rgba(21,16,11,.55); color:var(--parchemin); font:600 1.0625rem/1.2 var(--f-texte); text-decoration:none; cursor:pointer}
+.btn-trait:hover{background:rgba(210,169,94,.14)}
+.lien-or{color:var(--or-clair); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px}
+
+/* scènes peintes */
+.scene{position:relative; width:100%; aspect-ratio:1672/941; overflow:hidden; isolation:isolate}
+.scene > .fond{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2}
+.scene > .voile{position:absolute; inset:0; z-index:-1; pointer-events:none}
+.fondu-bas::after{content:""; position:absolute; left:0; right:0; bottom:0; height:22%; background:linear-gradient(to bottom, rgba(21,16,11,0), var(--nuit)); z-index:-1; pointer-events:none}
+.fondu-haut::before{content:""; position:absolute; left:0; right:0; top:0; height:14%; background:linear-gradient(to top, rgba(21,16,11,0), var(--nuit)); z-index:-1; pointer-events:none}
+
+/* ===== EN-TÊTE ===== */
+.tete{position:absolute; top:0; left:0; right:0; z-index:20; background:linear-gradient(to bottom, rgba(13,9,6,.92), rgba(13,9,6,.62)); backdrop-filter:blur(6px)}
+.tete::after{content:""; position:absolute; left:0; right:0; bottom:-7px; height:8px; background:url(/accueil/img/bandeau.webp) center/100% 100% no-repeat; opacity:.9}
+.tete-in{display:flex; align-items:center; gap:28px; width:min(1360px, 100% - 48px); margin:auto; height:88px}
+.marque{display:flex; align-items:center; gap:14px; text-decoration:none; flex:none}
+.marque img{width:56px; height:56px; filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.marque b{display:block; font:600 1.4rem/1 var(--f-grave); letter-spacing:.2em; color:var(--parchemin)}
+.marque small{display:block; margin-top:5px; font:italic 600 1.08rem/1 var(--f-titre); color:var(--or-clair)}
+.nav{display:flex; align-items:center; gap:30px; margin-left:auto}
+.nav a,.nav button{background:none; border:0; padding:6px 0; color:var(--parchemin); font:600 1.0625rem/1 var(--f-texte); text-decoration:none; cursor:pointer}
+.nav a:hover,.nav button:hover{color:var(--or-clair)}
+.nav .fl{display:inline-block; margin-left:6px; width:7px; height:7px; border-right:2px solid var(--or); border-bottom:2px solid var(--or); transform:translateY(-3px) rotate(45deg)}
+.outils{display:flex; align-items:center; gap:10px; padding-left:22px; border-left:1px solid rgba(210,169,94,.35)}
+.rond{display:inline-grid; place-items:center; width:42px; height:42px; border-radius:50%; border:1px solid rgba(210,169,94,.6); background:rgba(21,16,11,.5); color:var(--parchemin); font:600 .95rem/1 var(--f-texte); text-decoration:none; cursor:pointer}
+.rond svg{width:18px; height:18px}
+.tel{display:inline-flex; align-items:center; gap:8px; color:var(--parchemin); font:700 1.0625rem/1 var(--f-texte); text-decoration:none; white-space:nowrap; margin:0 6px}
+.tel svg{width:18px; height:18px; color:var(--or)}
+.tete .btn-cire{min-height:48px; padding:0 22px; font-size:1rem}
+
+/* ===== HAUT ===== */
+.haut{aspect-ratio:auto; height:clamp(760px, 100vh, 1120px)}
+.haut > .fond{object-position:50% 10%}
+.haut .voile{background:
+  linear-gradient(90deg, rgba(12,8,5,.86) 0%, rgba(12,8,5,.72) 30%, rgba(12,8,5,.30) 48%, rgba(12,8,5,0) 60%),
+  linear-gradient(to bottom, rgba(12,8,5,.55), rgba(12,8,5,0) 22%)}
+.haut-txt{position:absolute; left:var(--marge); top:max(132px, 15%); width:min(41%, 640px)}
+.inscription{font-family:var(--f-grave); color:var(--or-clair); text-transform:uppercase; line-height:1.2}
+.inscription .i1{display:block; font-weight:600; font-size:clamp(1.35rem, 1.75vw, 1.9rem); letter-spacing:.17em}
+.inscription .i2{display:block; margin-top:8px; font-weight:500; font-size:clamp(.85rem, 1.02vw, 1.08rem); letter-spacing:.2em; color:var(--texte)}
+.slogan{margin-top:24px; font:600 clamp(3.4rem, 4.7vw, 5.4rem)/.98 var(--f-titre); color:var(--parchemin); letter-spacing:-.01em; text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.slogan span{display:block}
+.slogan em{display:block; font-style:italic; color:var(--parchemin)}
+.haut .souligne{margin-top:14px}
+.lede{margin-top:16px; max-width:31em; font-size:clamp(1.125rem, 1.32vw, 1.3rem); line-height:1.6; color:var(--texte); text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.haut .actions{margin-top:26px}
+.preuves{list-style:none; margin:24px 0 0; padding:0; display:grid; gap:8px}
+.preuves li{display:flex; align-items:center; gap:12px}
+.preuves li::before{content:""; width:30px; height:30px; flex:none; background:url(/accueil/img/coche.webp) center/contain no-repeat}
+.preuves a{color:var(--texte); text-decoration:none; font-weight:600; font-size:1.0625rem; border-bottom:1px solid rgba(210,169,94,.45)}
+.preuves a:hover{color:var(--or-clair)}
+.descendre{position:absolute; left:50%; bottom:28px; translate:-50% 0; width:64px; height:64px; background:url(/accueil/img/fleche.webp) center/contain no-repeat; filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+
+/* ===== BILAN ===== */
+.bilan{padding-bottom:120px}
+.scene-bilan{aspect-ratio:1440/800}
+.scene-bilan > .fond{object-position:50% 62%}
+.scene-bilan .voile{background:
+  radial-gradient(60% 70% at 0% 0%, rgba(12,8,5,.92) 0%, rgba(12,8,5,.75) 45%, rgba(12,8,5,0) 75%)}
+.bilan-tete{position:absolute; left:var(--marge); top:9%; width:min(38%, 560px)}
+.bilan-tete .titre{margin-top:14px}
+.etape{position:absolute; translate:-50% 0; padding:9px 20px 10px; border-radius:4px; background:rgba(17,11,7,.82); border:1px solid rgba(210,169,94,.8); box-shadow:0 0 0 3px rgba(17,11,7,.45); font:italic 600 1.4rem/1 var(--f-titre); color:var(--parchemin); white-space:nowrap}
+.etape::before{content:""; position:absolute; left:50%; top:-13px; width:1px; height:12px; background:rgba(210,169,94,.8)}
+.e1{left:21%; top:87%}
+.e2{left:50%; top:61%}
+.e3{left:82%; top:36%}
+.bilan-corps{width:var(--large); margin:-40px auto 0; position:relative}
+.bilan-intro{max-width:44em; font-size:1.25rem; color:var(--texte)}
+.onglets{display:flex; gap:10px; margin-top:44px; padding-left:28px; position:relative; z-index:2}
+.onglet{position:relative; width:236px; height:80px; border:0; padding:14px 0 0; cursor:pointer; background:url(/accueil/img/onglet_off.webp) center bottom/100% 100% no-repeat; color:var(--encre); display:grid; place-content:center; text-align:center; transition:transform .15s}
+.onglet b{display:block; font:600 1.65rem/1 var(--f-titre)}
+.onglet small{display:block; margin-top:4px; font:600 .875rem/1.1 var(--f-texte); color:var(--encre-2)}
+.onglet[aria-selected="true"]{background-image:url(/accueil/img/onglet_on.webp); color:var(--parchemin); transform:translateY(2px)}
+.onglet[aria-selected="true"] small{color:#E2D3B3}
+.panneau{position:relative; margin-top:-2px; padding:52px 60px 50px; background:
+   url(/accueil/img/papier.webp) 0 0/320px repeat,
+   linear-gradient(170deg, #F6F0E5 0%, var(--marbre) 50%, #E9DFCC 100%);
+   color:var(--encre); border-radius:6px; box-shadow:0 0 0 1px rgba(162,122,68,.75), 0 0 0 7px rgba(242,235,223,.08), 0 0 0 8px rgba(210,169,94,.4), 0 40px 70px -30px rgba(0,0,0,.9)}
+.coin{position:absolute; width:86px; height:86px; background:url(/accueil/img/coin.webp) center/contain no-repeat; pointer-events:none}
+.coin.hg{left:-10px; top:-10px}
+.coin.hd{right:-10px; top:-10px; transform:scaleX(-1)}
+.coin.bg{left:-10px; bottom:-10px; transform:scaleY(-1)}
+.coin.bd{right:-10px; bottom:-10px; transform:scale(-1,-1)}
+.pan[hidden]{display:none}
+.pan{display:grid; grid-template-columns:minmax(0, 1fr) 400px; gap:56px; align-items:start}
+.pan .par{grid-column:1 / -1; font-size:1.1875rem; color:var(--encre-2); padding-bottom:26px; border-bottom:1px solid rgba(118,83,31,.28)}
+.qui-ex{font:italic 600 1.45rem/1.2 var(--f-titre); color:var(--bronze-fonce)}
+.obj{margin-top:6px; font:600 2.4rem/1.1 var(--f-titre); color:var(--encre); text-wrap:balance}
+.chif{display:flex; align-items:baseline; gap:18px; margin-top:20px; font-family:var(--f-titre); color:var(--cire)}
+.chif .d{font:600 4.4rem/1 var(--f-titre); color:#8A6A4A}
+.chif .fl{font:500 2.6rem/1 var(--f-titre); color:var(--bronze)}
+.chif .f{font:700 5.4rem/1 var(--f-titre); color:var(--cire)}
+.chif small{font:600 1.25rem/1 var(--f-texte); color:var(--encre-2)}
+.fin{margin-top:22px; font:italic 600 1.6rem/1.25 var(--f-titre); color:var(--encre)}
+.rass{margin-top:6px; font-size:1.125rem; color:var(--encre-2)}
+.dec{display:inline-grid; place-items:center; margin-top:26px; min-width:250px; height:78px; padding:0 34px; background:center/100% 100% no-repeat; color:#FBF0D8; text-decoration:none; font:700 1.125rem/1 var(--f-texte); text-shadow:0 1px 2px rgba(0,0,0,.7); filter:drop-shadow(0 10px 14px rgba(43,30,20,.35))}
+.dec:hover{filter:drop-shadow(0 10px 14px rgba(43,30,20,.35)) brightness(1.1)}
+.dec-eveil{background-image:url(/accueil/img/dec_eveil.webp)}
+.dec-elan{background-image:url(/accueil/img/dec_elan.webp)}
+.dec-envol{background-image:url(/accueil/img/dec_envol.webp)}
+.dec-plume{background-image:url(/accueil/img/dec_plume.webp)}
+.doc{margin:0; position:relative}
+.doc img{width:100%; height:auto; border-radius:3px; box-shadow:0 0 0 1px rgba(118,83,31,.4), 0 22px 40px -18px rgba(43,30,20,.65); transform:rotate(1.2deg)}
+.doc button{position:absolute; left:50%; bottom:-22px; translate:-50% 0; display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:999px; border:1px solid rgba(118,83,31,.6); background:#FBF6EC; color:var(--encre); font:700 1rem/1 var(--f-texte); cursor:pointer; box-shadow:0 8px 18px -8px rgba(43,30,20,.6)}
+.bh-alt{margin-top:56px; max-width:40em; font-size:1.1875rem; color:var(--texte)}
+.bh-n{margin-top:14px; font:italic 500 1.05rem/1.4 var(--f-titre); color:var(--texte-doux)}
+
+/* ===== PARCOURS ===== */
+.parcours{padding-bottom:110px}
+.scene-parcours .voile{background:linear-gradient(to bottom, rgba(12,8,5,.78) 0%, rgba(12,8,5,.35) 16%, rgba(12,8,5,0) 26%)}
+.parcours-tete{position:absolute; top:4.2%; left:0; right:0; text-align:center}
+.parcours-tete .chapeau{justify-content:center}
+.parcours-tete .titre{margin-top:6px}
+.slot{position:absolute; width:15.1%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+.slot img{width:100%; height:100%; object-fit:contain}
+.s1{left:17.7%; top:52%} .s2{left:39.1%; top:51.7%} .s3{left:60.5%; top:51.7%} .s4{left:82%; top:51.7%}
+.grave{position:absolute; top:69.2%; translate:-50% 0; font:600 clamp(1.4rem, 1.9vw, 2.1rem)/1 var(--f-grave); letter-spacing:.16em; text-transform:uppercase; color:#4C321A; text-shadow:0 1px 0 rgba(255,238,205,.6), 0 -1px 0 rgba(40,24,10,.5)}
+.g1{left:17.7%} .g2{left:39.1%} .g3{left:60.5%} .g4{left:82%}
+.cols{position:relative; display:grid; grid-template-columns:repeat(4, 23.01%); width:93%; margin:-1% 0 0 7%}
+.col{display:grid; justify-items:center; align-content:start; text-align:center; padding:0 1.2vw; text-decoration:none; color:var(--texte)}
+.col .tag{font:italic 600 1.75rem/1.15 var(--f-titre); color:var(--or-clair)}
+.col .txt{margin-top:10px; max-width:17em; font-size:1.125rem; line-height:1.55}
+.col .dec{margin-top:22px; min-width:200px; height:66px; font-size:1.0625rem}
+.col:hover .tag{color:var(--parchemin)}
+.quiz-ouvre{text-align:center; margin-top:64px}
+.quiz{width:min(860px, 100% - 64px); margin:36px auto 0; padding:44px 52px; border-radius:6px; background:linear-gradient(180deg, #221810, #1B130C); box-shadow:0 0 0 1px rgba(210,169,94,.55), 0 30px 60px -30px rgba(0,0,0,.9)}
+.quiz[hidden]{display:none}
+.quiz h3{font:600 2.2rem/1.1 var(--f-titre); color:var(--parchemin)}
+.quiz .q-i{margin-top:8px; color:var(--texte-doux)}
+.q-q{margin-top:28px; font:italic 600 1.45rem/1.2 var(--f-titre); color:var(--or-clair)}
+.choix{display:flex; flex-wrap:wrap; gap:12px; margin-top:14px}
+.choix button{min-height:52px; padding:10px 22px; border-radius:10px; border:1px solid rgba(210,169,94,.55); background:rgba(244,234,213,.04); color:var(--parchemin); font:600 1.0625rem/1.2 var(--f-texte); cursor:pointer; text-align:left}
+.choix button small{display:block; font-weight:400; font-size:.95rem; color:var(--texte-doux)}
+.choix button[aria-pressed="true"]{background:rgba(210,169,94,.2); border-color:var(--or-clair)}
+.q-fin{display:flex; gap:16px; align-items:center; margin-top:28px}
+.q-re{background:none; border:0; color:var(--texte-doux); text-decoration:underline; font:600 1rem var(--f-texte); cursor:pointer}
+
+/* ===== QUI VIENT CHEZ VOUS ===== */
+.qui{padding-bottom:120px}
+.scene-qui .voile{background:linear-gradient(90deg, rgba(12,8,5,0) 36%, rgba(12,8,5,.45) 46%, rgba(12,8,5,.55) 62%, rgba(12,8,5,.25) 78%, rgba(12,8,5,0) 86%)}
+.portrait{position:absolute; left:22.4%; top:37.2%; width:27.6%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; overflow:hidden; background:radial-gradient(circle at 50% 40%, #6B3B1E, #2A160B 72%)}
+.portrait img{position:absolute; left:50%; top:-1.5%; width:116%; translate:-50% 0; filter:sepia(.28) saturate(.92) brightness(.97) contrast(1.02)}
+.portrait::after{content:""; position:absolute; inset:0; border-radius:50%; box-shadow:inset 0 0 40px 10px rgba(30,14,6,.75); background:radial-gradient(circle at 70% 25%, rgba(255,190,110,.16), rgba(255,190,110,0) 45%)}
+.qui-txt{position:absolute; left:43%; top:13%; width:36%}
+.qui-txt .titre{margin-top:12px}
+.qui-txt .corps{margin-top:22px; font-size:clamp(1.125rem, 1.32vw, 1.3rem); line-height:1.65; text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.qui-txt strong{color:var(--parchemin)}
+.qui-bas{width:var(--large); margin:-2.5% auto 0; position:relative; display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, .95fr); gap:48px; align-items:start}
+.pasbon{position:relative; padding:42px 46px 40px; color:var(--encre); background:url(/accueil/img/papier.webp) 0 0/320px repeat, linear-gradient(170deg, #F6F0E5 0%, var(--marbre) 50%, #E9DFCC 100%); border-radius:6px; box-shadow:0 0 0 1px rgba(162,122,68,.75), 0 0 0 8px rgba(210,169,94,.28), 0 36px 60px -30px rgba(0,0,0,.9)}
+.pasbon h3{font:600 2rem/1.15 var(--f-titre); color:var(--encre)}
+.pasbon ul{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:14px}
+.pasbon li{display:grid; grid-template-columns:28px 1fr; gap:12px; font-size:1.125rem; line-height:1.55; color:var(--encre)}
+.pasbon li::before{content:""; width:24px; height:22px; margin-top:4px; background:url(/accueil/img/laurier.webp) center/contain no-repeat; filter:sepia(.3) brightness(.85)}
+.qui-droite{padding-top:30px}
+.qui-droite .corps{font-size:1.1875rem}
+.diplomes{list-style:none; margin:32px 0 0; padding:0; display:grid; gap:18px}
+.diplomes li{display:grid; grid-template-columns:84px 1fr; gap:18px; align-items:center}
+.ecusson{position:relative; width:84px; height:56px; background:url(/accueil/img/diplome.webp) center/contain no-repeat}
+.diplomes .badge{display:block; font:600 .8rem/1 var(--f-grave); letter-spacing:.14em; color:var(--or)}
+.diplomes b{display:block; margin-top:4px; font:600 1.06rem/1.3 var(--f-texte); color:var(--parchemin)}
+.diplomes small{display:block; font-size:.98rem; color:var(--texte-doux)}
+.qui-droite .lien-or{display:inline-block; margin-top:28px; font-size:1.125rem}
+
+/* ===== FORMULES ===== */
+.formules{padding-bottom:110px}
+.scene-arc{overflow:visible}
+.scene-arc .voile{background:radial-gradient(42% 30% at 50% 30%, rgba(12,8,5,.55), rgba(12,8,5,0) 100%)}
+.arc-tete{position:absolute; left:0; right:0; top:20.5%; text-align:center}
+.arc-tete .titre{font-size:clamp(2.6rem, 3.6vw, 3.9rem); text-shadow:0 2px 20px rgba(0,0,0,.8)}
+.arc-tete p{margin-top:8px; font:italic 600 1.35rem/1.2 var(--f-titre); color:var(--or-clair); text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.astre{position:absolute; translate:-50% -50%; width:8.6%; display:grid; justify-items:center; text-decoration:none; background:none; border:0; padding:0; cursor:pointer}
+.astre img{width:100%; aspect-ratio:1; object-fit:contain; filter:drop-shadow(0 0 18px rgba(255,190,90,.35)) drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+.a1{left:17%; top:19.5%} .a2{left:39%; top:9.6%} .a3{left:61%; top:9.6%; width:10.4%} .a4{left:83%; top:19.5%}
+.cartes{position:relative; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); grid-template-rows:repeat(9, auto); column-gap:1.1%; width:87%; margin:-30% auto 0}
+.carte{grid-row:span 9; display:grid; grid-template-rows:subgrid; row-gap:0; align-content:start; position:relative; padding:20px 14px 16px; text-align:center; color:var(--encre);
+  border:24px solid transparent; border-image:url(/accueil/img/cadre_carte.webp) 46 fill / 24px stretch;
+  filter:drop-shadow(0 26px 30px rgba(0,0,0,.65))}
+.carte::before{content:""; position:absolute; left:50%; top:-62px; translate:-50% 0; width:150px; height:40px; background:url(/accueil/img/couronne_carte.webp) center/contain no-repeat}
+.ok{font:italic 600 1.12rem/1.2 var(--f-titre); color:var(--bronze-fonce)}
+.carte h3{margin-top:2px; font:600 2.5rem/1 var(--f-titre); color:var(--encre)}
+.carte .d{margin-top:6px; font:600 .98rem/1.3 var(--f-texte); color:var(--encre-2)}
+.carte .tag{margin-top:10px; font:italic 600 1.22rem/1.3 var(--f-titre); color:var(--encre-2)}
+.prix{margin-top:14px; display:flex; align-items:baseline; justify-content:center; gap:8px; color:var(--encre)}
+.prix b{font:700 3.7rem/1 var(--f-titre)}
+.prix b small{font-size:.55em; margin-left:2px}
+.prix span{font:600 1rem/1.2 var(--f-texte); color:var(--encre-2); text-align:left; max-width:7.5em}
+.pv{justify-self:center; margin-top:12px; padding:7px 14px; border-radius:12px; background:rgba(143,43,31,.09); border:1px solid rgba(143,43,31,.32); font:600 .95rem/1.3 var(--f-texte); color:#6E1F16; max-width:16em}
+.pv b{color:var(--cire)}
+.carte .btn-cire{margin-top:16px; width:100%; min-height:54px; padding:8px 14px; font-size:.98rem; line-height:1.2; text-align:center}
+.offert{margin-top:12px; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center; column-gap:8px; color:var(--encre-2); line-height:1.2; text-align:center}
+.offert > span:first-child{font:700 2.1rem/1 var(--f-titre); color:var(--cire)}
+.offert > span:nth-child(2){display:contents}
+.offert b{font:italic 600 1.35rem/1 var(--f-titre); color:var(--cire)}
+.offert small{flex-basis:100%; margin-top:4px; font-size:.92rem; color:var(--encre-2)}
+.carte details{margin-top:14px; text-align:left; border-top:1px solid rgba(118,83,31,.3)}
+.carte summary{list-style:none; cursor:pointer; padding:14px 0 2px; text-align:center; font:600 .98rem/1 var(--f-texte); color:var(--bronze-fonce)}
+.carte summary::-webkit-details-marker{display:none}
+.carte summary::after{content:""; display:inline-block; margin-left:8px; width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-3px) rotate(45deg)}
+.carte details[open] summary::after{transform:translateY(1px) rotate(225deg)}
+.carte ul{margin:14px 0 0; padding:0 0 0 2px; list-style:none; display:grid; gap:10px; font-size:1rem; line-height:1.45; color:var(--encre)}
+.carte li{padding-left:22px; background:url(/accueil/img/laurier.webp) 0 4px/15px no-repeat}
+.carte li a{color:var(--cire)}
+.reco{position:absolute; left:50%; top:-14px; translate:-50% 0; padding:7px 16px 8px; border-radius:999px; background:linear-gradient(180deg, #B4472F, var(--cire)); color:var(--cire-texte); font:600 .78rem/1 var(--f-grave); letter-spacing:.16em; text-transform:uppercase; box-shadow:0 0 0 1px rgba(237,205,138,.7); white-space:nowrap; z-index:1}
+.carte.zenith{transform:translateY(-26px); filter:drop-shadow(0 0 26px rgba(237,205,138,.35)) drop-shadow(0 26px 30px rgba(0,0,0,.65))}
+.f-bas{width:var(--large); margin:64px auto 0}
+.etoile{text-align:center; color:var(--texte-doux); font-size:1rem}
+.sap{display:flex; align-items:center; justify-content:center; gap:16px; margin-top:22px; font-size:1.0625rem; color:var(--texte)}
+.sap::before{content:""; width:58px; height:58px; flex:none; background:url(/accueil/img/sceau.webp) center/contain no-repeat}
+.sap b{color:var(--parchemin)}
+.avance{position:relative; margin-top:48px; padding:48px 56px; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, .9fr); gap:48px; color:var(--encre); background:url(/accueil/img/papier.webp) 0 0/320px repeat, linear-gradient(170deg, #F6F0E5 0%, var(--marbre) 50%, #E9DFCC 100%); border-radius:6px; box-shadow:0 0 0 1px rgba(162,122,68,.75), 0 0 0 8px rgba(210,169,94,.28), 0 36px 60px -30px rgba(0,0,0,.9)}
+.avance h3{font:600 2.2rem/1.1 var(--f-titre); color:var(--encre)}
+.ai-lead{margin-top:12px; font:italic 600 1.6rem/1.2 var(--f-titre); color:var(--cire)}
+.ai-intro{margin-top:12px; font-size:1.125rem; color:var(--encre-2)}
+.ai-cond{margin-top:16px; font-size:1rem; color:var(--encre-2)}
+.ai-plus{margin-top:12px}
+.ai-plus summary,.tf-cond summary{cursor:pointer; font:600 1.02rem/1.3 var(--f-texte); color:var(--bronze-fonce); text-decoration:underline; text-underline-offset:4px}
+.ai-l{margin:14px 0 0; padding-left:20px; display:grid; gap:8px; font-size:1rem; color:var(--encre)}
+.ai-pied{margin-top:10px; font-size:.95rem; color:var(--encre-2)}
+.ai-pied a{color:var(--cire)}
+.registre{align-self:center; padding:30px 34px; border-radius:4px; background:rgba(255,252,246,.6); box-shadow:inset 0 0 0 1px rgba(118,83,31,.35)}
+.registre .t{font:italic 600 1.3rem/1.2 var(--f-titre); color:var(--bronze-fonce)}
+.ai-r{display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:14px 0; border-bottom:1px dashed rgba(118,83,31,.35); font-size:1.0625rem; color:var(--encre)}
+.ai-r b{font:700 2rem/1 var(--f-titre); white-space:nowrap}
+.ai-r2 b{color:#3F6F66}
+.ai-r3{border-bottom:0; padding-top:18px}
+.ai-r3 span{font-weight:700}
+.ai-r3 b{font-size:2.8rem; color:var(--cire)}
+.tf-cond{margin-top:34px; color:var(--texte-doux)}
+.tf-cond summary{color:var(--or-clair)}
+.tf-cond p{margin-top:12px; font-size:.98rem; line-height:1.55}
+.tf-faq{margin-top:26px}
+
+/* ===== ON EN PARLE ===== */
+.contact .voile{background:linear-gradient(90deg, rgba(12,8,5,.88) 0%, rgba(12,8,5,.74) 34%, rgba(12,8,5,.2) 50%, rgba(12,8,5,0) 58%)}
+.contact-txt{position:absolute; left:var(--marge); top:50%; translate:0 -50%; width:min(40%, 600px)}
+.contact-txt .titre{font-size:clamp(3rem, 4.4vw, 4.8rem)}
+.contact-txt .corps{margin-top:18px; font-size:clamp(1.125rem, 1.32vw, 1.3rem)}
+.prix-fin{margin-top:24px; font-size:1.1875rem; color:var(--texte)}
+.prix-fin b{font:700 1.7rem/1 var(--f-titre); color:var(--parchemin)}
+.prix-fin .pvx{display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(143,43,31,.35); border:1px solid rgba(237,205,138,.45); color:var(--parchemin)}
+.contact .btn-cire{margin-top:26px; min-height:64px; padding:0 44px; font-size:1.1875rem}
+.garantie{display:flex; align-items:center; gap:12px; margin-top:22px; font-size:1.0625rem}
+.garantie::before{content:""; width:30px; height:30px; flex:none; background:url(/accueil/img/coche.webp) center/contain no-repeat}
+.fp-tel{margin-top:12px; font-size:1.0625rem}
+.fp-tel a{color:var(--or-clair); font-weight:700}
+.note-credit{margin-top:18px; font-size:.95rem; color:var(--texte-doux)}
+
+/* ===== PIED ===== */
+.pied{background:#0F0B07; padding:30px 0 34px; border-top:1px solid rgba(210,169,94,.22)}
+.pied .sep{height:44px; width:min(820px, 90%); margin:0 auto 34px; background:url(/accueil/img/separateur.webp) center/contain no-repeat}
+.pied-in{width:var(--large); margin:auto; display:grid; grid-template-columns:1.3fr 1fr 1.15fr 1fr 1.2fr; gap:36px}
+.pied .marque img{width:48px; height:48px}
+.pied .marque b{font-size:1.2rem}
+.pied p.desc{margin-top:16px; font-size:1rem; color:var(--texte-doux); max-width:20em}
+.pied h3{font:italic 600 1.35rem/1.2 var(--f-titre); color:var(--or-clair)}
+.pied ul{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:9px}
+.pied li a,.pied li button{color:var(--texte); font:400 1rem/1.35 var(--f-texte); text-decoration:none; background:none; border:0; padding:0; cursor:pointer; text-align:left}
+.pied li a:hover,.pied li button:hover{color:var(--or-clair)}
+.pied-bas{width:var(--large); margin:34px auto 0; padding-top:20px; border-top:1px solid rgba(210,169,94,.18); display:flex; flex-wrap:wrap; gap:10px 22px; font-size:.92rem; color:var(--texte-doux)}
+.pied-bas a{color:var(--texte-doux)}
+.pied-bas .droite{margin-left:auto; display:flex; gap:22px}
+/* chiffres alignés partout (le raccourci « font » les remettait à l'ancienne) */
+.prix b,.chif,.chif span,.ai-r b,.offert,.offert span,.prix-fin b,.obj,.etape,.titre,.slogan,.carte h3,.onglet b{font-variant-numeric:lining-nums}
+
+/* ===== branchements du vrai site ===== */
+@media (prefers-reduced-motion:reduce){html.doux{scroll-behavior:auto}}
+.passer{position:absolute; left:16px; top:-90px; z-index:60; padding:12px 20px; border-radius:8px; background:var(--parchemin); color:var(--encre); font-weight:700; text-decoration:none}
+.passer:focus{top:12px}
+/* menu Parcours */
+.deroule{position:relative}
+.nav-p[aria-expanded="true"]{color:var(--or-clair)}
+.nav-p[aria-expanded="true"] .fl{transform:translateY(1px) rotate(-135deg)}
+.menu-p{position:absolute; top:calc(100% + 20px); left:50%; translate:-50% 0; z-index:40; width:460px; padding:10px; border-radius:6px; background:linear-gradient(180deg, #241911, #1A130C); box-shadow:0 0 0 1px rgba(210,169,94,.6), 0 30px 60px -20px rgba(0,0,0,.95)}
+.menu-p[hidden]{display:none}
+.menu-p::before{content:""; position:absolute; left:50%; top:-7px; width:12px; height:12px; translate:-50% 0; rotate:45deg; background:#241911; box-shadow:-1px -1px 0 rgba(210,169,94,.6)}
+.nav .menu-p a{position:relative; display:flex; align-items:center; gap:16px; padding:10px 14px; border-radius:4px; color:var(--parchemin)}
+.nav .menu-p a:hover,.nav .menu-p a:focus-visible{background:rgba(210,169,94,.15); color:var(--parchemin)}
+.menu-p img{width:56px; height:56px; flex:none; filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.menu-p b{display:block; font:600 1.5rem/1.05 var(--f-titre); color:var(--parchemin)}
+.menu-p small{display:block; margin-top:4px; font:400 1rem/1.35 var(--f-texte); color:var(--texte-doux)}
+.bt-theme .soleil{display:none}
+html.nuit .bt-theme .lune{display:none}
+html.nuit .bt-theme .soleil{display:block}
+.rond[aria-pressed="true"]{background:rgba(210,169,94,.28); border-color:var(--or-clair); color:var(--or-clair)}
+.rond:hover{border-color:var(--or-clair)}
+/* quiz : réponse */
+.q-etape[hidden],.q-res[hidden]{display:none}
+.q-res{display:flex; align-items:center; gap:26px; margin-top:30px; padding-top:28px; border-top:1px solid rgba(210,169,94,.35)}
+.q-m{width:104px; height:104px; flex:none; filter:drop-shadow(0 0 16px rgba(255,190,90,.3)) drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.q-nom{font:600 2rem/1.1 var(--f-titre); color:var(--parchemin)}
+.q-txt{margin-top:8px; color:var(--texte)}
+.q-res .q-fin{margin-top:20px}
+/* visionneuse des bilans d'exemple */
+html.bilv-on{overflow:hidden}
+.bilv{position:fixed; inset:0; z-index:100; display:grid; place-items:center}
+.bilv[hidden]{display:none}
+.bilv-fond{position:absolute; inset:0; background:rgba(8,6,4,.8); opacity:0; transition:opacity .25s}
+.bilv-b{position:relative; display:flex; flex-direction:column; width:min(1480px, 96vw); height:94vh; overflow:hidden; border-radius:6px; color:var(--parchemin); background:linear-gradient(180deg, #241911, #17110B); box-shadow:0 0 0 1px rgba(210,169,94,.6), 0 40px 90px -30px rgba(0,0,0,.95); transform:translateY(16px); opacity:0; transition:transform .25s ease, opacity .25s ease}
+.bilv.on .bilv-fond{opacity:1}
+.bilv.on .bilv-b{transform:none; opacity:1}
+.bilv-h{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:20px 26px 8px}
+.bilv-k{font:italic 600 1.2rem/1.2 var(--f-titre); color:var(--or-clair)}
+.bilv-h h3{margin-top:2px; font:600 2.1rem/1.1 var(--f-titre); color:var(--parchemin)}
+.bilv-x{flex:none; width:50px; height:50px; border-radius:50%; border:1px solid rgba(210,169,94,.65); background:transparent; color:inherit; display:grid; place-items:center; cursor:pointer}
+.bilv-x:hover{background:rgba(210,169,94,.15)}
+.bilv-x svg{width:20px; height:20px; stroke:currentColor; stroke-width:2; fill:none}
+.bilv-tabs{display:flex; flex-wrap:wrap; gap:10px; padding:6px 26px 14px}
+.bilv-tabs button{min-height:48px; padding:8px 22px; border-radius:999px; border:1px solid rgba(210,169,94,.6); background:transparent; color:var(--parchemin); font:600 1.0625rem/1 var(--f-texte); cursor:pointer}
+.bilv-tabs button:hover{background:rgba(210,169,94,.14)}
+.bilv-tabs button[aria-selected="true"]{color:var(--cire-texte); border-color:rgba(237,205,138,.7); background:radial-gradient(120% 140% at 30% 20%, #B4472F 0%, var(--cire) 55%, #6A1D14 100%)}
+.bilv-w{position:relative; flex:1; min-height:0; display:flex}
+.bilv-p{flex:1; min-width:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-x pan-y; background:rgba(0,0,0,.3)}
+.bilv-p:focus-visible{outline:3px solid var(--or-clair); outline-offset:-3px}
+.bilv-z{display:flex; justify-content:center; gap:18px; width:max-content; min-width:100%; padding:18px 18px 22px}
+.bilv-z img{display:block; width:auto; max-width:none; height:calc((94vh - 290px) * var(--z,1)); object-fit:contain; cursor:zoom-in; background:#fff; border-radius:3px; box-shadow:0 10px 30px -12px rgba(0,0,0,.85); user-select:none; -webkit-user-drag:none}
+.bilv-p.bilv-zm{cursor:grab}
+.bilv-p.bilv-zm .bilv-z img{cursor:inherit}
+.bilv-p.bilv-gr{cursor:grabbing; user-select:none}
+.bilv-zb{position:absolute; right:16px; bottom:16px; display:flex; align-items:center; gap:2px; padding:4px; border-radius:999px; background:rgba(21,16,11,.94); border:1px solid rgba(210,169,94,.6); color:var(--parchemin)}
+.bilv-zb button{min-width:46px; height:46px; padding:0 8px; border-radius:999px; border:0; background:transparent; color:inherit; font:700 .95rem/1 var(--f-texte); display:grid; place-items:center; cursor:pointer}
+.bilv-zb button svg{width:20px; height:20px; stroke:currentColor; stroke-width:2.4; fill:none; stroke-linecap:round}
+.bilv-zb button:disabled{opacity:.35; cursor:default}
+.bilv-zb button:not(:disabled):hover{background:rgba(210,169,94,.2)}
+.bilv-pied{padding:12px 26px 18px; text-align:center}
+.bilv-dl{display:inline-flex; align-items:center; min-height:50px; padding:0 26px; border-radius:999px; border:1px solid rgba(210,169,94,.75); color:var(--parchemin); font:600 1.0625rem/1 var(--f-texte); text-decoration:none}
+.bilv-dl:hover{background:rgba(210,169,94,.14)}
+/* parcours : les boutons « Découvrir » alignés, quelle que soit la longueur du texte */
+.col{grid-template-rows:auto 1fr auto; align-content:stretch}
+.col .txt{align-self:start}
+/* en-tête sur les écrans de 1200 à 1340 px : tout tient sur une ligne */
+.nav a,.nav button,.tel,.tete .btn-cire{white-space:nowrap}
+@media (max-width:1340px){
+  .tete-in{gap:18px; width:calc(100% - 40px)}
+  .nav{gap:22px}
+  .outils{gap:7px; padding-left:16px}
+  .tel{margin:0 2px}
+  .tete .btn-cire{padding:0 18px}
+  .marque small{font-size:1rem}
+}
+/* lecture confort : textes plus grands */
+html.confort{font-size:112.5%}
+/* mode sombre : la même page, moins lumineuse */
+html.nuit{--nuit:#0B0A0D; --nuit-2:#0F0E12}
+html.nuit .tete{background:linear-gradient(to bottom, rgba(5,5,8,.95), rgba(5,5,8,.72))}
+html.nuit .scene > .fond{filter:brightness(.62) saturate(.85)}
+html.nuit .portrait img{filter:sepia(.28) saturate(.85) brightness(.8) contrast(1.02)}
+html.nuit .panneau,html.nuit .pasbon,html.nuit .carte,html.nuit .avance,html.nuit .slot img,html.nuit .astre img,html.nuit .doc img{filter:brightness(.82)}
+html.nuit .quiz,html.nuit .menu-p,html.nuit .bilv-b{background:linear-gradient(180deg, #141217, #0D0C10)}
+html.nuit .menu-p::before{background:#141217}
+</style>
+</head>
+<body>
+
+<a class="passer" href="#accueil">Aller au contenu</a>
+<header class="tete">
+  <div class="tete-in">
+    <a class="marque" href="#accueil" aria-label="Ascension, accueil"><img src="/accueil/img/logo.webp" alt="" width="56" height="56"><span><b>ASCENSION</b><small>Coach sport-santé à domicile</small></span></a>
+    <nav class="nav" aria-label="Menu principal">
+      <div class="deroule">
+        <button class="nav-p" type="button" aria-expanded="false" aria-controls="menu-parcours">Parcours<span class="fl" aria-hidden="true"></span></button>
+        <div class="menu-p" id="menu-parcours" hidden>
+          <a href="/activite-physique-adaptee-domicile/"><img src="/accueil/img/m_eveil.webp" alt="" width="56" height="56"><span><b>Éveil</b><small>Repartir de loin : douleurs, maladie, handicap</small></span></a>
+          <a href="/remise-en-forme-domicile/"><img src="/accueil/img/m_elan.webp" alt="" width="56" height="56"><span><b>Élan</b><small>Retrouver la forme : énergie, force, endurance</small></span></a>
+          <a href="/preparation-physique-domicile/"><img src="/accueil/img/m_envol.webp" alt="" width="56" height="56"><span><b>Envol</b><small>Se dépasser : s’entraîner plus intensément</small></span></a>
+          <a href="/coach-sportif-enfants/"><img src="/accueil/img/m_plume.webp" alt="" width="56" height="56"><span><b>Plume</b><small>Enfants et ados : bouger, prendre confiance</small></span></a>
+        </div>
+      </div>
+      <a href="/methode/">Méthode</a>
+      <a href="/tarifs/">Tarifs</a>
+      <a href="/a-propos/">Qui suis-je ?</a>
+    </nav>
+    <div class="outils">
+      <button class="rond bt-aa" type="button" aria-pressed="false" aria-label="Textes plus grands" title="Lecture confort : textes plus grands"><span aria-hidden="true">Aa</span></button>
+      <button class="rond bt-theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre"><svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+      <a class="rond" href="/en/" hreflang="en" lang="en" aria-label="English version of the site" title="English version">EN</a>
+      <a class="tel" href="tel:+33782348791" aria-label="Appeler le 07 82 34 87 91"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>07 82 34 87 91</a>
+      <a class="btn-cire" href="/etre-appele/">Être appelé</a>
+    </div>
+  </div>
+</header>
+
+<main id="accueil">
+
+<!-- HAUT -->
+<section class="scene haut fondu-bas" aria-label="Accueil">
+  <img class="fond" src="/accueil/img/hero.webp" alt="" fetchpriority="high">
+  <div class="voile"></div>
+  <div class="haut-txt">
+    <h1 class="inscription"><span class="i1">Coach sport-santé</span> <span class="i2">à domicile · Paris et proche banlieue</span></h1>
+    <p class="slogan"><span>Bougez.</span> <span>Progressez.</span> <em>Chez vous.</em></p>
+    <span class="souligne" aria-hidden="true"></span>
+    <p class="lede">J’accompagne les enfants, les adultes et les séniors, avec ou sans pathologie. Des séances adaptées à votre forme du jour, et des progrès mesurés.</p>
+    <div class="actions"><a class="btn-plaque" href="#prestations">Trouver mon parcours</a></div>
+    <ul class="preuves" aria-label="Mes garanties">
+      <li><a href="/a-propos/#diplomes">Deux licences universitaires du sport</a></li>
+      <li><a href="/a-propos/#diplomes">Carte professionnelle</a></li>
+      <li><a href="/tarifs/">1<sup>re</sup> séance satisfait ou remboursé</a></li>
+    </ul>
+  </div>
+  <a class="descendre" href="#bilan-accueil" aria-label="Descendre"></a>
+</section>
+
+<!-- BILAN -->
+<section class="bilan" id="bilan-accueil" aria-labelledby="bh-t">
+  <div class="scene scene-bilan fondu-bas">
+    <img class="fond" src="/accueil/img/bilan.webp" alt="" loading="lazy">
+    <div class="voile"></div>
+    <div class="bilan-tete">
+      <p class="chapeau">Votre bilan</p>
+      <h2 class="titre" id="bh-t">On ne vous promet pas des progrès : on vous les montre.</h2>
+    </div>
+    <span class="etape e1" aria-hidden="true">Au départ</span>
+    <span class="etape e2" aria-hidden="true">À 6 semaines</span>
+    <span class="etape e3" aria-hidden="true">À la fin</span>
+  </div>
+  <div class="bilan-corps">
+    <p class="bilan-intro">Avec Zénith, vous passez un vrai bilan, complet, avec des tests : au départ, à 6 semaines et à la fin. Touchez un parcours pour voir à quoi ressemble votre bilan.</p>
+    <div class="onglets" role="tablist" aria-label="Choisir un parcours">
+      <button class="onglet" role="tab" type="button" aria-selected="true" aria-controls="p-eveil"><b>Éveil</b><small>Repartir de loin</small></button>
+      <button class="onglet" role="tab" type="button" aria-selected="false" aria-controls="p-elan"><b>Élan</b><small>Retrouver la forme</small></button>
+      <button class="onglet" role="tab" type="button" aria-selected="false" aria-controls="p-envol"><b>Envol</b><small>Se dépasser</small></button>
+      <button class="onglet" role="tab" type="button" aria-selected="false" aria-controls="p-plume"><b>Plume</b><small>Les enfants, par le jeu</small></button>
+    </div>
+    <div class="panneau">
+      <span class="coin hg"></span><span class="coin hd"></span><span class="coin bg"></span><span class="coin bd"></span>
+      <div class="pan" id="p-eveil" role="tabpanel">
+        <p class="par">Repartir de loin : douleur, maladie chronique, handicap, reprise après une opération, peur de tomber.</p>
+        <div>
+          <p class="qui-ex">Exemple : Odette</p>
+          <p class="obj">« Aller seule à la boulangerie »</p>
+          <p class="chif"><span class="vh">De </span><span class="d">3</span><span class="fl">→</span><span class="vh"> à </span><span class="f">7</span> <small>sur 10</small></p>
+          <p class="fin">Et vous, quel serait votre objectif ?</p>
+          <p class="rass">Avec Zénith, le bilan se fait chez vous, dès la première séance.</p>
+          <a class="dec dec-eveil" href="/activite-physique-adaptee-domicile/">Découvrir Éveil</a>
+        </div>
+        <figure class="doc"><img src="/accueil/img/v_eveil.webp" alt="" width="520" height="412"><button type="button" data-bilan="odette" aria-label="Voir les 3 bilans d’Odette">Voir les 3 bilans</button></figure>
+      </div>
+      <div class="pan" id="p-elan" role="tabpanel" hidden>
+        <p class="par">Retrouver la forme et la garder : énergie, force, endurance, souplesse.</p>
+        <div>
+          <p class="qui-ex">Exemple : Thomas</p>
+          <p class="obj">Course de 12 minutes</p>
+          <p class="chif"><span class="vh">De </span><span class="d">2150</span><span class="fl">→</span><span class="vh"> à </span><span class="f">2410</span> <small>mètres</small></p>
+          <p class="fin">Et vous, quel serait votre objectif ?</p>
+          <p class="rass">Avec Zénith, le bilan se fait chez vous, dès la première séance.</p>
+          <a class="dec dec-elan" href="/remise-en-forme-domicile/">Découvrir Élan</a>
+        </div>
+        <figure class="doc"><img src="/accueil/img/v_elan.webp" alt="" width="520" height="412"><button type="button" data-bilan="thomas" aria-label="Voir les 3 bilans de Thomas">Voir les 3 bilans</button></figure>
+      </div>
+      <div class="pan" id="p-envol" role="tabpanel" hidden>
+        <p class="par">Se dépasser : s’entraîner plus intensément, viser plus haut. Force, puissance, explosivité, endurance.</p>
+        <div>
+          <p class="qui-ex">Exemple : Julien</p>
+          <p class="obj">Saut sans élan</p>
+          <p class="chif"><span class="vh">De </span><span class="d">228</span><span class="fl">→</span><span class="vh"> à </span><span class="f">241</span> <small>cm</small></p>
+          <p class="fin">Et vous, quel serait votre objectif ?</p>
+          <p class="rass">Avec Zénith, le bilan se fait chez vous, dès la première séance.</p>
+          <a class="dec dec-envol" href="/preparation-physique-domicile/">Découvrir Envol</a>
+        </div>
+        <figure class="doc"><img src="/accueil/img/v_envol.webp" alt="" width="520" height="412"><button type="button" data-bilan="julien" aria-label="Voir les 3 bilans de Julien">Voir les 3 bilans</button></figure>
+      </div>
+      <div class="pan" id="p-plume" role="tabpanel" hidden>
+        <p class="par">Pour les enfants et les ados : par le jeu, à son rythme.</p>
+        <div>
+          <p class="qui-ex">Exemple : Lina</p>
+          <p class="obj">« Jouer à chat sans m’arrêter »</p>
+          <p class="chif"><span class="vh">De </span><span class="d">3</span><span class="fl">→</span><span class="vh"> à </span><span class="f">7</span> <small>sur 10</small></p>
+          <p class="fin">Et vous, quel serait votre objectif ?</p>
+          <p class="rass">Avec Zénith, le bilan se fait chez vous, dès la première séance.</p>
+          <a class="dec dec-plume" href="/coach-sportif-enfants/">Découvrir Plume</a>
+        </div>
+        <figure class="doc"><img src="/accueil/img/v_plume.webp" alt="" width="520" height="412"><button type="button" data-bilan="lina" aria-label="Voir les 3 bilans de Lina">Voir les 3 bilans</button></figure>
+      </div>
+    </div>
+    <p class="bh-alt">Vous préférez y aller séance par séance ? La première est une séance découverte. Ensuite, vous me dites ce que vous voulez travailler, et on travaille cet objectif ensemble. <a class="lien-or" href="/tarifs/">Voir les formules</a></p>
+    <p class="bh-n">Exemples avec des personnes fictives.</p>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section class="parcours" id="prestations" aria-labelledby="pc-t">
+  <div class="scene scene-parcours fondu-bas">
+    <img class="fond" src="/accueil/img/parcours.webp" alt="" loading="lazy">
+    <div class="voile"></div>
+    <div class="parcours-tete">
+      <p class="chapeau">Parcours</p>
+      <h2 class="titre" id="pc-t">Qu’est-ce qui vous amène ?</h2>
+    </div>
+    <span class="slot s1"><img src="/accueil/img/m_eveil.webp" alt=""></span>
+    <span class="slot s2"><img src="/accueil/img/m_elan.webp" alt=""></span>
+    <span class="slot s3"><img src="/accueil/img/m_envol.webp" alt=""></span>
+    <span class="slot s4"><img src="/accueil/img/m_plume.webp" alt=""></span>
+    <span class="grave g1" aria-hidden="true">Éveil</span>
+    <span class="grave g2" aria-hidden="true">Élan</span>
+    <span class="grave g3" aria-hidden="true">Envol</span>
+    <span class="grave g4" aria-hidden="true">Plume</span>
+  </div>
+  <div class="cols">
+    <a class="col" href="/activite-physique-adaptee-domicile/"><h3 class="vh">Éveil</h3><p class="tag">Repartir de loin</p><p class="txt">Douleurs, maladie, handicap : on réveille le corps, à votre rythme.</p><span class="dec dec-eveil">Découvrir</span></a>
+    <a class="col" href="/remise-en-forme-domicile/"><h3 class="vh">Élan</h3><p class="tag">Retrouver la forme</p><p class="txt">Énergie, force, endurance : on s’y remet, et ça tient.</p><span class="dec dec-elan">Découvrir</span></a>
+    <a class="col" href="/preparation-physique-domicile/"><h3 class="vh">Envol</h3><p class="tag">Se dépasser</p><p class="txt">Vous entraîner plus intensément et viser plus haut.</p><span class="dec dec-envol">Découvrir</span></a>
+    <a class="col" href="/coach-sportif-enfants/"><h3 class="vh">Plume</h3><p class="tag">Enfants et ados</p><p class="txt">Bouger en s’amusant, prendre confiance, progresser.</p><span class="dec dec-plume">Découvrir</span></a>
+  </div>
+  <p class="quiz-ouvre"><button class="btn-trait" type="button" aria-expanded="false" aria-controls="trouver">Vous hésitez ? Deux questions pour trouver votre parcours</button></p>
+  <div class="quiz" id="trouver" hidden>
+    <h3 id="quiz-t">Trouver mon parcours</h3>
+    <p class="q-i">Deux questions, et je vous montre le parcours fait pour vous.</p>
+    <div class="q-etape" data-e="1"><p class="q-q">C’est pour qui ?</p>
+    <div class="choix"><button type="button" data-pour="moi" aria-pressed="false">Pour moi</button><button type="button" data-pour="enfant" aria-pressed="false">Pour mon enfant ou mon ado</button><button type="button" data-pour="proche" aria-pressed="false">Pour un proche</button></div></div>
+    <div class="q-etape" data-e="2" hidden><p class="q-q">Qu’est-ce qui ressemble le plus à la situation ?</p>
+    <div class="choix"><button type="button" data-p="eveil" aria-pressed="false">Repartir de loin <small>douleurs, maladie, handicap</small></button><button type="button" data-p="elan" aria-pressed="false">Retrouver la forme <small>énergie, force, endurance</small></button><button type="button" data-p="envol" aria-pressed="false">Aller plus loin <small>s’entraîner plus intensément</small></button></div></div>
+    <div class="q-res" hidden aria-live="polite"><img class="q-m" src="/accueil/img/m_eveil.webp" alt="" width="104" height="104"><div><p class="q-nom"></p><p class="q-txt"></p>
+    <div class="q-fin"><a class="btn-cire q-voir" href="/">Découvrir</a><button class="q-re" type="button">Recommencer</button></div></div></div>
+  </div>
+</section>
+
+<!-- QUI VIENT CHEZ VOUS -->
+<section class="qui" id="apropos" aria-labelledby="qv-t">
+  <div class="scene scene-qui fondu-bas fondu-haut">
+    <img class="fond" src="/accueil/img/qui.webp" alt="" loading="lazy">
+    <div class="voile"></div>
+    <div class="portrait"><img src="/accueil/img/ilyas.webp" alt="Ilyas, coach sport-santé" loading="lazy"></div>
+    <div class="qui-txt">
+      <p class="chapeau">Qui vient chez vous</p>
+      <h2 class="titre" id="qv-t">Ilyas, coach sport-santé</h2>
+      <p class="corps">J’ai grandi avec le foot, la calisthenics et les arts martiaux, et le mouvement est resté ma passion. Chez vous, je la mets au service de votre objectif : <strong>aller mieux, retrouver la forme ou vous dépasser</strong>.</p>
+    </div>
+  </div>
+  <div class="qui-bas">
+    <div class="pasbon">
+      <span class="coin hg"></span><span class="coin bd"></span>
+      <h3>Je ne suis pas le bon coach pour vous si…</h3>
+      <ul>
+        <li>vous voulez un résultat en deux semaines : je ne promets jamais de délai, chaque corps est différent.</li>
+        <li>vous voulez copier le programme d’un autre : que ce soit en santé ou en sport, vos besoins ne sont pas les siens.</li>
+        <li>vous voulez que je passe outre une douleur pour aller plus vite.</li>
+        <li>vous voulez que votre enfant pratique pour vous faire plaisir : c’est à lui de choisir.</li>
+      </ul>
+    </div>
+    <div class="qui-droite">
+      <p class="corps">Si vous êtes prêt à vous investir, à me dire franchement quand ça ne va pas, et à venir même les jours sans motivation, on va très bien travailler ensemble.</p>
+      <ul class="diplomes">
+        <li><span class="ecusson" aria-hidden="true"></span><span><span class="badge">APA SANTÉ</span><b>Licence STAPS, activité physique adaptée et santé</b><small>Université Paris Nanterre, 2026</small></span></li>
+        <li><span class="ecusson" aria-hidden="true"></span><span><span class="badge">ÉM STAPS</span><b>Licence STAPS, éducation et motricité</b><small>Université de Toulon, 2022</small></span></li>
+        <li><span class="ecusson" aria-hidden="true"></span><span><span class="badge">PRO CARTE</span><b>Carte professionnelle d’éducateur sportif</b><small>N° 08325ED0042</small></span></li>
+      </ul>
+      <a class="lien-or" href="/a-propos/">Lire mon histoire<span aria-hidden="true"> →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULES -->
+<section class="formules" id="formules" aria-labelledby="fo-t">
+  <div class="scene scene-arc fondu-bas fondu-haut">
+    <img class="fond" src="/accueil/img/formules.webp" alt="" loading="lazy">
+    <div class="voile"></div>
+    <a class="astre a1" href="#c-aube"><img src="/accueil/img/m_aube.webp" alt="Aube"></a>
+    <a class="astre a2" href="#c-eclat"><img src="/accueil/img/m_eclat.webp" alt="Éclat"></a>
+    <a class="astre a3" href="#c-zenith"><img src="/accueil/img/m_zenith.webp" alt="Zénith"></a>
+    <a class="astre a4" href="#c-eclipse"><img src="/accueil/img/m_eclipse.webp" alt="Éclipse"></a>
+    <div class="arc-tete">
+      <h2 class="titre" id="fo-t">Les formules</h2>
+      <p>Appuyez sur une formule pour voir son détail.</p>
+    </div>
+  </div>
+  <div class="cartes">
+    <article class="carte" id="c-aube">
+      <p class="ok">Pour commencer</p><h3>Aube</h3><p class="d">1<sup>re</sup> séance</p>
+      <p class="tag"><em>Le jour se lève sur votre corps.</em></p>
+      <p class="prix"><b>38<small>€</small></b><span>la première séance</span></p>
+      <p class="pv">Soit <b>19€ pour vous</b> après crédit d’impôt*</p>
+      <a class="btn-cire" href="/etre-appele/">Choisir la première séance</a><span class="offert" aria-hidden="true"></span>
+      <details><summary>Le détail</summary><ul><li><strong>1h chez vous</strong> : séance découverte de ma méthode</li><li><strong>Satisfait ou remboursé</strong> : à me signaler dans les 7 jours</li></ul></details>
+    </article>
+    <article class="carte" id="c-eclat">
+      <p class="ok">Ensuite</p><h3>Éclat</h3><p class="d">À la séance</p>
+      <p class="tag"><em>Une heure qui brille, quand vous le voulez.</em></p>
+      <p class="prix"><b>78<small>€</small></b><span>la séance</span></p>
+      <p class="pv">Soit <b>39€ pour vous</b> après crédit d’impôt*</p>
+      <a class="btn-cire" href="/etre-appele/">Choisir la séance à l’unité</a><span class="offert" aria-hidden="true"></span>
+      <details><summary>Le détail</summary><ul><li><strong>Après la première séance</strong>, chaque séance à 78€</li><li><strong>Votre objectif</strong> : vous me dites ce que vous voulez travailler, corriger ou améliorer</li><li><strong>Sans engagement</strong> : vous arrêtez quand vous le souhaitez</li><li>Passage au <strong>parcours 12 semaines</strong> possible à tout moment</li></ul></details>
+    </article>
+    <article class="carte zenith" id="c-zenith">
+      <p class="reco">Recommandé</p>
+      <p class="ok">Ensuite</p><h3>Zénith</h3><p class="d">12 semaines · avec engagement</p>
+      <p class="tag"><em>Douze semaines pour monter au plus haut.</em></p>
+      <p class="prix"><b>58<small>€</small></b><span>la séance</span></p>
+      <p class="pv">Soit <b>29€ pour vous</b> après crédit d’impôt*</p>
+      <a class="btn-cire" href="/etre-appele/">Choisir le parcours 12 semaines</a>
+      <div class="offert"><span>240€</span><span><b>offerts</b><small>sur 12 séances, par rapport à Éclat</small></span></div>
+      <details><summary>Le détail</summary><ul><li><strong>Engagement de 12 semaines</strong>, prix fixe : 58€ la séance au lieu de 78€</li><li><strong>1, 2 ou 3 séances</strong> par semaine ; le total est donné au devis</li><li>Seules les <strong>séances faites</strong> sont facturées, chaque fin de mois (et celles annulées moins de 24 h avant ou manquées sans motif légitime) ; rien à payer d’avance</li><li><strong>Fin au terme</strong>, sans reconduction automatique</li><li>Report sans frais d’une séance annulée au moins 24 h avant ; pause en cas de souci de santé</li><li><strong>Bilan complet</strong> au départ, <strong>progrès mesurés</strong> à 6 et 12 semaines · <a href="#bilan-accueil">voir un exemple</a></li><li>Confirmé par un devis et les <a href="/cgv/">conditions de vente</a> signés</li></ul></details>
+    </article>
+    <article class="carte" id="c-eclipse">
+      <p class="ok">Pour un même foyer fiscal</p><h3>Éclipse</h3><p class="d">À deux · même foyer fiscal</p>
+      <p class="tag"><em>Deux personnes, une même lumière.</em></p>
+      <p class="prix"><b>98<small>€</small></b><span>la séance pour deux</span></p>
+      <p class="pv">Soit <b>49€ pour vous</b> après crédit d’impôt*</p>
+      <a class="btn-cire" href="/etre-appele/">Choisir à deux</a><span class="offert" aria-hidden="true"></span>
+      <details><summary>Le détail</summary><ul><li>Une séance d’une heure pour deux personnes d’un <strong>même foyer fiscal</strong> (couple marié ou pacsé, parent et enfant à charge…)</li><li><strong>98€ la séance pour deux</strong>, soit 49€ après crédit d’impôt*</li></ul></details>
+    </article>
+  </div>
+  <div class="f-bas">
+    <p class="etoile">* Crédit d’impôt de 50&nbsp;% des services à la personne, sous conditions.</p>
+    <p class="sap"><span><b>Organisme de services à la personne déclaré</b> · n° SAP 133247395</span></p>
+    <aside class="avance" aria-labelledby="ai-t">
+      <span class="coin hg"></span><span class="coin hd"></span><span class="coin bg"></span><span class="coin bd"></span>
+      <div>
+        <h3 id="ai-t">L’avance immédiate du crédit d’impôt</h3>
+        <p class="ai-lead">Vous ne payez que la moitié de la séance.</p>
+        <p class="ai-intro">Le crédit d’impôt de 50 % est avancé pour vous par l’Urssaf et la Direction générale des Finances publiques (DGFiP) : vous n’attendez pas l’année suivante.</p>
+        <p class="ai-cond">Dans la limite des plafonds annuels du crédit d’impôt, sous conditions.</p>
+        <details class="ai-plus"><summary>Voir comment ça fonctionne</summary><ul class="ai-l"><li><strong>Facultatif et gratuit.</strong> Sans lui, vous gardez votre crédit d’impôt, déduit de votre impôt ou remboursé l’année suivante.</li><li><strong>Pour qui ?</strong> Les séances à votre domicile, si vous avez déjà fait au moins une déclaration de revenus.</li><li><strong>Comment ?</strong> Je vous inscris, puis l’Urssaf vous envoie un e-mail pour activer votre espace en ligne. Puis une demande de paiement par mois, pour les séances faites.</li><li><strong>48 h pour vérifier.</strong> Vous validez ou contestez chaque demande sur le site de l’Urssaf ; sans réponse de votre part, elle est validée. L’Urssaf prélève alors seulement votre part, 2 jours après.</li><li><strong>Une question ?</strong> Votre interlocuteur reste votre prestataire : moi, pas l’Urssaf.</li></ul><p class="ai-pied">Plafonds et conditions du crédit d’impôt : <a href="https://www.impots.gouv.fr/portail/particulier/emploi-domicile" target="_blank" rel="noopener">impots.gouv.fr › Emploi à domicile</a></p></details>
+      </div>
+      <div class="registre" aria-label="Exemple : la première séance">
+        <p class="t">Exemple : la première séance</p>
+        <div class="ai-r ai-r1"><span>Prix de la séance</span><b>38 €</b></div>
+        <div class="ai-r ai-r2"><span>Crédit d’impôt de 50 %, avancé par l’Urssaf</span><b>− 19 €</b></div>
+        <div class="ai-r ai-r3"><span>Vous payez</span><b>19 €</b></div>
+      </div>
+    </aside>
+    <details class="tf-cond"><summary>Voir les conditions</summary>
+      <p class="tf-notes">Zénith : <strong>engagement de 12 semaines</strong>, sans reconduction automatique : vous pouvez repartir pour 12 semaines si vous le souhaitez. Arrêt possible à tout moment : sans frais ni préavis pour un motif légitime (santé, déménagement, perte d’emploi…), ou sans motif avec un préavis de 2 semaines.</p>
+      <p class="tf-mentions">* Crédit d’impôt de 50 % des services à la personne, dans la limite des plafonds annuels, sous conditions (article 199 sexdecies du code général des impôts) : seules les séances à votre domicile, non payées en espèces, y ouvrent droit. Prix TTC par séance, déplacement et matériel compris ; TVA non applicable, art. 293 B du CGI. Mode d’intervention : prestataire. Le vendeur remet gratuitement un devis personnalisé au consommateur à qui il propose une prestation ou un ensemble de prestations dont le prix total est supérieur ou égal à 100€ TTC ou au consommateur qui lui en fait la demande.</p>
+    </details>
+    <p class="tf-faq"><a class="lien-or" href="/questions/">Questions fréquentes : le bilan, le crédit d’impôt, l’annulation…</a></p>
+  </div>
+</section>
+
+<!-- ON EN PARLE -->
+<section class="scene contact fondu-haut fondu-bas" id="on-en-parle" aria-labelledby="fp-t">
+  <img class="fond" src="/accueil/img/contact.webp" alt="" loading="lazy">
+  <div class="voile"></div>
+  <div class="contact-txt" id="contact">
+    <h2 class="titre" id="fp-t">On en parle ?</h2>
+    <p class="corps">Laissez votre prénom et votre numéro : je vous rappelle moi-même. L’appel ne vous engage à rien.</p>
+    <p class="prix-fin">Première séance : <b>38 €</b> · soit <span class="pvx"><strong>19 € pour vous</strong></span> <span class="apr">après crédit d’impôt*</span></p>
+    <a class="btn-cire" href="/etre-appele/">Être appelé</a>
+    <p class="garantie"><span>Première séance satisfait ou remboursé, à me signaler dans les 7 jours.</span></p>
+    <p class="fp-tel">Vous préférez appeler ? <a href="tel:+33782348791">07 82 34 87 91</a></p>
+    <p class="fp-tel"><a href="https://wa.me/33782348791" target="_blank" rel="noopener noreferrer">Ou écrire sur WhatsApp</a></p>
+    <p class="note-credit">* Crédit d’impôt de 50&nbsp;% des services à la personne, sous conditions.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="sep" aria-hidden="true"></div>
+  <div class="pied-in">
+    <div>
+      <a class="marque" href="#accueil" aria-label="Ascension, accueil"><img src="/accueil/img/logo.webp" alt="" width="48" height="48"><span><b>ASCENSION</b><small>Coach sport-santé à domicile</small></span></a>
+      <p class="desc">Séances individuelles à domicile, à Paris et en proche banlieue, à tout âge.</p>
+    </div>
+    <div><h3>Parcours</h3><ul><li><a href="/activite-physique-adaptee-domicile/">Éveil · repartir de loin</a></li><li><a href="/remise-en-forme-domicile/">Élan · retrouver la forme</a></li><li><a href="/preparation-physique-domicile/">Envol · se dépasser</a></li><li><a href="/coach-sportif-enfants/">Plume · enfants et ados</a></li></ul></div>
+    <div><h3>Situations particulières</h3><ul><li><a href="/sport-sur-ordonnance/">Sport sur ordonnance</a></li><li><a href="/mal-de-dos/">Mal de dos</a></li><li><a href="/reprise-apres-maladie/">Reprendre après une maladie</a></li><li><a href="/coach-sportif-senior/">Après 60 ans</a></li></ul></div>
+    <div><h3>Infos pratiques</h3><ul><li><a href="/methode/">Méthode</a></li><li><a href="/tarifs/">Tarifs</a></li><li><a href="/a-propos/">Qui suis-je ?</a></li><li><a href="/questions/">Questions fréquentes</a></li><li><a href="/etre-appele/">Être appelé</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="tel:+33782348791">07 82 34 87 91</a></li><li><a href="mailto:ascension.santepro@gmail.com">ascension.santepro@<wbr>gmail.com</a></li><li><a href="/etre-appele/">Être appelé</a></li><li><button class="bt-aa" type="button" aria-pressed="false">Lecture confort : textes plus grands</button></li><li><button class="bt-theme-t" type="button">Mode sombre</button></li></ul></div>
+  </div>
+  <div class="pied-bas">
+    <span>© 2026 Ascension</span><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/cgv/">Conditions de vente</a><a href="/en/" lang="en">English version</a>
+    <span class="droite"><span>SIRET 133 247 395 00014</span><span>Carte professionnelle n° 08325ED0042</span></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+var R=document.documentElement,
+  $=function(q,c){return (c||document).querySelector(q)},
+  $$=function(q,c){return [].slice.call((c||document).querySelectorAll(q))};
+
+/* onglets des exemples de bilan (souris et flèches du clavier) */
+var ong=$$('.onglet');
+function choisir(i){ong.forEach(function(o,j){var on=j===i;o.setAttribute('aria-selected',String(on));o.tabIndex=on?0:-1;var p=document.getElementById(o.getAttribute('aria-controls'));if(p)p.hidden=!on})}
+ong.forEach(function(t,i){
+  t.addEventListener('click',function(){choisir(i)});
+  t.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();var j=(i+k+ong.length)%ong.length;choisir(j);ong[j].focus()});
+});
+var sel=ong.filter(function(o){return o.getAttribute('aria-selected')==='true'})[0];
+if(sel)ong.forEach(function(o){o.tabIndex=o===sel?0:-1});
+
+/* menu Parcours */
+var pb=$('.nav-p'),pm=$('#menu-parcours');
+function fermeMenu(rendre){if(pm.hidden)return;pm.hidden=true;pb.setAttribute('aria-expanded','false');if(rendre)pb.focus()}
+pb.addEventListener('click',function(){var o=pm.hidden;pm.hidden=!o;pb.setAttribute('aria-expanded',String(o))});
+document.addEventListener('click',function(e){if(!e.target.closest('.deroule'))fermeMenu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pm.hidden)fermeMenu(true)});
+$('.deroule').addEventListener('focusout',function(e){if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))fermeMenu(false)});
+
+/* lecture confort (même réglage que le reste du site) */
+function aa(on,garder){R.classList.toggle('confort',on);$$('.bt-aa').forEach(function(b){b.setAttribute('aria-pressed',String(on))});if(garder){try{localStorage.setItem('ascension-confort',on?'1':'0')}catch(e){}}}
+aa(R.classList.contains('confort'),false);
+$$('.bt-aa').forEach(function(b){b.addEventListener('click',function(){aa(!R.classList.contains('confort'),true)})});
+
+/* mode sombre (même réglage que le reste du site) */
+var bt=$('.bt-theme');
+function theme(){var n=R.classList.contains('nuit'),t=n?'Mode clair':'Mode sombre';bt.setAttribute('aria-label',n?'Passer en mode clair':'Passer en mode sombre');bt.title=t;$$('.bt-theme-t').forEach(function(x){x.textContent=t})}
+theme();
+$$('.bt-theme, .bt-theme-t').forEach(function(b){b.addEventListener('click',function(){var n=!R.classList.contains('nuit');R.classList.toggle('nuit',n);try{sessionStorage.setItem('ascension-theme',n?'nuit':'jour')}catch(e){}theme()})});
+
+/* trouver mon parcours */
+var qb=$('.quiz-ouvre button'),qz=$('#trouver'),E2=$('[data-e="2"]',qz),RS=$('.q-res',qz),
+P={eveil:["Éveil","Repartir de loin : douleurs, maladie, handicap. On réveille le corps, à votre rythme.","/activite-physique-adaptee-domicile/"],
+elan:["Élan","Retrouver la forme : énergie, force, endurance. On s’y remet, et ça tient.","/remise-en-forme-domicile/"],
+envol:["Envol","Se dépasser : s’entraîner plus intensément et viser plus haut.","/preparation-physique-domicile/"],
+plume:["Plume","Pour votre enfant ou votre ado : bouger en s’amusant, prendre confiance, progresser. Plume s’adapte à son objectif : reprendre en douceur, se remettre en forme ou progresser dans son sport.","/coach-sportif-enfants/"]};
+qb.addEventListener('click',function(){var o=qz.hidden;qz.hidden=!o;qb.setAttribute('aria-expanded',String(o));if(o)$('button',qz).focus()});
+function presse(b){$$('button',b.parentNode).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})}
+function montre(k){var p=P[k];$('.q-m',RS).src='/accueil/img/m_'+k+'.webp';$('.q-nom',RS).textContent='Votre parcours : '+p[0];$('.q-txt',RS).textContent=p[1];var v=$('.q-voir',RS);v.href=p[2];v.textContent='Découvrir '+p[0];RS.hidden=false}
+qz.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pour){presse(b);RS.hidden=true;if(b.dataset.pour==='enfant'){E2.hidden=true;montre('plume')}else{E2.hidden=false;$$('button',E2).forEach(function(x){x.setAttribute('aria-pressed','false')})}}
+  else if(b.dataset.p){presse(b);montre(b.dataset.p)}
+  else if(b.classList.contains('q-re')){$$('[aria-pressed]',qz).forEach(function(x){x.setAttribute('aria-pressed','false')});E2.hidden=true;RS.hidden=true;$('button',qz).focus()}});
+
+/* défilement doux une fois la page arrivée */
+if(document.readyState==='complete')R.classList.add('doux');else addEventListener('load',function(){setTimeout(function(){R.classList.add('doux')},60)});
+
+/* médaillons des formules : ouvrent le détail de la carte */
+$$('.astre').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href')+' details');if(d)d.open=true})});
+
+/* fenêtre devenue étroite (zoom, petite fenêtre) : retour à l'accueil habituel */
+try{var mq=matchMedia('(min-width:1200px)'),tm;var chk=function(){clearTimeout(tm);if(!mq.matches)tm=setTimeout(function(){if(!mq.matches)location.replace('/'+location.search+location.hash)},700)};
+if(mq.addEventListener)mq.addEventListener('change',chk);else mq.addListener(chk)}catch(e){}
+})();
+</script>
+<script src="/accueil/bilans.js?v=20261217a" defer></script>
+</body>
+</html>
