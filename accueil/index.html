@@ -133,59 +133,65 @@ sup{font-size:.62em; line-height:0}
 .preuves a:hover{color:var(--or-clair)}
 .descendre{position:absolute; left:50%; bottom:28px; translate:-50% 0; width:64px; height:64px; background:url(/accueil/img/fleche.webp) center/contain no-repeat; filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
 
-/* ===== BILAN ===== */
-.bilan{padding-bottom:120px}
-.scene-bilan{aspect-ratio:1440/800}
-.scene-bilan > .fond{object-position:50% 62%}
-.scene-bilan .voile{background:
-  radial-gradient(60% 70% at 0% 0%, rgba(12,8,5,.92) 0%, rgba(12,8,5,.75) 45%, rgba(12,8,5,0) 75%)}
-.bilan-tete{position:absolute; left:var(--marge); top:9%; width:min(38%, 560px)}
-.bilan-tete .titre{margin-top:14px}
-.etape{position:absolute; translate:-50% 0; padding:9px 20px 10px; border-radius:4px; background:rgba(17,11,7,.82); border:1px solid rgba(210,169,94,.8); box-shadow:0 0 0 3px rgba(17,11,7,.45); font:italic 600 1.4rem/1 var(--f-titre); color:var(--parchemin); white-space:nowrap}
-.etape::before{content:""; position:absolute; left:50%; top:-13px; width:1px; height:12px; background:rgba(210,169,94,.8)}
-.e1{left:21%; top:87%}
-.e2{left:50%; top:61%}
-.e3{left:82%; top:36%}
-.bilan-corps{width:var(--large); margin:-40px auto 0; position:relative}
-.bilan-intro{max-width:44em; font-size:1.25rem; color:var(--texte)}
-.onglets{display:flex; gap:10px; margin-top:44px; padding-left:28px; position:relative; z-index:2}
-.onglet{position:relative; width:236px; height:80px; border:0; padding:14px 0 0; cursor:pointer; background:url(/accueil/img/onglet_off.webp) center bottom/100% 100% no-repeat; color:var(--encre); display:grid; place-content:center; text-align:center; transition:transform .15s}
-.onglet b{display:block; font:600 1.65rem/1 var(--f-titre)}
-.onglet small{display:block; margin-top:4px; font:600 .875rem/1.1 var(--f-texte); color:var(--encre-2)}
-.onglet[aria-selected="true"]{background-image:url(/accueil/img/onglet_on.webp); color:var(--parchemin); transform:translateY(2px)}
-.onglet[aria-selected="true"] small{color:#E2D3B3}
-.panneau{position:relative; margin-top:-2px; padding:52px 60px 50px; background:
-   url(/accueil/img/papier.webp) 0 0/320px repeat,
-   linear-gradient(170deg, #F6F0E5 0%, var(--marbre) 50%, #E9DFCC 100%);
-   color:var(--encre); border-radius:6px; box-shadow:0 0 0 1px rgba(162,122,68,.75), 0 0 0 7px rgba(242,235,223,.08), 0 0 0 8px rgba(210,169,94,.4), 0 40px 70px -30px rgba(0,0,0,.9)}
-.coin{position:absolute; width:86px; height:86px; background:url(/accueil/img/coin.webp) center/contain no-repeat; pointer-events:none}
-.coin.hg{left:-10px; top:-10px}
-.coin.hd{right:-10px; top:-10px; transform:scaleX(-1)}
-.coin.bg{left:-10px; bottom:-10px; transform:scaleY(-1)}
-.coin.bd{right:-10px; bottom:-10px; transform:scale(-1,-1)}
+/* ===== BILAN : une seule scène ===== */
+.bilan{padding-bottom:84px}
+.scene-bilan{aspect-ratio:auto; height:max(700px, min(calc(100vw / 1.8), 100svh - 96px)); container-type:size}
+/* la toile garde les proportions du tableau (3:2) : les étiquettes restent sur les pierres quelle que soit la hauteur */
+.toile{position:absolute; left:0; width:100cqw; aspect-ratio:3/2; top:calc((100cqh - 66.667cqw) * .22)}
+.toile-fond{z-index:-2}
+.toile-fond img{width:100%; height:100%; display:block}
+.toile-reperes{z-index:1; pointer-events:none}
+.scene-bilan .voile{background:radial-gradient(56% 62% at 0% 0%, rgba(12,8,5,.92) 0%, rgba(12,8,5,.76) 46%, rgba(12,8,5,0) 78%)}
+/* brume du bas : le bandeau des exemples est posé sur l’établi, sans cadre */
+.scene-bilan.fondu-bas::after{height:46%; background:linear-gradient(to bottom, rgba(14,9,6,0) 0%, rgba(14,9,6,.62) 38%, rgba(14,9,6,.86) 70%, var(--nuit) 100%)}
+.bilan-tete{position:absolute; left:var(--marge); top:6.5%; width:min(40%, 600px); z-index:1}
+.bilan-tete .titre{margin-top:12px; text-shadow:0 2px 20px rgba(0,0,0,.7)}
+.bilan-intro{position:relative; margin-top:14px; max-width:31em; font-size:1.125rem; line-height:1.5; color:var(--texte); text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 16px rgba(0,0,0,.8)}
+.bilan-intro::before{content:""; position:absolute; inset:-16px -34px; z-index:-1; border-radius:50%; background:radial-gradient(closest-side, rgba(12,8,5,.72) 0%, rgba(12,8,5,.5) 58%, rgba(12,8,5,0) 100%); filter:blur(6px)}
+/* les trois étapes : du texte posé sur les pierres, avec un léger nuage derrière */
+.etape{position:absolute; translate:-50% -50%; pointer-events:auto; isolation:isolate; display:grid; justify-items:center; gap:7px; padding:16px 30px; border:0; background:none; color:var(--parchemin); cursor:pointer; white-space:nowrap}
+.etape::before{content:""; position:absolute; inset:-8px -22px; z-index:-1; border-radius:50%; background:radial-gradient(closest-side, rgba(14,9,5,.8) 0%, rgba(14,9,5,.58) 52%, rgba(14,9,5,0) 100%); filter:blur(5px); transition:transform .25s, opacity .25s}
+.etape b{font:italic 600 1.7rem/1 var(--f-titre); text-shadow:0 1px 2px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.75)}
+.etape small{display:flex; align-items:center; gap:6px; font:700 .9375rem/1 var(--f-texte); color:var(--or-clair); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; text-shadow:0 1px 2px rgba(0,0,0,.95), 0 0 10px rgba(0,0,0,.8)}
+.etape svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; filter:drop-shadow(0 1px 1px rgba(0,0,0,.9))}
+.etape:hover::before{transform:scale(1.1)}
+.etape:hover b{color:#FFF8EA}
+.etape:hover small{color:#FFE3A8; text-decoration-thickness:2px}
+.etape:focus-visible{outline:3px solid var(--or-clair); outline-offset:2px; border-radius:8px}
+.e1{left:19%; top:49%}
+.e2{left:51.5%; top:52.5%}
+.e3{left:80.5%; top:34%}
+.bilan-bas{position:absolute; left:50%; bottom:22px; translate:-50% 0; z-index:2; width:var(--large); color:var(--parchemin)}
+.bilan-bas-haut{display:flex; align-items:center; justify-content:space-between; gap:24px; padding-bottom:12px; border-bottom:1px solid rgba(210,169,94,.32)}
+.onglets{display:flex; gap:6px; margin-left:-6px}
+.onglet{display:flex; align-items:center; gap:10px; min-height:52px; padding:3px 14px 3px 3px; border:0; border-radius:999px; background:none; color:var(--texte-doux); font:600 1.35rem/1 var(--f-titre); cursor:pointer; text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.onglet img{width:46px; height:46px; border-radius:50%; filter:saturate(.5) brightness(.85); transition:filter .2s, box-shadow .2s}
+.onglet b{padding-bottom:3px; border-bottom:2px solid transparent}
+.onglet:hover{color:var(--parchemin)}
+.onglet:hover img{filter:none}
+.onglet[aria-selected="true"]{color:var(--or-clair)}
+.onglet[aria-selected="true"] img{filter:none; box-shadow:0 0 0 2px var(--or-clair), 0 0 16px rgba(237,205,138,.55)}
+.onglet[aria-selected="true"] b{border-bottom-color:var(--or-clair)}
+.onglet:focus-visible{outline:3px solid var(--or-clair); outline-offset:2px}
+.bilan-bas .bh-n{margin:0; font:italic 500 1.0625rem/1.3 var(--f-titre); color:var(--texte-doux); text-align:right; text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .pan[hidden]{display:none}
-.pan{display:grid; grid-template-columns:minmax(0, 1fr) 400px; gap:56px; align-items:start}
-.pan .par{grid-column:1 / -1; font-size:1.1875rem; color:var(--encre-2); padding-bottom:26px; border-bottom:1px solid rgba(118,83,31,.28)}
-.qui-ex{font:italic 600 1.45rem/1.2 var(--f-titre); color:var(--bronze-fonce)}
-.obj{margin-top:6px; font:600 2.4rem/1.1 var(--f-titre); color:var(--encre); text-wrap:balance}
-.chif{display:flex; align-items:baseline; gap:18px; margin-top:20px; font-family:var(--f-titre); color:var(--cire)}
-.chif .d{font:600 4.4rem/1 var(--f-titre); color:#8A6A4A}
-.chif .fl{font:500 2.6rem/1 var(--f-titre); color:var(--bronze)}
-.chif .f{font:700 5.4rem/1 var(--f-titre); color:var(--cire)}
-.chif small{font:600 1.25rem/1 var(--f-texte); color:var(--encre-2)}
-.fin{margin-top:22px; font:italic 600 1.6rem/1.25 var(--f-titre); color:var(--encre)}
-.rass{margin-top:6px; font-size:1.125rem; color:var(--encre-2)}
-.dec{display:inline-grid; place-items:center; margin-top:26px; min-width:250px; height:78px; padding:0 34px; background:center/100% 100% no-repeat; color:#FBF0D8; text-decoration:none; font:700 1.125rem/1 var(--f-texte); text-shadow:0 1px 2px rgba(0,0,0,.7); filter:drop-shadow(0 10px 14px rgba(43,30,20,.35))}
-.dec:hover{filter:drop-shadow(0 10px 14px rgba(43,30,20,.35)) brightness(1.1)}
+.pan{display:grid; grid-template-columns:minmax(0, 1fr) auto auto; align-items:center; gap:48px; padding-top:14px; text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.6)}
+.qui-ex{font:italic 600 1.25rem/1.2 var(--f-titre); color:var(--or-clair)}
+.obj{margin-top:4px; font:600 2rem/1.12 var(--f-titre); color:var(--parchemin); text-wrap:balance}
+.fin{margin-top:6px; font:italic 600 1.3rem/1.25 var(--f-titre); color:var(--texte)}
+.chif{display:flex; align-items:baseline; gap:14px; font-family:var(--f-titre); white-space:nowrap}
+.chif .d{font:600 3.3rem/1 var(--f-titre); color:var(--texte-doux)}
+.chif .fl{font:500 2.1rem/1 var(--f-titre); color:var(--or)}
+.chif .f{font:700 4.3rem/1 var(--f-titre); color:var(--or-clair)}
+.chif small{font:600 1.125rem/1 var(--f-texte); color:var(--texte)}
+.dec{display:inline-grid; place-items:center; min-width:232px; height:72px; padding:0 30px; background:center/100% 100% no-repeat; color:#FBF0D8; text-decoration:none; font:700 1.125rem/1 var(--f-texte); text-shadow:0 1px 2px rgba(0,0,0,.7); filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.dec:hover{filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)) brightness(1.1)}
 .dec-eveil{background-image:url(/accueil/img/dec_eveil.webp)}
 .dec-elan{background-image:url(/accueil/img/dec_elan.webp)}
 .dec-envol{background-image:url(/accueil/img/dec_envol.webp)}
 .dec-plume{background-image:url(/accueil/img/dec_plume.webp)}
-.doc{margin:0; position:relative}
-.doc img{width:100%; height:auto; border-radius:3px; box-shadow:0 0 0 1px rgba(118,83,31,.4), 0 22px 40px -18px rgba(43,30,20,.65); transform:rotate(1.2deg)}
-.doc button{position:absolute; left:50%; bottom:-22px; translate:-50% 0; display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:999px; border:1px solid rgba(118,83,31,.6); background:#FBF6EC; color:var(--encre); font:700 1rem/1 var(--f-texte); cursor:pointer; box-shadow:0 8px 18px -8px rgba(43,30,20,.6)}
-.bh-alt{margin-top:56px; max-width:40em; font-size:1.1875rem; color:var(--texte)}
-.bh-n{margin-top:14px; font:italic 500 1.05rem/1.4 var(--f-titre); color:var(--texte-doux)}
+.bh-alt{width:var(--large); margin:22px auto 0; font-size:1.125rem; color:var(--texte)}
+html.confort .obj{font-size:1.8rem}
 
 /* ===== PARCOURS ===== */
 .parcours{padding-bottom:110px}
@@ -424,9 +430,9 @@ html.confort{font-size:112.5%}
 /* mode sombre : la même page, moins lumineuse */
 html.nuit{--nuit:#0B0A0D; --nuit-2:#0F0E12}
 html.nuit .tete{background:linear-gradient(to bottom, rgba(5,5,8,.95), rgba(5,5,8,.72))}
-html.nuit .scene > .fond{filter:brightness(.62) saturate(.85)}
+html.nuit .scene > .fond,html.nuit .toile-fond img{filter:brightness(.62) saturate(.85)}
 html.nuit .portrait img{filter:sepia(.28) saturate(.85) brightness(.8) contrast(1.02)}
-html.nuit .panneau,html.nuit .pasbon,html.nuit .carte,html.nuit .avance,html.nuit .slot img,html.nuit .astre img,html.nuit .doc img{filter:brightness(.82)}
+html.nuit .pasbon,html.nuit .carte,html.nuit .avance,html.nuit .slot img,html.nuit .astre img{filter:brightness(.82)}
 html.nuit .quiz,html.nuit .menu-p,html.nuit .bilv-b{background:linear-gradient(180deg, #141217, #0D0C10)}
 html.nuit .menu-p::before{background:#141217}
 
@@ -503,78 +509,51 @@ html.nuit .menu-p::before{background:#141217}
 <!-- BILAN -->
 <section class="bilan" id="bilan-accueil" aria-labelledby="bh-t">
   <div class="scene scene-bilan fondu-bas">
-    <img class="fond" src="/accueil/img/bilan.webp" alt="" loading="lazy">
+    <div class="toile toile-fond"><img src="/accueil/img/bilan.webp" alt="" loading="lazy"></div>
     <div class="voile"></div>
     <div class="bilan-tete">
       <p class="chapeau">Votre bilan</p>
       <h2 class="titre" id="bh-t">On ne vous promet pas des progrès : on vous les montre.</h2>
+      <p class="bilan-intro">Avec Zénith, vous passez un vrai bilan, complet, avec des tests : au départ, à 6 semaines et à la fin.</p>
     </div>
-    <span class="etape e1" aria-hidden="true">Au départ</span>
-    <span class="etape e2" aria-hidden="true">À 6 semaines</span>
-    <span class="etape e3" aria-hidden="true">À la fin</span>
-  </div>
-  <div class="bilan-corps">
-    <p class="bilan-intro">Avec Zénith, vous passez un vrai bilan, complet, avec des tests : au départ, à 6 semaines et à la fin. Touchez un parcours pour voir à quoi ressemble votre bilan.</p>
-    <div class="onglets" role="tablist" aria-label="Choisir un parcours">
-      <button class="onglet" role="tab" type="button" aria-selected="true" aria-controls="p-eveil"><b>Éveil</b><small>Repartir de loin</small></button>
-      <button class="onglet" role="tab" type="button" aria-selected="false" aria-controls="p-elan"><b>Élan</b><small>Retrouver la forme</small></button>
-      <button class="onglet" role="tab" type="button" aria-selected="false" aria-controls="p-envol"><b>Envol</b><small>Se dépasser</small></button>
-      <button class="onglet" role="tab" type="button" aria-selected="false" aria-controls="p-plume"><b>Plume</b><small>Les enfants, par le jeu</small></button>
+    <div class="toile toile-reperes">
+      <button class="etape e1" type="button" data-bilan="odette" data-etape="0" aria-label="Voir le bilan d’Odette : Au départ"><b>Au départ</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Voir le bilan</small></button>
+      <button class="etape e2" type="button" data-bilan="odette" data-etape="1" aria-label="Voir le bilan d’Odette : à 6 semaines"><b>À 6 semaines</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Voir le bilan</small></button>
+      <button class="etape e3" type="button" data-bilan="odette" data-etape="2" aria-label="Voir le bilan d’Odette : à la fin"><b>À la fin</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Voir le bilan</small></button>
     </div>
-    <div class="panneau">
-      <span class="coin hg"></span><span class="coin hd"></span><span class="coin bg"></span><span class="coin bd"></span>
-      <div class="pan" id="p-eveil" role="tabpanel">
-        <p class="par">Repartir de loin : douleur, maladie chronique, handicap, reprise après une opération, peur de tomber.</p>
-        <div>
-          <p class="qui-ex">Exemple : Odette</p>
-          <p class="obj">« Aller seule à la boulangerie »</p>
-          <p class="chif"><span class="vh">De </span><span class="d">3</span><span class="fl">→</span><span class="vh"> à </span><span class="f">7</span> <small>sur 10</small></p>
-          <p class="fin">Et vous, quel serait votre objectif ?</p>
-          <p class="rass">Avec Zénith, le bilan se fait chez vous, dès la première séance.</p>
-          <a class="dec dec-eveil" href="/activite-physique-adaptee-domicile/">Découvrir Éveil</a>
+    <div class="bilan-bas">
+      <div class="bilan-bas-haut">
+        <div class="onglets" role="tablist" aria-label="Choisir un parcours">
+          <button class="onglet" role="tab" type="button" aria-selected="true" aria-controls="p-eveil" data-ex="odette" data-de="d’Odette"><img src="/accueil/img/m_eveil.webp" alt="" width="46" height="46"><b>Éveil</b></button>
+          <button class="onglet" role="tab" type="button" aria-selected="false" aria-controls="p-elan" data-ex="thomas" data-de="de Thomas"><img src="/accueil/img/m_elan.webp" alt="" width="46" height="46"><b>Élan</b></button>
+          <button class="onglet" role="tab" type="button" aria-selected="false" aria-controls="p-envol" data-ex="julien" data-de="de Julien"><img src="/accueil/img/m_envol.webp" alt="" width="46" height="46"><b>Envol</b></button>
+          <button class="onglet" role="tab" type="button" aria-selected="false" aria-controls="p-plume" data-ex="lina" data-de="de Lina"><img src="/accueil/img/m_plume.webp" alt="" width="46" height="46"><b>Plume</b></button>
         </div>
-        <figure class="doc"><img src="/accueil/img/v_eveil.webp" alt="" width="520" height="412"><button type="button" data-bilan="odette" aria-label="Voir les 3 bilans d’Odette">Voir les 3 bilans</button></figure>
+        <p class="bh-n">Exemples avec des personnes fictives.</p>
+      </div>
+      <div class="pan" id="p-eveil" role="tabpanel">
+        <div class="pan-ex"><p class="qui-ex">Exemple : Odette</p><p class="obj">« Aller seule à la boulangerie »</p><p class="fin">Et vous, quel serait votre objectif ?</p></div>
+        <p class="chif"><span class="vh">De </span><span class="d">3</span><span class="fl">→</span><span class="vh"> à </span><span class="f">7</span> <small>sur 10</small></p>
+        <a class="dec dec-eveil" href="/activite-physique-adaptee-domicile/">Découvrir Éveil</a>
       </div>
       <div class="pan" id="p-elan" role="tabpanel" hidden>
-        <p class="par">Retrouver la forme et la garder : énergie, force, endurance, souplesse.</p>
-        <div>
-          <p class="qui-ex">Exemple : Thomas</p>
-          <p class="obj">Course de 12 minutes</p>
-          <p class="chif"><span class="vh">De </span><span class="d">2150</span><span class="fl">→</span><span class="vh"> à </span><span class="f">2410</span> <small>mètres</small></p>
-          <p class="fin">Et vous, quel serait votre objectif ?</p>
-          <p class="rass">Avec Zénith, le bilan se fait chez vous, dès la première séance.</p>
-          <a class="dec dec-elan" href="/remise-en-forme-domicile/">Découvrir Élan</a>
-        </div>
-        <figure class="doc"><img src="/accueil/img/v_elan.webp" alt="" width="520" height="412"><button type="button" data-bilan="thomas" aria-label="Voir les 3 bilans de Thomas">Voir les 3 bilans</button></figure>
+        <div class="pan-ex"><p class="qui-ex">Exemple : Thomas</p><p class="obj">Course de 12 minutes</p><p class="fin">Et vous, quel serait votre objectif ?</p></div>
+        <p class="chif"><span class="vh">De </span><span class="d">2150</span><span class="fl">→</span><span class="vh"> à </span><span class="f">2410</span> <small>mètres</small></p>
+        <a class="dec dec-elan" href="/remise-en-forme-domicile/">Découvrir Élan</a>
       </div>
       <div class="pan" id="p-envol" role="tabpanel" hidden>
-        <p class="par">Se dépasser : s’entraîner plus intensément, viser plus haut. Force, puissance, explosivité, endurance.</p>
-        <div>
-          <p class="qui-ex">Exemple : Julien</p>
-          <p class="obj">Saut sans élan</p>
-          <p class="chif"><span class="vh">De </span><span class="d">228</span><span class="fl">→</span><span class="vh"> à </span><span class="f">241</span> <small>cm</small></p>
-          <p class="fin">Et vous, quel serait votre objectif ?</p>
-          <p class="rass">Avec Zénith, le bilan se fait chez vous, dès la première séance.</p>
-          <a class="dec dec-envol" href="/preparation-physique-domicile/">Découvrir Envol</a>
-        </div>
-        <figure class="doc"><img src="/accueil/img/v_envol.webp" alt="" width="520" height="412"><button type="button" data-bilan="julien" aria-label="Voir les 3 bilans de Julien">Voir les 3 bilans</button></figure>
+        <div class="pan-ex"><p class="qui-ex">Exemple : Julien</p><p class="obj">Saut sans élan</p><p class="fin">Et vous, quel serait votre objectif ?</p></div>
+        <p class="chif"><span class="vh">De </span><span class="d">228</span><span class="fl">→</span><span class="vh"> à </span><span class="f">241</span> <small>cm</small></p>
+        <a class="dec dec-envol" href="/preparation-physique-domicile/">Découvrir Envol</a>
       </div>
       <div class="pan" id="p-plume" role="tabpanel" hidden>
-        <p class="par">Pour les enfants et les ados : par le jeu, à son rythme.</p>
-        <div>
-          <p class="qui-ex">Exemple : Lina</p>
-          <p class="obj">« Jouer à chat sans m’arrêter »</p>
-          <p class="chif"><span class="vh">De </span><span class="d">3</span><span class="fl">→</span><span class="vh"> à </span><span class="f">7</span> <small>sur 10</small></p>
-          <p class="fin">Et vous, quel serait votre objectif ?</p>
-          <p class="rass">Avec Zénith, le bilan se fait chez vous, dès la première séance.</p>
-          <a class="dec dec-plume" href="/coach-sportif-enfants/">Découvrir Plume</a>
-        </div>
-        <figure class="doc"><img src="/accueil/img/v_plume.webp" alt="" width="520" height="412"><button type="button" data-bilan="lina" aria-label="Voir les 3 bilans de Lina">Voir les 3 bilans</button></figure>
+        <div class="pan-ex"><p class="qui-ex">Exemple : Lina</p><p class="obj">« Jouer à chat sans m’arrêter »</p><p class="fin">Et vous, quel serait votre objectif ?</p></div>
+        <p class="chif"><span class="vh">De </span><span class="d">3</span><span class="fl">→</span><span class="vh"> à </span><span class="f">7</span> <small>sur 10</small></p>
+        <a class="dec dec-plume" href="/coach-sportif-enfants/">Découvrir Plume</a>
       </div>
     </div>
-    <p class="bh-alt">Vous préférez y aller séance par séance ? La première est une séance découverte. Ensuite, vous me dites ce que vous voulez travailler, et on travaille cet objectif ensemble. <a class="lien-or" href="/tarifs/">Voir les formules</a></p>
-    <p class="bh-n">Exemples avec des personnes fictives.</p>
   </div>
+  <p class="bh-alt">Vous préférez y aller séance par séance ? La première est une séance découverte. Ensuite, vous me dites ce que vous voulez travailler, et on travaille cet objectif ensemble. <a class="lien-or" href="/tarifs/">Voir les formules</a></p>
 </section>
 
 <!-- PARCOURS -->
@@ -764,9 +743,10 @@ var R=document.documentElement,
   $=function(q,c){return (c||document).querySelector(q)},
   $$=function(q,c){return [].slice.call((c||document).querySelectorAll(q))};
 
-/* onglets des exemples de bilan (souris et flèches du clavier) */
-var ong=$$('.onglet');
-function choisir(i){ong.forEach(function(o,j){var on=j===i;o.setAttribute('aria-selected',String(on));o.tabIndex=on?0:-1;var p=document.getElementById(o.getAttribute('aria-controls'));if(p)p.hidden=!on})}
+/* onglets des exemples de bilan (souris et flèches du clavier) ; les trois étapes ouvrent le bilan de l’exemple choisi */
+var ong=$$('.onglet'),eta=$$('.etape'),MOM=['au départ','à 6 semaines','à la fin'];
+function choisir(i){ong.forEach(function(o,j){var on=j===i;o.setAttribute('aria-selected',String(on));o.tabIndex=on?0:-1;var p=document.getElementById(o.getAttribute('aria-controls'));if(p)p.hidden=!on});
+  var o=ong[i];eta.forEach(function(b,k){b.setAttribute('data-bilan',o.getAttribute('data-ex'));b.setAttribute('aria-label','Voir le bilan '+o.getAttribute('data-de')+' '+MOM[k])})}
 ong.forEach(function(t,i){
   t.addEventListener('click',function(){choisir(i)});
   t.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();var j=(i+k+ong.length)%ong.length;choisir(j);ong[j].focus()});

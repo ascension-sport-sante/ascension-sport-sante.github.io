@@ -86,12 +86,12 @@
     pages.innerHTML = p.p.map(function(s, i){ return '<img src="' + s + '" data-hd="' + s.replace(/-1\.webp$/, "-1-hd.webp") + '" alt="' + B[cur].n + ', ' + p.t.toLowerCase() + ', page ' + (i + 1) + '" width="910" height="1287" loading="' + (i ? "lazy" : "eager") + '" decoding="async" draggable="false">'; }).join("");
     z = 1; scroller.style.removeProperty("--z"); maj(); scroller.scrollTop = 0; scroller.scrollLeft = 0; dl.href = p.pdf;
   };
-  var ouvrir = function(id, b){
+  var ouvrir = function(id, b, k){
     if (!B[id]) return; if (!m) fab(); cur = id; from = b;
     ti.textContent = (/^[AEIOUYÉÈÊ]/.test(B[id].n) ? "Les bilans d’" : "Les bilans de ") + B[id].n;
     tabs.innerHTML = B[id].e.map(function(p){ return '<button type="button" role="tab">' + p.t + '</button>'; }).join("");
     [].forEach.call(tabs.children, function(x, i){ x.addEventListener("click", function(){ etape(i); }); });
-    etape(B[id].e.length - 1);
+    k = parseInt(k, 10); etape(k >= 0 && k < B[id].e.length ? k : B[id].e.length - 1);
     m.hidden = false; document.documentElement.classList.add("bilv-on");
     requestAnimationFrame(function(){ m.classList.add("on"); }); m.querySelector(".bilv-x").focus({preventScroll:true});
     setTimeout(function(){ if (m.classList.contains("on")) document.documentElement.classList.add("bilv-fige"); }, 320);
@@ -104,5 +104,5 @@
     if (parRetour !== true && window.ascCouche) window.ascCouche.ferme();
     if (from && from.focus) from.focus({preventScroll:true});
   };
-  document.addEventListener("click", function(e){ var t = e.target.closest && e.target.closest("[data-bilan]"); if (!t) return; e.preventDefault(); e.stopPropagation(); ouvrir(t.getAttribute("data-bilan"), t); }, true);
+  document.addEventListener("click", function(e){ var t = e.target.closest && e.target.closest("[data-bilan]"); if (!t) return; e.preventDefault(); e.stopPropagation(); ouvrir(t.getAttribute("data-bilan"), t, t.getAttribute("data-etape")); }, true);
 })();
