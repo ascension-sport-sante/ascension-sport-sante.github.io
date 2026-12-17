@@ -113,7 +113,11 @@ sup{font-size:.62em; line-height:0}
 /* ===== HAUT ===== */
 /* le texte, centré, reste toujours entre le menu et la flèche : la scène s’agrandit si besoin (Aa, petits écrans) */
 .haut{aspect-ratio:auto; height:auto; min-height:clamp(760px, 100vh, 1120px); display:flex; flex-direction:column; justify-content:center; align-items:center; padding:100px 0 108px}
-.haut > .fond{object-position:50% 10%}
+/* tableau entier en hauteur (de la tête au sol), calé à droite ; à gauche il se fond dans le mur sombre */
+.haut{background:linear-gradient(to right, #110B06, #1A110B 70%)}
+.haut > .fond{inset:auto 0 0 auto; width:auto; height:100%; max-width:none; aspect-ratio:1672/1091; object-fit:cover;
+  -webkit-mask-image:linear-gradient(to right, transparent 0, #000 15%); mask-image:linear-gradient(to right, transparent 0, #000 15%)}
+.haut.fondu-bas::after{height:8%}
 .haut .voile{background:
   radial-gradient(34% 44% at 50% 47%, rgba(12,8,5,.5) 0%, rgba(12,8,5,.34) 55%, rgba(12,8,5,0) 100%),
   linear-gradient(to bottom, rgba(12,8,5,.55), rgba(12,8,5,0) 22%)}
@@ -141,14 +145,14 @@ sup{font-size:.62em; line-height:0}
 
 /* haut, version centrée allégée : moins d’étages au centre, garanties en une ligne en bas ;
    pas de cadre derrière le texte, seulement un léger nuage là où il passe sur le tableau */
-.haut{padding-bottom:178px}
+.haut{padding-bottom:190px}
 .haut .slogan span{display:inline}
 .haut .slogan em{margin-top:.04em}
 .haut .slogan,.haut-txt .lede{position:relative; isolation:isolate}
 .haut .slogan::before{content:""; position:absolute; inset:-4% -7%; z-index:-1; border-radius:50%; background:radial-gradient(closest-side, rgba(12,8,5,.5) 0%, rgba(12,8,5,.3) 60%, rgba(12,8,5,0) 100%); filter:blur(8px)}
 .haut-txt .lede{max-width:34em}
 .haut-txt .lede::before{content:""; position:absolute; inset:-16px -40px; z-index:-1; border-radius:50%; background:radial-gradient(closest-side, rgba(12,8,5,.62) 0%, rgba(12,8,5,.42) 58%, rgba(12,8,5,0) 100%); filter:blur(7px)}
-.haut > .preuves{position:absolute; left:50%; bottom:112px; translate:-50% 0; isolation:isolate; margin:0; width:max-content; max-width:calc(100% - 64px); display:flex; flex-wrap:wrap; justify-content:center; gap:10px 34px; text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.85)}
+.haut > .preuves{position:relative; isolation:isolate; margin:30px 0 0; width:max-content; max-width:calc(100% - 64px); display:flex; flex-wrap:wrap; justify-content:center; gap:10px 34px; text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.85)}
 .haut > .preuves::before{content:""; position:absolute; inset:-18px -60px; z-index:-1; border-radius:50%; background:radial-gradient(closest-side, rgba(12,8,5,.74) 0%, rgba(12,8,5,.52) 58%, rgba(12,8,5,0) 100%); filter:blur(8px)}
 .haut > .preuves li{gap:9px}
 .haut > .preuves li::before{width:24px; height:24px}
@@ -471,10 +475,143 @@ html.nuit .menu-p::before{background:#141217}
 .qui-txt .diplomes b{margin-top:3px; font-size:1.02rem}
 .qui-txt .diplomes small{font-size:.94rem}
 .qui-txt .lien-or{display:inline-block; margin-top:22px; font-size:1.125rem}
-.qui > .pasbon{width:min(1080px, 100% - 64px); margin:24px auto 0; padding:50px 64px 44px}
-.qui > .pasbon h3{text-align:center}
-.qui > .pasbon ul{grid-template-columns:1fr 1fr; column-gap:56px; row-gap:18px; margin-top:28px}
+.qui .pasbon{width:min(1080px, 100% - 64px); margin:24px auto 0; padding:50px 64px 44px}
+.qui .pasbon h3{text-align:center}
+.qui .pasbon ul{grid-template-columns:1fr 1fr; column-gap:56px; row-gap:18px; margin-top:28px}
 .pasbon-fin{margin:30px auto 0; padding-top:26px; max-width:44em; border-top:1px solid rgba(118,83,31,.28); text-align:center; font:italic 600 1.45rem/1.45 var(--f-titre); color:var(--encre-2)}
+
+/* ===== une section = un écran (ordinateur) =====
+   Chaque partie de l’accueil tient dans la hauteur de la fenêtre. Le texte se pose sur le tableau
+   avec un léger nuage, sans cadre. Les tableaux suivent la fenêtre (pas de texte rapetissé en dessous de 17 px). */
+.page-seule{box-sizing:border-box; min-height:max(620px, 100svh); display:flex; flex-direction:column; justify-content:center; align-items:center; padding:clamp(12px, 3vh, 24px) 0}
+
+/* haut */
+.haut{min-height:max(620px, 100svh); padding:100px 0 clamp(112px, 20vh, 190px)}
+.haut .slogan{margin-top:clamp(10px, 2.6vh, 24px); font-size:clamp(2.9rem, min(4.7vw, 8.8vh), 5.4rem)}
+.haut .souligne{margin-top:clamp(6px, 1.5vh, 14px)}
+.haut-txt .lede{margin-top:clamp(8px, 1.8vh, 16px)}
+.haut .actions{margin-top:clamp(12px, 2.8vh, 26px)}
+.haut .btn-plaque{min-height:clamp(58px, 8.6vh, 72px)}
+.haut > .preuves{margin-top:clamp(12px, 2.8vh, 30px)}
+
+/* bilan : la scène et la phrase du bas dans un écran */
+.bilan{padding-bottom:0; display:flex; flex-direction:column; height:max(620px, 100svh)}
+.scene-bilan{flex:1 1 auto; height:auto; min-height:0}
+.toile{top:calc((100cqh - 66.667cqw) * .42)}
+.bilan-tete{top:5%}
+.bilan-tete .titre{font-size:clamp(2.3rem, min(3.5vw, 6.6vh), 3.75rem)}
+.bilan-bas{bottom:clamp(6px, 1.6vh, 20px)}
+.bilan-bas-haut{padding-bottom:clamp(6px, 1.2vh, 12px)}
+.pan{padding-top:clamp(6px, 1.3vh, 14px)}
+.qui-ex{font-size:clamp(1.1rem, 2.2vh, 1.25rem)}
+.obj{font-size:clamp(1.45rem, 3.4vh, 2rem)}
+.fin{font-size:clamp(1.1rem, 2.2vh, 1.3rem)}
+.chif .d{font-size:clamp(2.3rem, 4.8vh, 3.3rem)}
+.chif .fl{font-size:clamp(1.5rem, 3vh, 2.1rem)}
+.chif .f{font-size:clamp(2.9rem, 6.3vh, 4.3rem)}
+.pan .dec{height:clamp(58px, 8vh, 72px)}
+.bh-alt{flex:none; box-sizing:border-box; margin:0 auto; padding:clamp(6px, 1.4vh, 14px) 0 clamp(12px, 2.4vh, 26px); font-size:1.0625rem; line-height:1.5}
+
+/* parcours : le tableau garde ses proportions ; s’il faut de la place, il se réduit et ses bords se fondent dans le noir */
+.parcours{padding-bottom:0}
+.scene-parcours{aspect-ratio:auto; height:max(620px, 100svh); container-type:size; background:#0E0905;
+  --P:min(100cqh, 56.28cqw, calc((100cqh - 262px) / .74)); --L:calc(var(--P) * 1.7768)}
+.t-p{position:absolute; top:0; left:calc((100cqw - var(--L)) / 2); width:var(--L); height:var(--P); pointer-events:none}
+.t-fond{z-index:-2}
+.t-fond img{display:block; width:100%; height:100%}
+.t-p.t-fond img{-webkit-mask-image:linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%); mask-image:linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%)}
+.t-dev{z-index:1}
+.t-dev > *{pointer-events:auto}
+.t-dev .slot,.t-dev .grave{pointer-events:none}
+.parcours-tete{top:clamp(12px, 3vh, 34px); z-index:2}
+.parcours-tete .titre{font-size:clamp(2.3rem, min(3.5vw, 6.4vh), 3.75rem)}
+.grave{font-size:clamp(1.05rem, calc(var(--L) * .019), 2.1rem)}
+.t-dev .cols{position:absolute; left:0; top:74.5%; width:100%; margin:0; display:block}
+.t-dev .col{position:absolute; top:0; width:21%; translate:-50% 0; padding:0; isolation:isolate; grid-template-rows:auto auto auto; align-content:start}
+.t-dev .col:nth-child(1){left:17.7%} .t-dev .col:nth-child(2){left:39.1%} .t-dev .col:nth-child(3){left:60.5%} .t-dev .col:nth-child(4){left:82%}
+.t-dev .col::before{content:""; position:absolute; inset:-16px -26px -12px; z-index:-1; border-radius:46%; background:radial-gradient(closest-side, rgba(14,9,5,.82) 0%, rgba(14,9,5,.62) 56%, rgba(14,9,5,0) 100%); filter:blur(8px)}
+.t-dev .col .tag{font-size:clamp(1.3rem, calc(var(--L) * .0138), 1.75rem); text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.8)}
+.t-dev .col .txt{margin-top:6px; min-height:4.35em; font-size:1.0625rem; line-height:1.45; text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 12px rgba(0,0,0,.85)}
+.t-dev .col .dec{margin-top:10px; min-width:172px; height:52px; font-size:1rem}
+.scene-parcours .quiz-ouvre{position:absolute; left:0; right:0; bottom:clamp(12px, 2.6vh, 26px); margin:0; z-index:2}
+.parcours .quiz{margin:28px auto 72px}
+
+/* qui vient chez vous : photo, présentation et « Je ne suis pas le bon coach » sur un seul écran.
+   Le tableau est réduit avec le cadre de la photo (il reste calé sur l’anneau peint) ; la porte s’efface dans l’ombre. */
+.qui{padding-bottom:0}
+.scene-qui{aspect-ratio:auto; height:max(620px, 100svh); container-type:size;
+  background:radial-gradient(70% 90% at 24% 42%, #2A170A 0%, #1A0E05 55%, #110A05 100%);
+  --d:min(calc(100cqh * .44), 430px, 28cqw); --L:calc(var(--d) / .276); --P:calc(var(--L) / 1.7768);
+  --g:max(32px, calc((100cqw - 1200px) / 2))}
+html.nuit .scene-qui{background:radial-gradient(70% 90% at 24% 42%, #170D06 0%, #0F0905 55%, #0B0A0D 100%)}
+.scene-qui .voile{background:linear-gradient(to bottom, rgba(12,8,5,0) 46%, rgba(12,8,5,.4) 72%, rgba(12,8,5,.55) 100%)}
+.qui-grille{position:absolute; inset:0; box-sizing:border-box; display:grid; grid-template-columns:var(--d) minmax(0, 1fr); column-gap:clamp(36px, 3.4cqw, 60px); row-gap:clamp(16px, 3.2cqh, 40px); align-content:center; padding:clamp(18px, 3.6cqh, 48px) var(--g)}
+.qui-photo{position:relative; width:var(--d); height:var(--d); align-self:center}
+.t-q{position:absolute; width:var(--L); height:var(--P); left:calc(var(--d) / 2 - .224 * var(--L)); top:calc(var(--d) / 2 - .372 * var(--P)); pointer-events:none}
+.t-q.t-fond img{-webkit-mask-image:linear-gradient(to right, transparent 0, #000 5%, #000 55%, transparent 77%), linear-gradient(to bottom, transparent 0, #000 7%, #000 82%, transparent 100%); -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right, transparent 0, #000 5%, #000 55%, transparent 77%), linear-gradient(to bottom, transparent 0, #000 7%, #000 82%, transparent 100%); mask-composite:intersect}
+.qui-photo .portrait{left:50%; top:50%; width:100%}
+.scene-qui .qui-txt{position:relative; left:auto; top:auto; width:auto; translate:none; align-self:center}
+.qui-txt .titre{font-size:clamp(2.3rem, min(3.5vw, 6.4vh), 3.75rem)}
+.qui-txt .corps{margin-top:clamp(8px, 1.8vh, 18px); text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.7)}
+.scene-qui .qui-txt .diplomes{grid-template-columns:repeat(3, minmax(0, 1fr)); column-gap:22px; margin-top:clamp(12px, 2.4vh, 24px); padding-top:clamp(10px, 2vh, 20px)}
+.scene-qui .qui-txt .diplomes li{grid-template-columns:34px minmax(0, 1fr); gap:10px; align-items:start}
+.scene-qui .qui-txt .ecusson{width:34px; height:24px; margin-top:2px}
+.scene-qui .qui-txt .diplomes b{font-size:.98rem; line-height:1.28}
+.scene-qui .qui-txt .diplomes small{font-size:.9rem; line-height:1.3}
+.qui-txt .lien-or{margin-top:clamp(10px, 2.2vh, 22px)}
+/* « Je ne suis pas le bon coach » : posé sur le tableau, sans cadre, avec un léger nuage */
+.scene-qui .pasbon{grid-column:1 / -1; width:auto; margin:0; padding:0; isolation:isolate; background:none; box-shadow:none; border-radius:0; color:var(--texte); text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 12px rgba(0,0,0,.75)}
+html.nuit .scene-qui .pasbon{filter:none}
+.scene-qui .pasbon::before{content:""; position:absolute; inset:-26px -60px -22px; z-index:-1; border-radius:50%; background:radial-gradient(closest-side, rgba(12,8,5,.72) 0%, rgba(12,8,5,.52) 60%, rgba(12,8,5,0) 100%); filter:blur(10px)}
+.scene-qui .pasbon .coin{display:none}
+.scene-qui .pasbon h3{font-size:clamp(1.55rem, 3.6vh, 2rem); color:var(--parchemin)}
+.scene-qui .pasbon ul{grid-template-columns:1fr 1fr; column-gap:56px; row-gap:clamp(6px, 1.4vh, 14px); margin-top:clamp(8px, 1.8vh, 18px)}
+.scene-qui .pasbon li{font-size:1.0625rem; line-height:1.48; color:var(--texte)}
+.scene-qui .pasbon li::before{filter:none}
+.scene-qui .pasbon-fin{margin:clamp(10px, 2vh, 20px) auto 0; padding-top:clamp(8px, 1.8vh, 18px); max-width:none; border-top-color:rgba(210,169,94,.35); font-size:clamp(1.12rem, 2.5vh, 1.35rem); line-height:1.4; color:var(--or-clair)}
+
+/* formules : l’arche et les quatre cartes sur un écran ; l’avance immédiate sur l’écran suivant */
+.formules{padding-bottom:0}
+.scene-arc{aspect-ratio:auto; box-sizing:border-box; min-height:max(620px, 100svh); overflow:hidden; background:#0E0905;
+  display:flex; flex-direction:column; justify-content:flex-end; padding:calc(11.55vw + 122px) 0 clamp(6px, 1.4vh, 22px)}
+.t-f{position:absolute; left:0; top:0; width:100%; aspect-ratio:1672/941; pointer-events:none}
+.cartes{margin:0 auto; width:min(94%, 1480px); z-index:2}
+.carte{padding:clamp(8px, 1.6vh, 20px) 12px clamp(6px, 1.2vh, 16px); border-width:20px; border-image-width:20px}
+.carte::before{top:-40px; width:108px; height:29px}
+.carte h3{font-size:clamp(1.9rem, 4.2vh, 2.5rem)}
+.carte .d{margin-top:clamp(2px, .6vh, 6px)}
+.carte .tag{margin-top:clamp(4px, 1vh, 10px); font-size:clamp(1.05rem, 2.2vh, 1.22rem)}
+.prix{margin-top:clamp(4px, 1.2vh, 14px)}
+.prix b{font-size:clamp(2.5rem, 5.4vh, 3.7rem)}
+.pv{margin-top:clamp(4px, 1.1vh, 12px); max-width:none; padding:5px 10px; font-size:.9rem}
+.carte .btn-cire{margin-top:clamp(6px, 1.5vh, 16px); min-height:clamp(46px, 6.2vh, 54px); padding:8px 10px; font-size:.94rem}
+.offert{margin-top:clamp(4px, 1.1vh, 12px)}
+.offert > span:first-child{font-size:clamp(1.6rem, 3.4vh, 2.1rem)}
+.carte details{margin-top:clamp(4px, 1.2vh, 14px)}
+.carte summary{padding-top:clamp(6px, 1.1vh, 14px)}
+.offert small{margin-top:2px}
+.carte.zenith{transform:translateY(clamp(-26px, -2.6vh, -12px))}
+.scene-arc .etoile{position:relative; z-index:2; margin:clamp(5px, 1.3vh, 18px) 0 0; text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.f-bas.page-seule{align-items:stretch; margin:0 auto}
+.f-bas .sap{margin-top:0}
+.f-bas .avance{margin-top:clamp(16px, 3.4vh, 40px); padding:clamp(24px, 4.6vh, 48px) clamp(32px, 3.6vw, 56px)}
+.f-bas .tf-cond{margin-top:clamp(14px, 2.8vh, 30px)}
+.f-bas .tf-faq{margin-top:clamp(12px, 2.4vh, 26px)}
+.f-bas .sap::before{width:clamp(44px, 7.6vh, 58px); height:clamp(44px, 7.6vh, 58px)}
+/* fenêtres peu hautes : les cartes des formules se « dézooment » un peu pour tenir dans l’écran */
+/* prix sur une ligne quand la place le permet (« 38 € la première séance ») */
+.carte .prix span{max-width:none}
+@media (max-height:820px){.carte{border-width:16px; border-image-width:16px}}
+@media (max-height:780px){.cartes{zoom:.95}}
+@media (max-height:720px){.cartes{zoom:.9} .carte::before{top:-34px; height:24px}}
+@media (max-height:670px){.cartes{zoom:.86}}
+@media (max-height:700px){.scene-arc{padding-top:calc(11.55vw + 116px)} .carte::before{top:-30px; height:22px}}
+
+/* on en parle */
+.contact{aspect-ratio:auto; height:max(620px, 100svh)}
+
+html.nuit .t-fond img{filter:brightness(.62) saturate(.85)}
 </style>
 </head>
 <body>
@@ -582,12 +719,13 @@ html.nuit .menu-p::before{background:#141217}
 <!-- PARCOURS -->
 <section class="parcours" id="prestations" aria-labelledby="pc-t">
   <div class="scene scene-parcours fondu-bas">
-    <img class="fond" src="/accueil/img/parcours.webp" alt="" loading="lazy">
+    <div class="t-p t-fond"><img src="/accueil/img/parcours.webp" alt="" loading="lazy"></div>
     <div class="voile"></div>
     <div class="parcours-tete">
       <p class="chapeau">Parcours</p>
       <h2 class="titre" id="pc-t">Qu’est-ce qui vous amène ?</h2>
     </div>
+    <div class="t-p t-dev">
     <span class="slot s1"><img src="/accueil/img/m_eveil.webp" alt=""></span>
     <span class="slot s2"><img src="/accueil/img/m_elan.webp" alt=""></span>
     <span class="slot s3"><img src="/accueil/img/m_envol.webp" alt=""></span>
@@ -596,14 +734,15 @@ html.nuit .menu-p::before{background:#141217}
     <span class="grave g2" aria-hidden="true">Élan</span>
     <span class="grave g3" aria-hidden="true">Envol</span>
     <span class="grave g4" aria-hidden="true">Plume</span>
-  </div>
   <div class="cols">
     <a class="col" href="/activite-physique-adaptee-domicile/"><h3 class="vh">Éveil</h3><p class="tag">Repartir de loin</p><p class="txt">Douleurs, maladie, handicap : on réveille le corps, à votre rythme.</p><span class="dec dec-eveil">Découvrir</span></a>
     <a class="col" href="/remise-en-forme-domicile/"><h3 class="vh">Élan</h3><p class="tag">Retrouver la forme</p><p class="txt">Énergie, force, endurance : on s’y remet, et ça tient.</p><span class="dec dec-elan">Découvrir</span></a>
     <a class="col" href="/preparation-physique-domicile/"><h3 class="vh">Envol</h3><p class="tag">Se dépasser</p><p class="txt">Vous entraîner plus intensément et viser plus haut.</p><span class="dec dec-envol">Découvrir</span></a>
     <a class="col" href="/coach-sportif-enfants/"><h3 class="vh">Plume</h3><p class="tag">Enfants et ados</p><p class="txt">Bouger en s’amusant, prendre confiance, progresser.</p><span class="dec dec-plume">Découvrir</span></a>
   </div>
+    </div>
   <p class="quiz-ouvre"><button class="btn-trait" type="button" aria-expanded="false" aria-controls="trouver">Vous hésitez ? Deux questions pour trouver votre parcours</button></p>
+  </div>
   <div class="quiz" id="trouver" hidden>
     <h3 id="quiz-t">Trouver mon parcours</h3>
     <p class="q-i">Deux questions, et je vous montre le parcours fait pour vous.</p>
@@ -619,9 +758,9 @@ html.nuit .menu-p::before{background:#141217}
 <!-- QUI VIENT CHEZ VOUS -->
 <section class="qui" id="apropos" aria-labelledby="qv-t">
   <div class="scene scene-qui fondu-bas fondu-haut">
-    <img class="fond" src="/accueil/img/qui.webp" alt="" loading="lazy">
     <div class="voile"></div>
-    <div class="portrait"><img src="/accueil/img/ilyas.webp" alt="Ilyas, coach sport-santé" loading="lazy"></div>
+    <div class="qui-grille">
+    <div class="qui-photo"><div class="t-q t-fond"><img src="/accueil/img/qui.webp" alt="" loading="lazy"></div><div class="portrait"><img src="/accueil/img/ilyas.webp" alt="Ilyas, coach sport-santé" loading="lazy"></div></div>
     <div class="qui-txt">
       <p class="chapeau">Qui vient chez vous</p>
       <h2 class="titre" id="qv-t">Ilyas, coach sport-santé</h2>
@@ -633,7 +772,6 @@ html.nuit .menu-p::before{background:#141217}
       </ul>
       <a class="lien-or" href="/a-propos/">Lire mon histoire<span aria-hidden="true"> →</span></a>
     </div>
-  </div>
   <div class="pasbon">
     <span class="coin hg"></span><span class="coin hd"></span><span class="coin bg"></span><span class="coin bd"></span>
     <h3>Je ne suis pas le bon coach pour vous si…</h3>
@@ -645,13 +783,16 @@ html.nuit .menu-p::before{background:#141217}
       </ul>
     <p class="pasbon-fin">Si vous êtes prêt à vous investir, à me dire franchement quand ça ne va pas, et à venir même les jours sans motivation, on va très bien travailler ensemble.</p>
   </div>
+    </div>
+  </div>
 </section>
 
 <!-- FORMULES -->
 <section class="formules" id="formules" aria-labelledby="fo-t">
   <div class="scene scene-arc fondu-bas fondu-haut">
-    <img class="fond" src="/accueil/img/formules.webp" alt="" loading="lazy">
+    <div class="t-f t-fond"><img src="/accueil/img/formules.webp" alt="" loading="lazy"></div>
     <div class="voile"></div>
+    <div class="t-f t-dev">
     <a class="astre a1" href="#c-aube"><img src="/accueil/img/m_aube.webp" alt="Aube"></a>
     <a class="astre a2" href="#c-eclat"><img src="/accueil/img/m_eclat.webp" alt="Éclat"></a>
     <a class="astre a3" href="#c-zenith"><img src="/accueil/img/m_zenith.webp" alt="Zénith"></a>
@@ -660,7 +801,7 @@ html.nuit .menu-p::before{background:#141217}
       <h2 class="titre" id="fo-t">Les formules</h2>
       <p>Appuyez sur une formule pour voir son détail.</p>
     </div>
-  </div>
+    </div>
   <div class="cartes">
     <article class="carte" id="c-aube">
       <p class="ok">Pour commencer</p><h3>Aube</h3><p class="d">1<sup>re</sup> séance</p>
@@ -697,8 +838,9 @@ html.nuit .menu-p::before{background:#141217}
       <details><summary>Le détail</summary><ul><li>Une séance d’une heure pour deux personnes d’un <strong>même foyer fiscal</strong> (couple marié ou pacsé, parent et enfant à charge…)</li><li><strong>98€ la séance pour deux</strong>, soit 49€ après crédit d’impôt*</li></ul></details>
     </article>
   </div>
-  <div class="f-bas">
     <p class="etoile">* Crédit d’impôt de 50&nbsp;% des services à la personne, sous conditions.</p>
+  </div>
+  <div class="f-bas page-seule">
     <p class="sap"><span><b>Organisme de services à la personne déclaré</b> · n° SAP 133247395</span></p>
     <aside class="avance" aria-labelledby="ai-t">
       <span class="coin hg"></span><span class="coin hd"></span><span class="coin bg"></span><span class="coin bd"></span>
