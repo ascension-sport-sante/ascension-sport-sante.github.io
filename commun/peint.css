@@ -392,4 +392,8 @@ html.peint .col:has(> details.maki) + .col > details.maki:first-child{border-top
 html.peint .rouleau::before,html.peint .rouleau::after{display:none!important}
 html.peint #p-tarifs .lunes-g{align-items:stretch!important}
 html.peint #p-tarifs .lunes-g .lune-c.offre .lune-tag{margin-bottom:auto!important}
+/* titres : la plume des petites lignes dorées est équilibrée à droite (les mots tombent dans l’axe du titre) ; les petites lignes qui répètent le titre sont masquées ; « Tarifs » à la taille des autres titres de page */
+html.peint .peint-s .eyebrow::after{content:"";display:inline-block;width:22px;margin-left:.45em}
+html.peint .peint-s .eyebrow.redite{display:none!important}
+html.peint body #p-tarifs section#tarifs h2[aria-level="1"]{font-size:2.79rem!important;line-height:1.1!important}
 }
