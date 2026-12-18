@@ -4,69 +4,69 @@
    le texte reste net (il est recalculé à la taille finale), le tableau n'est jamais étiré hors de ses proportions.
    Taille : la scène tient dans la hauteur de l'écran, sans dépasser la largeur réelle du tableau, sauf si le texte
    deviendrait trop petit (plancher --an-zm). Facteurs --A, --B…, --C… posés sur <html> par le script de tête. */
-html.ant .r169{--an-r:.5628;--an-B:var(--an-B169,1);--an-C:var(--an-C169,1)}
-html.ant .r32{--an-r:.66667;--an-B:var(--an-B32,1);--an-C:var(--an-C32,1)}
-html.ant .r11{--an-r:1;--an-B:var(--an-B11,1);--an-C:var(--an-C11,1)}
-html.ant .r65{--an-r:.83333;--an-B:var(--an-B65,1);--an-C:var(--an-C65,1)}
-html.ant .r23{--an-r:1.5;--an-B:var(--an-B23,1);--an-C:var(--an-C23,1)}
-html.ant .ant-s{
+html.ant:is(#_a #_b,html) .r169{--an-r:.5628;--an-B:var(--an-B169,1);--an-C:var(--an-C169,1)}
+html.ant:is(#_a #_b,html) .r32{--an-r:.66667;--an-B:var(--an-B32,1);--an-C:var(--an-C32,1)}
+html.ant:is(#_a #_b,html) .r11{--an-r:1;--an-B:var(--an-B11,1);--an-C:var(--an-C11,1)}
+html.ant:is(#_a #_b,html) .r65{--an-r:.83333;--an-B:var(--an-B65,1);--an-C:var(--an-C65,1)}
+html.ant:is(#_a #_b,html) .r23{--an-r:1.5;--an-B:var(--an-B23,1);--an-C:var(--an-C23,1)}
+html.ant:is(#_a #_b,html) .ant-s{
   --an-z:max(min(calc(var(--an-A,1) * var(--an-s)),var(--an-zm)),min(calc(var(--an-B) * var(--an-s)),calc(var(--an-C) * var(--an-s))));
   zoom:var(--an-z);position:relative;isolation:isolate;box-sizing:border-box;
   width:calc(1440px / var(--an-s))!important;max-width:none!important;
   height:calc(var(--an-h) - var(--an-pre,0px))!important;min-height:0!important;max-height:none!important;
   margin:0 auto!important;background:none!important;overflow:visible!important;
 }
-html.ant .ant-s.ant-c{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important}
+html.ant:is(#_a #_b,html) .ant-s.ant-c{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important}
 /* le tableau, et de chaque côté sa propre couleur floutée quand l'écran est plus large que lui */
-html.ant .ant-s::before,html.ant .ant-s::after{content:""!important;display:block!important;position:absolute!important;top:calc(-1 * var(--an-pre,0px))!important;bottom:0!important;pointer-events:none;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;opacity:1!important;animation:none!important;transform:none!important}
-html.ant .ant-s::before{z-index:-2!important;left:50%!important;right:auto!important;width:calc(1440px * var(--an-A,1) / var(--an-z))!important;height:auto!important;translate:-50% 0;background:var(--an-fj,#e9dcc6) center/100% 100% no-repeat!important}
-html.ant .ant-s::after{z-index:-1!important;left:0!important;right:0!important;width:auto!important;height:auto!important;background:var(--an-j,none) center/100% 100% no-repeat!important;
+html.ant:is(#_a #_b,html) .ant-s::before,html.ant:is(#_a #_b,html) .ant-s::after{content:""!important;display:block!important;position:absolute!important;top:calc(-1 * var(--an-pre,0px))!important;bottom:0!important;pointer-events:none;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;opacity:1!important;animation:none!important;transform:none!important}
+html.ant:is(#_a #_b,html) .ant-s::before{z-index:-2!important;left:50%!important;right:auto!important;width:calc(1440px * var(--an-A,1) / var(--an-z))!important;height:auto!important;translate:-50% 0;background:var(--an-fj,#e9dcc6) center/100% 100% no-repeat!important}
+html.ant:is(#_a #_b,html) .ant-s::after{z-index:-1!important;left:0!important;right:0!important;width:auto!important;height:auto!important;background:var(--an-j,none) center/100% 100% no-repeat!important;
   -webkit-mask:linear-gradient(90deg,transparent,#000 1.6%,#000 98.4%,transparent);mask:linear-gradient(90deg,transparent,#000 1.6%,#000 98.4%,transparent)}
-html.ant:not(.peint-jour) .ant-s::before{background-image:var(--an-fn,none)!important;background-color:#1b2a44!important}
-html.ant:not(.peint-jour) .ant-s::after{background-image:var(--an-n,none)!important}
+html.ant:is(#_a #_b,html):not(.peint-jour) .ant-s::before{background-image:var(--an-fn,none)!important;background-color:#1b2a44!important}
+html.ant:is(#_a #_b,html):not(.peint-jour) .ant-s::after{background-image:var(--an-n,none)!important}
 
 /* écriture posée sur la pierre : encre brune le jour, crème la nuit */
-html.ant .ant-s{--ink:#2a1c0f;--ink-t:#1c130a;--ink-or:#83591a;--halo:0 0 1px rgba(255,250,240,.9),0 0 7px rgba(255,247,232,.75);color:var(--ink)}
-html.ant:not(.peint-jour) .ant-s{--ink:#f2e8d4;--ink-t:#fdf6e6;--ink-or:#e9c57d;--halo:0 1px 2px rgba(6,12,28,.85),0 0 9px rgba(6,12,28,.6)}
-html.ant .ant-s :is(p,li,dd,dt,span,small,blockquote,figcaption,label,summary,div){color:inherit}
-html.ant .ant-s :is(h1,h2,h3,h4){color:var(--ink-t)!important}
-html.ant .ant-s :is(.eyebrow,.eyebrow *){color:var(--ink-or)!important}
-html.ant .ant-s :is(h1,h2,h3,h4,p,li,dd,dt,summary,blockquote,figcaption,label,small,.eyebrow,span,b,strong,em,a:not(.btn)){text-shadow:var(--halo)!important}
-html.ant .ant-s :is(.btn,.btn *){text-shadow:none!important}
-html.ant .ant-s a:not(.btn){color:var(--ink-or)}
+html.ant:is(#_a #_b,html) .ant-s{--ink:#2a1c0f;--ink-t:#1c130a;--ink-or:#6b4511;--halo:0 0 1px rgba(255,250,240,.9),0 0 7px rgba(255,247,232,.75);color:var(--ink)}
+html.ant:is(#_a #_b,html):not(.peint-jour) .ant-s{--ink:#f2e8d4;--ink-t:#fdf6e6;--ink-or:#e9c57d;--halo:0 1px 2px rgba(6,12,28,.85),0 0 9px rgba(6,12,28,.6)}
+html.ant:is(#_a #_b,html) .ant-s :is(p,li,dd,dt,span,small,blockquote,figcaption,label,summary,div){color:inherit}
+html.ant:is(#_a #_b,html) .ant-s :is(h1,h2,h3,h4){color:var(--ink-t)!important}
+html.ant:is(#_a #_b,html) .ant-s :is(.eyebrow,.eyebrow *){color:var(--ink-or)!important}
+html.ant:is(#_a #_b,html) .ant-s :is(h1,h2,h3,h4,p,li,dd,dt,summary,blockquote,figcaption,label,small,.eyebrow,span,b,strong,em,a:not(.btn)){text-shadow:var(--halo)!important}
+html.ant:is(#_a #_b,html) .ant-s :is(.btn,.btn *){text-shadow:none!important}
+html.ant:is(#_a #_b,html) .ant-s a:not(.btn){color:var(--ink-or)}
 
 /* mots mis en valeur : encre dorée foncée le jour, or clair la nuit (jamais blanc sur crème) */
-html.ant .ant-s :is(b,strong,mark,.hl,.or,.accent){color:var(--ink-or)!important;background:none!important}
+html.ant:is(#_a #_b,html) .ant-s :is(b,strong,mark,.hl,.or,.accent){color:var(--ink-or)!important;background:none!important}
 /* titre posé sur une plaque foncée (bronze, émail bleu, bois) : lettres d'or clair */
-html.ant .ant-s :is(h1,h2,h3).an-sombre{color:#f7e6bd!important;text-shadow:0 1px 1px rgba(25,12,0,.95),0 0 10px rgba(25,12,0,.55)!important}
+html.ant:is(#_a #_b,html) .ant-s :is(h1,h2,h3).an-sombre{color:#f7e6bd!important;text-shadow:0 1px 1px rgba(25,12,0,.95),0 0 10px rgba(25,12,0,.55)!important}
 /* médaillon du haut de page : grand médaillon peint qui remplit la niche */
-html.ant .ant-s .moonbox{aspect-ratio:1;height:auto!important}
-html.ant .ant-s .moonbox .moon{background:none!important;border:0!important;box-shadow:none!important;filter:none!important;width:100%!important;height:100%!important;inset:0!important;animation:none!important}
-html.ant .ant-s .moonbox .moon>:not(.tag,.moonc),html.ant .ant-s .moonbox .moon::before,html.ant .ant-s .moonbox .moon::after,html.ant .ant-s .moonbox::before,html.ant .ant-s .moonbox::after,html.ant .ant-s .bes-lune .halo{display:none!important}
+html.ant:is(#_a #_b,html) .ant-s .moonbox{aspect-ratio:1;height:auto!important}
+html.ant:is(#_a #_b,html) .ant-s .moonbox .moon{background:none!important;border:0!important;box-shadow:none!important;filter:none!important;width:100%!important;height:100%!important;inset:0!important;animation:none!important}
+html.ant:is(#_a #_b,html) .ant-s .moonbox .moon>:not(.tag,.moonc),html.ant:is(#_a #_b,html) .ant-s .moonbox .moon::before,html.ant:is(#_a #_b,html) .ant-s .moonbox .moon::after,html.ant:is(#_a #_b,html) .ant-s .moonbox::before,html.ant:is(#_a #_b,html) .ant-s .moonbox::after,html.ant:is(#_a #_b,html) .ant-s .bes-lune .halo{display:none!important}
 /* animation du parcours (« gif ») dans le cercle peint */
-html.ant .ant-s .moonbox .moon>.tag.vgt{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:50%!important;overflow:hidden!important;filter:none!important;transform:none!important}
-html.ant .ant-s .moonbox .moon>.tag.vgt svg,html.ant :where(.ant-s .bes-lune) svg.vg{display:block!important;width:100%!important;height:100%!important;background:none!important}
+html.ant:is(#_a #_b,html) .ant-s .moonbox .moon>.tag.vgt{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:50%!important;overflow:hidden!important;filter:none!important;transform:none!important}
+html.ant:is(#_a #_b,html) .ant-s .moonbox .moon>.tag.vgt svg,html.ant:is(#_a #_b,html) :where(.ant-s .bes-lune) svg.vg{display:block!important;width:100%!important;height:100%!important;background:none!important}
 /* questions : la réponse s'ouvre par-dessus, sans pousser les autres plaques */
-html.ant .ant-s details.acc-i{position:relative}
-html.ant .ant-s details.acc-i[open]{z-index:8}
-html.ant .ant-s details.acc-i>:not(summary){position:absolute!important;left:-2%;right:-2%;top:calc(100% + 4px);margin:0!important;padding:18px 24px!important;border-radius:6px;background:#f6ecd8!important;color:#2a1c0f!important;box-shadow:0 14px 34px rgba(50,30,10,.38),0 0 0 1px rgba(131,89,26,.35)!important;text-shadow:none!important}
-html.ant .ant-s details.acc-i>:not(summary) *{text-shadow:none!important}
-html.ant:not(.peint-jour) .ant-s details.acc-i>:not(summary){background:#1f2c47!important;color:#f2e8d4!important;box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(233,197,125,.35)!important}
-html.ant .ant-s a:not(.btn):not(.sm-cta){color:var(--ink-or)!important}
-html.ant .ant-s{--pj-corps:var(--ink);--pj-doux:var(--ink);--pj-fort:var(--ink-t);--pj-titre:var(--ink-t);--pj-or:var(--ink-or);--pn-corps:var(--ink);--pn-fort:var(--ink-t);--pn-or:var(--ink-or);--pn-titre:var(--ink-t)}
-html.ant .ant-s :is(h1,h2,h3) em{color:var(--ink-or)!important}
+html.ant:is(#_a #_b,html) .ant-s details.acc-i{position:relative}
+html.ant:is(#_a #_b,html) .ant-s details.acc-i[open]{z-index:8}
+html.ant:is(#_a #_b,html) .ant-s details.acc-i>:not(summary){position:absolute!important;left:-2%;right:-2%;top:calc(100% + 4px);margin:0!important;padding:18px 24px!important;border-radius:6px;background:#f6ecd8!important;color:#2a1c0f!important;box-shadow:0 14px 34px rgba(50,30,10,.38),0 0 0 1px rgba(131,89,26,.35)!important;text-shadow:none!important}
+html.ant:is(#_a #_b,html) .ant-s details.acc-i>:not(summary) *{text-shadow:none!important}
+html.ant:is(#_a #_b,html):not(.peint-jour) .ant-s details.acc-i>:not(summary){background:#1f2c47!important;color:#f2e8d4!important;box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(233,197,125,.35)!important}
+html.ant:is(#_a #_b,html) .ant-s a:not(.btn):not(.sm-cta){color:var(--ink-or)!important}
+html.ant:is(#_a #_b,html) .ant-s{--pj-corps:var(--ink);--pj-doux:var(--ink);--pj-fort:var(--ink-t);--pj-titre:var(--ink-t);--pj-or:var(--ink-or);--pn-corps:var(--ink);--pn-fort:var(--ink-t);--pn-or:var(--ink-or);--pn-titre:var(--ink-t)}
+html.ant:is(#_a #_b,html) .ant-s :is(h1,h2,h3) em{color:var(--ink-or)!important}
 /* « Qui suis-je ? » : l'animation d'Ilyas (canvas) dans l'anneau peint */
-html.ant .ant-s .moonbox .moon>.moonc{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:50%!important}
+html.ant:is(#_a #_b,html) .ant-s .moonbox .moon>.moonc{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:50%!important}
 /* « Qui suis-je ? » : la photo remplit le cadre peint (sans le disque de l'ancienne page) */
-html.ant .ant-s .ap-portrait.ap-hors-cadre{overflow:hidden!important}
-html.ant .ant-s .ap-portrait.ap-hors-cadre::before{display:none!important}
-html.ant .ant-s .ap-portrait .ph-img{-webkit-mask:none!important;mask:none!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:50% 100%!important;filter:drop-shadow(0 6px 10px rgba(40,25,10,.25))}
+html.ant:is(#_a #_b,html) .ant-s .ap-portrait.ap-hors-cadre{overflow:hidden!important}
+html.ant:is(#_a #_b,html) .ant-s .ap-portrait.ap-hors-cadre::before{display:none!important}
+html.ant:is(#_a #_b,html) .ant-s .ap-portrait .ph-img{-webkit-mask:none!important;mask:none!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:50% 100%!important;filter:drop-shadow(0 6px 10px rgba(40,25,10,.25))}
 /* fil d'Ariane lisible sur le mur peint */
-html.ant .ant-s nav.fil,html.ant .ant-s nav.fil>*{color:var(--ink)!important;opacity:1!important}
-html.ant .ant-s nav.fil a{color:var(--ink-or)!important}
-html.ant .ant-s nav.fil [aria-current]{color:var(--ink-t)!important;font-weight:600!important}
-html.ant .ant-s .moonbox .moon>.moonc{clip-path:circle(33.8% at 50% 50%)}
+html.ant:is(#_a #_b,html) .ant-s nav.fil,html.ant:is(#_a #_b,html) .ant-s nav.fil>*{color:var(--ink)!important;opacity:1!important}
+html.ant:is(#_a #_b,html) .ant-s nav.fil a{color:var(--ink-or)!important}
+html.ant:is(#_a #_b,html) .ant-s nav.fil [aria-current]{color:var(--ink-t)!important;font-weight:600!important}
+html.ant:is(#_a #_b,html) .ant-s .moonbox .moon>.moonc{clip-path:circle(33.8% at 50% 50%)}
 /* les animations (« gifs ») des cercles peints : annule le masquage hérité de peint.css */
-html.ant .ant-s .moonbox .moon>.tag.vgt svg.vg>*,html.ant .ant-s .bes-lune svg.vg>*{display:inline!important}
-html.ant .ant-s .bes-lune svg.vg{clip-path:circle(50% at 50% 50%)}
-html.ant .ant-s .moonbox .moon>.tag.vgt{display:none!important}
+html.ant:is(#_a #_b,html) .ant-s .moonbox .moon>.tag.vgt svg.vg>*,html.ant:is(#_a #_b,html) .ant-s .bes-lune svg.vg>*{display:inline!important}
+html.ant:is(#_a #_b,html) .ant-s .bes-lune svg.vg{clip-path:circle(50% at 50% 50%)}
+html.ant:is(#_a #_b,html) .ant-s .moonbox .moon>.tag.vgt{display:none!important}
