@@ -6,6 +6,7 @@
 (function(){var R=document.documentElement,L=location;
 try{if(!matchMedia("(min-width:1200px)").matches){L.replace("/"+L.search+L.hash);return}}catch(e){}
 try{if(sessionStorage.getItem("ascension-theme")==="nuit")R.classList.add("nuit")}catch(e){}
+R.classList.add("peint");try{var P=document.createElement("link");P.rel="preload";P.as="image";P.fetchPriority="high";P.href="/accueil/img/tab/hero-"+(R.classList.contains("nuit")?"nuit":"jour")+".webp";document.head.appendChild(P)}catch(e){}
 try{if(localStorage.getItem("ascension-confort")==="1")R.classList.add("confort")}catch(e){}
 try{if(L.pathname!=="/")history.replaceState(history.state,"","/"+L.search+L.hash)}catch(e){}})();
 </script>
@@ -27,9 +28,8 @@ try{if(L.pathname!=="/")history.replaceState(history.state,"","/"+L.search+L.has
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="preload" href="/accueil/img/hero.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/accueil/polices/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/accueil/polices/SourceSans3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/accueil/polices/AtkinsonHyperlegibleNext-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/accueil/polices/Cinzel-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Cinzel';font-style:normal;font-weight:500 700;font-display:swap;src:url(/accueil/polices/Cinzel-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -671,6 +671,7 @@ html.nuit .scene-parcours .t-dev .g1{color:#0F6653} html.nuit .scene-parcours .t
 html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .805))}
 @media (max-height:700px){html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 360px) / .805))}}
 </style>
+<link rel="stylesheet" href="/accueil/jn.css?v=20261218a">
 </head>
 <body>
 
@@ -705,8 +706,8 @@ html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .
 <main id="accueil">
 
 <!-- HAUT -->
-<section class="scene haut fondu-bas" aria-label="Accueil">
-  <img class="fond" src="/accueil/img/hero.webp" alt="" fetchpriority="high">
+<section class="scene haut fondu-bas peint-s" aria-label="Accueil">
+  <img class="fond tj" src="/accueil/img/tab/hero-jour.webp" alt="" width="1672" height="941" fetchpriority="high"><img class="fond tn" src="/accueil/img/tab/hero-nuit.webp" alt="" width="1672" height="941" loading="lazy">
   <div class="voile"></div>
   <div class="haut-txt">
     <h1 class="inscription"><span class="i1">Coach sport-santé</span> <span class="i2">à domicile · Paris et proche banlieue</span></h1>
@@ -726,8 +727,8 @@ html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .
 
 <!-- BILAN -->
 <section class="bilan" id="bilan-accueil" aria-labelledby="bh-t">
-  <div class="scene scene-bilan fondu-bas">
-    <div class="toile toile-fond"><img src="/accueil/img/bilan.webp" alt="" loading="lazy"></div>
+  <div class="scene scene-bilan fondu-bas peint-s">
+    <div class="toile toile-fond"><img class="tj" src="/accueil/img/tab/bilan-jour.webp" alt="" width="1536" height="1024" loading="lazy"><img class="tn" src="/accueil/img/tab/bilan-nuit.webp" alt="" width="1536" height="1024" loading="lazy"></div>
     <div class="voile"></div>
     <div class="bilan-tete">
       <p class="chapeau">Votre bilan</p>
@@ -739,7 +740,7 @@ html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .
       <button class="etape e2" type="button" data-bilan="odette" data-etape="1" aria-label="Voir le bilan d’Odette : à 6 semaines"><b>À 6 semaines</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Voir le bilan</small></button>
       <button class="etape e3" type="button" data-bilan="odette" data-etape="2" aria-label="Voir le bilan d’Odette : à la fin"><b>À la fin</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Voir le bilan</small></button>
     </div>
-    <div class="bilan-bas">
+    <div class="bilan-bas sans-nuage">
       <div class="bilan-bas-haut">
         <div class="onglets" role="tablist" aria-label="Choisir un parcours">
           <button class="onglet" role="tab" type="button" aria-selected="true" aria-controls="p-eveil" data-ex="odette" data-de="d’Odette"><img src="/accueil/img/m_eveil.webp" alt="" width="46" height="46"><b>Éveil</b></button>
@@ -776,8 +777,8 @@ html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .
 
 <!-- PARCOURS -->
 <section class="parcours" id="prestations" aria-labelledby="pc-t">
-  <div class="scene scene-parcours fondu-bas">
-    <div class="t-p t-fond"><img src="/accueil/img/parcours.webp" alt="" loading="lazy"></div>
+  <div class="scene scene-parcours fondu-bas peint-s">
+    <div class="t-p t-fond"><img class="tj" src="/accueil/img/tab/parcours-jour.webp" alt="" width="1672" height="941" loading="lazy"><img class="tn" src="/accueil/img/tab/parcours-nuit.webp" alt="" width="1672" height="941" loading="lazy"></div>
     <div class="voile"></div>
     <div class="parcours-tete">
       <p class="chapeau">Parcours</p>
@@ -788,18 +789,18 @@ html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .
     <span class="slot s2"><img src="/accueil/img/m_elan.webp" alt=""></span>
     <span class="slot s3"><img src="/accueil/img/m_envol.webp" alt=""></span>
     <span class="slot s4"><img src="/accueil/img/m_plume.webp" alt=""></span>
-    <span class="grave g1" aria-hidden="true">Éveil</span>
-    <span class="grave g2" aria-hidden="true">Élan</span>
-    <span class="grave g3" aria-hidden="true">Envol</span>
-    <span class="grave g4" aria-hidden="true">Plume</span>
-  <div class="cols">
+    <span class="grave g1 sans-nuage" aria-hidden="true">Éveil</span>
+    <span class="grave g2 sans-nuage" aria-hidden="true">Élan</span>
+    <span class="grave g3 sans-nuage" aria-hidden="true">Envol</span>
+    <span class="grave g4 sans-nuage" aria-hidden="true">Plume</span>
+  <div class="cols sans-nuage">
     <a class="col" href="/activite-physique-adaptee-domicile/"><h3 class="vh">Éveil</h3><p class="tag">Repartir de loin</p><p class="txt">Douleurs, maladie, handicap&nbsp;: on réveille le corps, à votre rythme.</p><span class="dec dec-eveil">Découvrir</span></a>
     <a class="col" href="/remise-en-forme-domicile/"><h3 class="vh">Élan</h3><p class="tag">Retrouver la forme</p><p class="txt">Énergie, force, endurance&nbsp;: on s’y remet, et ça tient.</p><span class="dec dec-elan">Découvrir</span></a>
     <a class="col" href="/preparation-physique-domicile/"><h3 class="vh">Envol</h3><p class="tag">Se dépasser</p><p class="txt">Vous entraîner plus intensément et viser plus haut.</p><span class="dec dec-envol">Découvrir</span></a>
     <a class="col" href="/coach-sportif-enfants/"><h3 class="vh">Plume</h3><p class="tag">Enfants et ados</p><p class="txt">Bouger en s’amusant, prendre confiance, progresser.</p><span class="dec dec-plume">Découvrir</span></a>
   </div>
     </div>
-  <p class="quiz-ouvre"><button class="btn-trait" type="button" aria-expanded="false" aria-controls="trouver">Vous hésitez ? Deux questions pour trouver votre parcours</button></p>
+  <p class="quiz-ouvre sans-nuage"><button class="btn-trait" type="button" aria-expanded="false" aria-controls="trouver">Vous hésitez ? Deux questions pour trouver votre parcours</button></p>
   </div>
   <div class="quiz" id="trouver" hidden>
     <h3 id="quiz-t">Trouver mon parcours</h3>
@@ -815,10 +816,10 @@ html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .
 
 <!-- QUI VIENT CHEZ VOUS -->
 <section class="qui" id="apropos" aria-labelledby="qv-t">
-  <div class="scene scene-qui fondu-bas fondu-haut">
+  <div class="scene scene-qui fondu-bas fondu-haut peint-s">
     <div class="voile"></div>
     <div class="qui-grille">
-    <div class="qui-photo"><div class="t-q t-fond"><img src="/accueil/img/qui.webp" alt="" loading="lazy"></div><div class="portrait"><img src="/accueil/img/ilyas.webp" alt="Ilyas, coach sport-santé" loading="lazy"></div></div>
+    <div class="qui-photo"><div class="t-q t-fond"><img class="tj" src="/accueil/img/tab/qui-jour.webp" alt="" width="1672" height="941" loading="lazy"><img class="tn" src="/accueil/img/tab/qui-nuit.webp" alt="" width="1672" height="941" loading="lazy"></div><div class="portrait"><img src="/accueil/img/ilyas.webp" alt="Ilyas, coach sport-santé" loading="lazy"></div></div>
     <div class="qui-txt">
       <p class="chapeau">Qui vient chez vous</p>
       <h2 class="titre" id="qv-t">Ilyas, coach sport-santé</h2>
@@ -830,7 +831,7 @@ html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .
       </ul>
       <a class="lien-or" href="/a-propos/">Lire mon histoire<span aria-hidden="true"> →</span></a>
     </div>
-  <div class="pasbon">
+  <div class="pasbon sans-nuage">
     <span class="coin hg"></span><span class="coin hd"></span><span class="coin bg"></span><span class="coin bd"></span>
     <h3>Je ne suis pas le bon coach pour vous si…</h3>
       <ul>
@@ -847,8 +848,8 @@ html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .
 
 <!-- FORMULES -->
 <section class="formules" id="formules" aria-labelledby="fo-t">
-  <div class="scene scene-arc fondu-bas fondu-haut">
-    <div class="t-f t-fond"><img src="/accueil/img/formules.webp" alt="" loading="lazy"></div>
+  <div class="scene scene-arc fondu-bas fondu-haut peint-s">
+    <div class="t-f t-fond"><img class="tj" src="/accueil/img/tab/formules-jour.webp" alt="" width="1672" height="941" loading="lazy"><img class="tn" src="/accueil/img/tab/formules-nuit.webp" alt="" width="1672" height="941" loading="lazy"></div>
     <div class="voile"></div>
     <div class="t-f t-dev">
     <a class="astre a1" href="#c-aube"><img src="/accueil/img/m_aube.webp" alt="Aube"></a>
@@ -860,7 +861,7 @@ html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .
       <p>Appuyez sur une formule pour voir son détail.</p>
     </div>
     </div>
-  <div class="cartes">
+  <div class="cartes sans-nuage">
     <article class="carte" id="c-aube">
       <p class="ok">Pour commencer</p><h3>Aube</h3><p class="d">1<sup>re</sup> séance</p>
       <p class="tag"><em>Le jour se lève sur votre corps.</em></p>
@@ -896,7 +897,7 @@ html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .
       <details><summary>Le détail</summary><ul><li>Une séance d’une heure pour deux personnes d’un <strong>même foyer fiscal</strong> (couple marié ou pacsé, parent et enfant à charge…)</li><li><strong>98€ la séance pour deux</strong>, soit 49€ après crédit d’impôt*</li></ul></details>
     </article>
   </div>
-    <p class="etoile">* Crédit d’impôt de 50&nbsp;% des services à la personne, sous conditions.</p>
+    <p class="etoile sans-nuage">* Crédit d’impôt de 50&nbsp;% des services à la personne, sous conditions.</p>
     <dialog class="det-f" aria-labelledby="df-t"><div class="df-in"><button class="df-x" type="button" aria-label="Fermer le détail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><p class="df-k"></p><h3 id="df-t"></h3><p class="df-d"></p><p class="df-p"></p><ul></ul><div class="df-b"></div></div></dialog>
   </div>
   <div class="f-bas page-seule">
@@ -926,8 +927,8 @@ html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .
 </section>
 
 <!-- ON EN PARLE -->
-<section class="scene contact fondu-haut fondu-bas" id="on-en-parle" aria-labelledby="fp-t">
-  <img class="fond" src="/accueil/img/contact.webp" alt="" loading="lazy">
+<section class="scene contact fondu-haut fondu-bas peint-s" id="on-en-parle" aria-labelledby="fp-t">
+  <img class="fond tj" src="/accueil/img/tab/contact-jour.webp" alt="" width="1672" height="941" loading="lazy"><img class="fond tn" src="/accueil/img/tab/contact-nuit.webp" alt="" width="1672" height="941" loading="lazy">
   <div class="voile"></div>
   <div class="contact-txt" id="contact">
     <h2 class="titre" id="fp-t">On en parle ?</h2>
@@ -1034,5 +1035,6 @@ if(mq.addEventListener)mq.addEventListener('change',chk);else mq.addListener(chk
 })();
 </script>
 <script src="/accueil/bilans.js?v=20261217a" defer></script>
+
 </body>
 </html>

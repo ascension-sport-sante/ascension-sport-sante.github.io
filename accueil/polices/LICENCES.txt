@@ -14,3 +14,8 @@ Source Sans 3 ExtraLight
   © 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’
   
   http://scripts.sil.org/OFL
+
+Atkinson Hyperlegible Next
+  Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next)
+  
+  https://openfontlicense.org

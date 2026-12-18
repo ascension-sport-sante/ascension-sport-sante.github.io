@@ -11,10 +11,14 @@
 @font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 700;font-display:swap;src:url(/accueil/polices/SourceSans3-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 700;font-display:swap;src:url(/accueil/polices/SourceSans3-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Source Sans 3';font-style:italic;font-weight:400 700;font-display:swap;src:url(/accueil/polices/SourceSans3-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* police du texte : Atkinson Hyperlegible Next (licence SIL OFL 1.1, voir /accueil/polices/LICENCES.txt), faite pour être lue sans effort */
+@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:200 800;font-display:swap;src:url(/accueil/polices/AtkinsonHyperlegibleNext-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:200 800;font-display:swap;src:url(/accueil/polices/AtkinsonHyperlegibleNext-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible Next';font-style:italic;font-weight:200 800;font-display:swap;src:url(/accueil/polices/AtkinsonHyperlegibleNext-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 @media (min-width:1200px){
 html.peint{--night:#120C07;--navy:#1A130C;--indigo:#241A12;--card:rgba(27,20,13,.82);--silver:#EFE3C8;--mist:#DCCBA9;--gold:#D2A95E;--gold-soft:rgba(210,169,94,.16);--line:rgba(237,205,138,.18);--surface:rgba(27,20,13,.86);--surface-2:#241A12;--text:#EFE3C8;--text-2:#E6D6B8;--strong:#FFF6E4;--line-2:rgba(237,205,138,.34);--gold-hover:#EDCD8A;--on-gold:#1A1209;--cl-bord:rgba(210,169,94,.62);--cl-fond:rgba(22,15,9,.5);--cl-survol:rgba(210,169,94,.16);
-  --f-display:'Cormorant Garamond',Georgia,'Times New Roman',serif;--f-body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  --f-display:'Cormorant Garamond',Georgia,'Times New Roman',serif;--f-body:'Atkinson Hyperlegible Next','Source Sans 3','Segoe UI',system-ui,sans-serif;
   --parchemin:#F4EAD5;--or:#D2A95E;--or-clair:#EDCD8A;--bronze:#A27A44;--bronze-fonce:#76531F;--cire:#8F2B1F;--p-encre:#2B1E14;--p-encre-2:#5B4532;--marbre:#F2EBDF;
   --p-fond:#120C07;--p-nuage:rgba(12,8,5,.6);--p-ombre:0 1px 3px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.55);
   --papier:url(/accueil/img/papier.webp) 0 0/320px repeat,linear-gradient(170deg,#F6F0E5 0%,#F2EBDF 50%,#E9DFCC 100%);
@@ -212,19 +216,15 @@ html.peint .bes-hero:has(use[href^="#vg-bambou"]) .bes-lune svg.vg{--med:url(/fo
 html.peint .bes-hero:has(use[href^="#vg-aube"]) .bes-lune svg.vg{--med:url(/fond/med/g/olivier.webp)}
 html.peint .bes-hero .bes-lune svg.vg:has(use[href^="#vg-fude"]){--med:url(/fond/med/g/suivi.webp)}
 
-/* parcours et « Qui suis-je ? » : le grand médaillon = l'emblème du parcours ; le petit = la silhouette dorée sur bronze */
-html.peint .moon[data-moon]::before{content:""!important;display:block!important;position:absolute;inset:0;border-radius:50%;box-shadow:none!important;opacity:1!important;
-  background:var(--emb) center/contain no-repeat!important;filter:drop-shadow(0 22px 30px rgba(0,0,0,.6))}
-html.peint .moon[data-moon]::after{display:none!important}
-html.peint .moon[data-moon] > .halo{display:none!important}
-html.peint .moon[data-moon="2"]{--emb:url(/fond/med/g/eveil.webp);--sil:url(/fond/peint/silor-2.webp)}
-html.peint .moon[data-moon="1"]{--emb:url(/fond/med/g/elan.webp);--sil:url(/fond/peint/silor-1.webp)}
-html.peint .moon[data-moon="8"]{--emb:url(/fond/med/g/envol.webp);--sil:url(/fond/peint/silor-8.webp)}
-html.peint .moon[data-moon="0"]{--emb:url(/fond/med/g/plume.webp);--sil:url(/fond/peint/silor-0.webp)}
-html.peint .moon[data-moon="3"]{--emb:url(/fond/med/g/lampe.webp);--sil:url(/fond/peint/silor-3.webp)}
-html.peint .moon[data-moon] .tag.vgt{border-radius:50%;background:var(--sil) center 58%/auto 60% no-repeat,url(/fond/med/disque.webp) center/contain no-repeat!important;box-shadow:none!important;border:0!important;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+/* parcours et « Qui suis-je ? » : comme l'ancien site, la silhouette animée en grand (dessinée par le script),
+   l'emblème du parcours en petit, posé sur le bord */
+html.peint .moon[data-moon="2"]{--emb:url(/fond/med/g/eveil.webp)}
+html.peint .moon[data-moon="1"]{--emb:url(/fond/med/g/elan.webp)}
+html.peint .moon[data-moon="8"]{--emb:url(/fond/med/g/envol.webp)}
+html.peint .moon[data-moon="0"]{--emb:url(/fond/med/g/plume.webp)}
+html.peint .moon[data-moon="3"]{--emb:url(/fond/med/g/lampe.webp)}
+html.peint .moon[data-moon] .tag.vgt{background:var(--emb,none) center/contain no-repeat!important;box-shadow:none!important;border:0!important;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
 html.peint .moon[data-moon] .tag.vgt svg{display:none}
-html.peint .moon.est-m[data-moon="7"]::before{background:url(/fond/peint/silor-7.webp) center 56%/auto 58% no-repeat,url(/fond/med/disque.webp) center/contain no-repeat!important}
 /* Tarifs : les quatre médaillons des formules */
 html.peint .lune-c .m-med{background:var(--med) center/contain no-repeat;box-shadow:none!important;border:0!important;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
 html.peint .lune-c .m-med img{opacity:0}
@@ -239,17 +239,17 @@ html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lu
 html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse)::before,html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse)::after{display:none!important}
 html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) *{text-shadow:none!important}
 html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) :is(h3,p,span,small,em,strong,b){color:var(--p-encre)!important}
-html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) h3{font:600 2.5rem/1 var(--f-display)!important;letter-spacing:0!important;font-variant-numeric:lining-nums}
-html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-nom{font:600 .98rem/1.3 var(--f-body)!important;letter-spacing:0!important;color:var(--p-encre-2)!important;text-transform:none!important}
-html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) :is(.lune-tag,.lune-tag em){font:italic 600 1.22rem/1.3 var(--f-display)!important;color:var(--p-encre-2)!important;text-wrap:balance}
-html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-p b{font:700 3.2rem/1 var(--f-display)!important;font-variant-numeric:lining-nums}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) h3{font:600 2.5rem/1 var(--f-display)!important;font-variant-numeric:lining-nums!important;letter-spacing:0!important;font-variant-numeric:lining-nums!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-nom{font:600 .98rem/1.3 var(--f-body)!important;font-variant-numeric:lining-nums!important;letter-spacing:0!important;color:var(--p-encre-2)!important;text-transform:none!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) :is(.lune-tag,.lune-tag em){font:italic 600 1.22rem/1.3 var(--f-display)!important;font-variant-numeric:lining-nums!important;color:var(--p-encre-2)!important;text-wrap:balance}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-p b{font:700 3.2rem/1 var(--f-display)!important;font-variant-numeric:lining-nums!important}
 html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-p b small{font-size:.55em!important}
-html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-p span{font:600 1rem/1.2 var(--f-body)!important;color:var(--p-encre-2)!important}
-html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-v b{display:inline-block;margin-top:8px;padding:6px 14px!important;border-radius:12px!important;background:rgba(143,43,31,.09)!important;border:1px solid rgba(143,43,31,.32)!important;box-shadow:none!important;text-decoration:none!important;font:600 1.02rem/1.3 var(--f-body)!important;color:#6E1F16!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-p span{font:600 1rem/1.2 var(--f-body)!important;font-variant-numeric:lining-nums!important;color:var(--p-encre-2)!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-v b{display:inline-block;margin-top:8px;padding:6px 14px!important;border-radius:12px!important;background:rgba(143,43,31,.09)!important;border:1px solid rgba(143,43,31,.32)!important;box-shadow:none!important;text-decoration:none!important;font:600 1.02rem/1.3 var(--f-body)!important;font-variant-numeric:lining-nums!important;color:#6E1F16!important}
 html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-v b::before{display:none!important}
 html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-v b sup,html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-v b sup *{color:var(--cire)!important}
 html.peint #p-tarifs .lunes-g .lune-c.offre#lc-trois-lunes{filter:drop-shadow(0 0 26px rgba(237,205,138,.35)) drop-shadow(0 26px 30px rgba(0,0,0,.6))}
-html.peint #p-tarifs .lunes-g .lune-c.offre#lc-trois-lunes .lune-badge{background:linear-gradient(180deg,#B4472F,var(--cire))!important;color:#FCF0DC!important;border:0!important;box-shadow:0 0 0 1px rgba(237,205,138,.7)!important;font:600 .78rem/1 'Cinzel',var(--f-display)!important;letter-spacing:.16em!important;padding:7px 16px 8px!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre#lc-trois-lunes .lune-badge{background:linear-gradient(180deg,#B4472F,var(--cire))!important;color:#FCF0DC!important;border:0!important;box-shadow:0 0 0 1px rgba(237,205,138,.7)!important;font:600 .78rem/1 'Cinzel',var(--f-display)!important;font-variant-numeric:lining-nums!important;letter-spacing:.16em!important;padding:7px 16px 8px!important}
 html.peint #p-tarifs .lunes-g .lune-c .m-med::before,html.peint #p-tarifs .lunes-g .lune-c .m-med::after{display:none!important}
 html.peint #p-tarifs .lunes-g .lune-c:hover{filter:drop-shadow(0 0 18px rgba(237,205,138,.28)) drop-shadow(0 26px 30px rgba(0,0,0,.6))}
 html.peint #p-tarifs .lunes-g .lune-c:focus-visible{outline:2px solid var(--or-clair)!important;outline-offset:4px}
@@ -261,13 +261,13 @@ html.peint #p-tarifs .sap-sceau b{color:#F4EAD5!important}
 html.peint #p-tarifs .ai-boite{background:var(--papier)!important;box-shadow:var(--anneau)!important;border:0!important;border-radius:6px!important;backdrop-filter:none!important;color:var(--p-encre)!important}
 html.peint #p-tarifs .ai-boite *{text-shadow:none!important}
 html.peint #p-tarifs .ai-boite :is(p,li,span,small){color:var(--p-encre-2)!important}
-html.peint #p-tarifs .ai-boite h3{font:600 2.2rem/1.1 var(--f-display)!important;color:var(--p-encre)!important}
-html.peint #p-tarifs .ai-boite .ai-lead{font:italic 600 1.6rem/1.2 var(--f-display)!important;color:var(--cire)!important}
+html.peint #p-tarifs .ai-boite h3{font:600 2.2rem/1.1 var(--f-display)!important;font-variant-numeric:lining-nums!important;color:var(--p-encre)!important}
+html.peint #p-tarifs .ai-boite .ai-lead{font:italic 600 1.6rem/1.2 var(--f-display)!important;font-variant-numeric:lining-nums!important;color:var(--cire)!important}
 html.peint #p-tarifs .ai-boite .ai-ex{background:rgba(255,250,238,.55)!important;border:1px solid rgba(118,83,31,.3)!important;border-radius:8px!important}
 html.peint #p-tarifs .ai-boite .ai-ex-t{color:var(--bronze-fonce)!important;font-family:'Cinzel',var(--f-display)!important;letter-spacing:.12em}
 html.peint #p-tarifs .ai-boite .ai-r{border-color:rgba(118,83,31,.35)!important}
 html.peint #p-tarifs .ai-boite .ai-r span{color:var(--p-encre)!important}
-html.peint #p-tarifs .ai-boite .ai-r b{font:700 2rem/1 var(--f-display)!important;color:var(--p-encre)!important;font-variant-numeric:lining-nums}
+html.peint #p-tarifs .ai-boite .ai-r b{font:700 2rem/1 var(--f-display)!important;font-variant-numeric:lining-nums!important;color:var(--p-encre)!important;font-variant-numeric:lining-nums!important}
 html.peint #p-tarifs .ai-boite .ai-r2 b{color:#3F6F66!important}
 html.peint #p-tarifs .ai-boite .ai-r3 b{font-size:2.8rem!important;color:var(--cire)!important}
 html.peint #p-tarifs .ai-boite summary{color:var(--bronze-fonce)!important}
@@ -322,13 +322,13 @@ html.peint body:has(.fleche-voile.on) .suite-fleche{opacity:0!important;pointer-
 html.peint header.top{background:linear-gradient(to bottom,#0D0906,#100B07)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 /* citations : le sceau rouge en haut à droite, le guillemet de bronze posé sur le bord */
 html.peint .peint-s figure.washi-c{padding-right:104px!important}
-html.peint .peint-s figure.washi-c .sceau{position:absolute!important;right:22px;top:20px;display:grid!important;place-items:center;width:auto!important;min-width:54px;height:auto!important;padding:9px 9px!important;margin:0!important;background:radial-gradient(120% 140% at 30% 20%,#B4472F,#8F2B1F 60%,#6A1D14)!important;color:#FCF0DC!important;border-radius:6px!important;font:700 .7rem/1 var(--f-body)!important;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-5deg);box-shadow:inset 0 0 0 2px rgba(251,239,224,.3),0 4px 10px -2px rgba(0,0,0,.35)!important}
+html.peint .peint-s figure.washi-c .sceau{position:absolute!important;right:22px;top:20px;display:grid!important;place-items:center;width:auto!important;min-width:54px;height:auto!important;padding:9px 9px!important;margin:0!important;background:radial-gradient(120% 140% at 30% 20%,#B4472F,#8F2B1F 60%,#6A1D14)!important;color:#FCF0DC!important;border-radius:6px!important;font:700 .7rem/1 var(--f-body)!important;font-variant-numeric:lining-nums!important;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-5deg);box-shadow:inset 0 0 0 2px rgba(251,239,224,.3),0 4px 10px -2px rgba(0,0,0,.35)!important}
 html.peint .peint-s figure.washi-c .sceau::before,html.peint .peint-s figure.washi-c .sceau::after{display:none!important}
 html.peint .peint-s figure.washi-c::before{left:24px!important;top:-21px!important;width:42px!important;height:42px!important}
 /* « Pour qui ? » : rameaux de laurier à la place des points lumineux */
 html.peint .bes-situ li .enso-p{display:none!important}
 html.peint .bes-situ li::before{content:""!important;flex:none;width:18px!important;height:18px!important;margin:4px 10px 0 0;background:url(/accueil/img/laurier.webp) center/contain no-repeat!important}
-html.peint .bes-hero .bes-promesse{font:italic 600 1.3rem/1.45 var(--f-display)!important;color:#F1E2C2!important;max-width:30em;margin-inline:auto}
+html.peint .bes-hero .bes-promesse{font:italic 600 1.3rem/1.45 var(--f-display)!important;font-variant-numeric:lining-nums!important;color:#F1E2C2!important;max-width:30em;margin-inline:auto}
 /* Méthode : les étiquettes des médaillons, en plaques de bronze */
 html.peint .venn .c-med + b,html.peint .venn b{background:linear-gradient(#3A2817,#24180D)!important;color:#F1D79A!important;box-shadow:inset 0 0 0 1px rgba(210,169,94,.8),0 6px 12px -6px rgba(0,0,0,.7)!important}
 /* Qui suis-je ? : le portrait dans un disque chaud cerclé d'or, les onglets de l'histoire en bronze */
@@ -346,7 +346,7 @@ html.peint .o-chips li :is(span,b){text-shadow:var(--p-ombre)}
 html.peint .o-chips li b{color:#F1D79A!important}
 html.peint .o-chips .oc-i{background:radial-gradient(circle at 35% 30%,#EDCD8A,#C79A4E 60%,#8E672E)!important;color:#2B1E14!important;box-shadow:0 0 0 1px rgba(255,236,190,.5),0 6px 14px -6px rgba(0,0,0,.6)!important}
 /* formulaire : tous les choix au même dessin, liens en rouge cire */
-html.peint body form.r-ici .chip span{background:rgba(255,250,238,.6)!important;background-image:none!important;border-radius:999px!important;font:600 1rem/1.2 var(--f-body)!important;box-shadow:none!important}
+html.peint body form.r-ici .chip span{background:rgba(255,250,238,.6)!important;background-image:none!important;border-radius:999px!important;font:600 1rem/1.2 var(--f-body)!important;font-variant-numeric:lining-nums!important;box-shadow:none!important}
 html.peint body form.r-ici .chip input:checked + span{background:var(--cire)!important;color:#FCF0DC!important;border-color:var(--cire)!important}
 html.peint body form.r-ici :is(p,small,span,div) a:not(.tel-btn){color:var(--cire)!important;text-decoration-color:rgba(143,43,31,.5)!important}
 /* Tarifs : l'astérisque du crédit d'impôt reste après « pour vous » ; le fil d'Ariane sort de dessous l'en-tête */
@@ -354,16 +354,16 @@ html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lu
 html.peint .p-hero.tarif{padding-top:112px!important}
 html.peint body #p-tarifs section#tarifs.p-hero.tarif .fil{top:calc(var(--hd, 60px) + 20px)!important}
 /* parcours (Méthode, pages situation) : titres lisibles, flèche « aller » en anneau d'or centré */
-html.peint .voie-c h3{font:600 1.75rem/1.1 var(--f-display)!important;letter-spacing:0!important}
+html.peint .voie-c h3{font:600 1.75rem/1.1 var(--f-display)!important;font-variant-numeric:lining-nums!important;letter-spacing:0!important}
 html.peint .voie-c{padding-bottom:58px!important}
-html.peint .voie-c .voie-go{left:50%!important;right:auto!important;bottom:8px!important;top:auto!important;width:36px!important;height:36px!important;display:grid!important;place-items:center;border-radius:50%;border:1px solid rgba(237,205,138,.55);color:var(--or-clair)!important;font:400 1.05rem/1 var(--f-body)!important;transform:translateX(-50%)!important;transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .25s ease!important;text-shadow:none!important}
+html.peint .voie-c .voie-go{left:50%!important;right:auto!important;bottom:8px!important;top:auto!important;width:36px!important;height:36px!important;display:grid!important;place-items:center;border-radius:50%;border:1px solid rgba(237,205,138,.55);color:var(--or-clair)!important;font:400 1.05rem/1 var(--f-body)!important;font-variant-numeric:lining-nums!important;transform:translateX(-50%)!important;transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .25s ease!important;text-shadow:none!important}
 html.peint .voie-c:is(:hover,:focus-visible) .voie-go{background:var(--cire);border-color:var(--cire);color:#FCF0DC!important;transform:translateX(-50%) translateX(3px)!important}
 /* Qui suis-je : « Sur le terrain » centré comme les diplômes */
-html.peint .apr-sous{text-align:center!important;font:600 1.7rem/1.2 var(--f-display)!important;margin-top:34px!important}
+html.peint .apr-sous{text-align:center!important;font:600 1.7rem/1.2 var(--f-display)!important;font-variant-numeric:lining-nums!important;margin-top:34px!important}
 html.peint .apr-terrain li{justify-items:center!important;text-align:center!important}
-html.peint .apr-terrain li b{font:600 1.2rem/1.2 var(--f-display)!important}
+html.peint .apr-terrain li b{font:600 1.2rem/1.2 var(--f-display)!important;font-variant-numeric:lining-nums!important}
 /* Méthode : « Vous » au centre devient un sceau de cire rond */
-html.peint .venn .c-sceau{border-radius:50%!important;background:radial-gradient(circle at 36% 30%,#C24A33,#952D20 52%,#5E1A12)!important;box-shadow:inset 0 2px 3px rgba(255,205,175,.35),inset 0 -4px 8px rgba(40,6,2,.45),0 10px 22px -6px rgba(0,0,0,.65)!important;color:#FCEBD2!important;font:600 1.6rem/1 var(--f-display)!important;letter-spacing:.01em;text-shadow:0 1px 1px rgba(60,10,4,.6)!important}
+html.peint .venn .c-sceau{border-radius:50%!important;background:radial-gradient(circle at 36% 30%,#C24A33,#952D20 52%,#5E1A12)!important;box-shadow:inset 0 2px 3px rgba(255,205,175,.35),inset 0 -4px 8px rgba(40,6,2,.45),0 10px 22px -6px rgba(0,0,0,.65)!important;color:#FCEBD2!important;font:600 1.6rem/1 var(--f-display)!important;font-variant-numeric:lining-nums!important;letter-spacing:.01em;text-shadow:0 1px 1px rgba(60,10,4,.6)!important}
 html.peint .venn .c-sceau::before{content:""!important;display:block!important;position:absolute!important;inset:7px!important;border-radius:50%!important;border:1.5px solid rgba(252,215,185,.38)!important;background:none!important;pointer-events:none}
 /* Être appelé : sur PC le formulaire reste d'un seul tenant (pas de blocs poussés sous la ligne de flottaison) */
 html.peint #p-reserver [data-pe]{margin-top:0!important}
@@ -397,3 +397,345 @@ html.peint .peint-s .eyebrow::after{content:"";display:inline-block;width:22px;m
 html.peint .peint-s .eyebrow.redite{display:none!important}
 html.peint body #p-tarifs section#tarifs h2[aria-level="1"]{font-size:2.79rem!important;line-height:1.1!important}
 }
+
+/* ================= décembre 2026 : tableaux entiers, version jour et version nuit =================
+   Chaque section montre son tableau en entier (pleine largeur, jamais recadré). Le jour charge le tableau clair,
+   la nuit le tableau bleu nuit : seul celui qui sert est téléchargé. Si le texte d'une section est plus long que le
+   tableau, la section continue sous lui dans ses propres couleurs (dégradé tiré du bas du tableau, puis teinte calme).
+   Entre deux tableaux, un filet doré ; plus de bords au pinceau ni de brume animée aux jonctions. */
+@media (min-width:1200px){
+html.peint .peint-s{--ext:0px;--bas:#18130E;--basg:#18130E,#18130E;--bord:0px}
+html.peint.peint-jour .peint-s{--fond:var(--fond-j,none);--bas:var(--bas-j,#B9A88F);--basg:var(--basg-j,var(--bas-j,#B9A88F),var(--bas-j,#B9A88F))}
+html.peint:not(.peint-jour) .peint-s{--fond:var(--fond-n,none);--bas:var(--bas-n,#1C2638);--basg:var(--basg-n,var(--bas-n,#1C2638),var(--bas-n,#1C2638))}
+/* le premier tableau commence sous l'en-tête (rien n'est caché derrière lui) */
+html.peint :is(.p-hero,.faq.legal-sec).peint-s{--monte:calc(-1 * var(--hd,58px))}
+html.peint .bes-hero.peint-s{--monte:calc(var(--bes-haut,106px) - var(--hd,58px))}
+html.peint .peint-s.j{--bord:3px}
+/* la section est au moins aussi haute que son tableau entier */
+html.peint body .peint-s:not(.sans-fond):not([data-suite]){min-height:calc(100vw * 941 / 1672 - var(--monte,0px) + var(--bord))}
+/* sous le tableau : la teinte calme de son bas (et sous les sections sans tableau qui le suivent) */
+html.peint .peint-s.peint-s:not(.sans-fond)::before{content:""!important;display:block!important;position:absolute!important;z-index:-3!important;pointer-events:none;left:0!important;right:0!important;top:calc(-1 * var(--monte,0px))!important;bottom:calc(-1 * var(--ext))!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;opacity:1!important;transform:none!important;animation:none!important;will-change:auto!important;-webkit-mask:none!important;mask:none!important;
+  background:url(/fond/peint/fibres.webp) 0 0/256px repeat,var(--bas)!important}
+/* le tableau entier, puis un dégradé tiré de son bas qui rejoint la teinte calme */
+html.peint .peint-s:not(.sans-fond)::after{bottom:auto!important;height:auto!important;aspect-ratio:1672/941;box-sizing:content-box!important;padding:0 0 260px!important;-webkit-mask:none!important;mask:none!important;
+  background:
+    url(/fond/peint/fibres.webp) 0 0/256px repeat,
+    var(--p-voile,none),
+    linear-gradient(transparent,var(--bas)) 0 100%/100% 260px no-repeat padding-box,
+    linear-gradient(90deg,var(--basg)) 0 100%/100% 260px no-repeat padding-box,
+    var(--fond) 0 0/100% 100% no-repeat content-box!important;
+  background-color:transparent!important}
+/* filet doré entre deux tableaux */
+html.peint .peint-s.j:not(.sans-fond)::after{border-top:3px solid #C9A45C!important;border-image:linear-gradient(90deg,#7A5A2A,#D7B266 16%,#F2DCA0 50%,#D7B266 84%,#7A5A2A) 1!important}
+html.peint footer.pied.pied{border-top:3px solid #C9A45C!important;border-image:linear-gradient(90deg,#7A5A2A,#D7B266 16%,#F2DCA0 50%,#D7B266 84%,#7A5A2A) 1!important}
+/* plus de voile sur les tableaux : le texte a son propre nuage */
+html.peint .peint-s:is(.p-hero,.bes-hero,.flip,.centre,.tarif){--p-voile:none}
+html.peint .peint-s{--p-voile:none}
+
+/* ---------- JOUR : encre sombre sur les tableaux clairs, nuages crème ---------- */
+html.peint.peint-jour .peint-s{--text:var(--pj-corps);--text-2:var(--pj-corps);--strong:var(--pj-fort);--silver:var(--pj-fort);--mist:var(--pj-doux);--gold:#7A5622;--gold-hover:#8F2B1F;--gold-soft:rgba(122,86,34,.12);--line:rgba(118,83,31,.28);--line-2:rgba(118,83,31,.42);
+  --card:rgba(250,244,232,.88);--surface:rgba(250,244,232,.9);--surface-2:#EFE4CF;--night:#F4EAD5;--navy:#EFE4CF;--indigo:#E6D8BE;
+  --cl-bord:rgba(118,83,31,.55);--cl-fond:rgba(250,244,232,.6);--cl-survol:rgba(143,43,31,.08);--or-clair:#7A5622;
+  --p-nuage:rgba(250,244,232,.7);--p-ombre:0 0 2px rgba(255,251,242,.9),0 0 16px rgba(250,244,232,.85);color:#33251A}
+html.peint.peint-jour .peint-s :is(h1,h2){color:var(--pj-fort)}
+html.peint.peint-jour .peint-s :is(h3,b,strong){color:var(--pj-fort)}
+html.peint.peint-jour .peint-s .eyebrow{color:#7A5622}
+html.peint.peint-jour .peint-s .eyebrow::before{filter:none}
+html.peint.peint-jour .peint-s :is(p,li,dd,dt,label,small,figcaption,blockquote){color:var(--pj-corps)}
+html.peint.peint-jour .p-hero .txt::before{background:radial-gradient(closest-side,rgba(250,244,232,.74),rgba(250,244,232,.46) 62%,rgba(250,244,232,0))!important}
+html.peint.peint-jour .peint-s .sec-head::before{background:radial-gradient(closest-side,rgba(250,244,232,.7),rgba(250,244,232,.38) 60%,rgba(250,244,232,0))}
+html.peint.peint-jour .peint-s :is(.peurs,.acc,.chemin,.voies,.pillars,.scrolls,.bes-situ,.cha-p,.apr-terrain,.medecin,.ema)::after{background:radial-gradient(closest-side,rgba(250,244,232,.74),rgba(250,244,232,.5) 64%,rgba(250,244,232,0))}
+html.peint.peint-jour .peint-s :has(> details.maki)::after{background:linear-gradient(90deg,rgba(250,244,232,0),rgba(250,244,232,.66) 16%,rgba(250,244,232,.66) 84%,rgba(250,244,232,0))!important}
+html.peint.peint-jour .peint-s .aida .peurs::after{background:linear-gradient(90deg,rgba(250,244,232,0),rgba(250,244,232,.72) 14%,rgba(250,244,232,.72) 86%,rgba(250,244,232,0))!important}
+html.peint.peint-jour .aida .peurs-h{color:#7A5622}
+html.peint.peint-jour .aida .peurs-r{border-top-color:rgba(118,83,31,.3)!important}
+html.peint.peint-jour .aida .peurs-r:last-child{border-bottom-color:rgba(118,83,31,.3)!important}
+html.peint.peint-jour .aida .peurs-q{color:var(--pj-fort)}
+html.peint.peint-jour .aida .peurs-a{color:var(--pj-corps)}
+html.peint.peint-jour .peint-s :is(.acc-i,details.maki){border-top-color:rgba(118,83,31,.32)!important}
+html.peint.peint-jour .peint-s :is(.acc-i,details.maki):last-child{border-bottom-color:rgba(118,83,31,.32)!important}
+html.peint.peint-jour .peint-s :is(.acc-i,details.maki) summary{color:var(--pj-fort)}
+html.peint.peint-jour .peint-s :is(.acc-r,.maki) p{color:var(--pj-corps)}
+html.peint.peint-jour .peint-s :is(.acc-i,details.maki) summary :is(svg,.chev,i){color:#8F2B1F}
+html.peint.peint-jour .peint-s :is(.et-t,.voie-c,.pillar,.scroll) :is(h3,b,strong){color:var(--pj-fort)}
+html.peint.peint-jour .peint-s .medecin{border-top-color:rgba(118,83,31,.34)!important;border-bottom-color:rgba(118,83,31,.34)!important}
+html.peint.peint-jour body .btn.btn.ghost{color:var(--pj-fort)!important;border-color:rgba(118,83,31,.6)!important;background:rgba(250,244,232,.62)!important}
+html.peint.peint-jour #p-tarifs .sap-sceau{color:var(--pj-corps)}
+html.peint.peint-jour #p-tarifs .sap-sceau b{color:var(--pj-fort)!important}
+html.peint.peint-jour .bes-hero .bes-promesse{color:var(--pj-corps)!important}
+html.peint.peint-jour .o-chips li,html.peint.peint-jour body #p-reserver ul.o-chips.o-chips2 li{color:var(--pj-corps)!important}
+html.peint.peint-jour .o-chips::after{background:radial-gradient(closest-side,rgba(250,244,232,.72),rgba(250,244,232,.46) 66%,rgba(250,244,232,0))}
+html.peint.peint-jour .o-chips li b{color:var(--pj-fort)!important}
+html.peint.peint-jour #p-tarifs details.tf-cond[open]::after{background:linear-gradient(90deg,rgba(250,244,232,0),rgba(250,244,232,.7) 15%,rgba(250,244,232,.7) 85%,rgba(250,244,232,0))}
+html.peint.peint-jour #p-tarifs details.tf-cond .tf-notes{color:var(--pj-corps)!important}
+html.peint.peint-jour #p-tarifs details.tf-cond .tf-notes strong{color:var(--pj-fort)!important}
+html.peint.peint-jour .voie-c .voie-go{border-color:rgba(118,83,31,.55);color:#7A5622!important}
+html.peint.peint-jour .peint-s a:not(.btn):not(.voie-c):not(.nv-cta):not(.sm-cta):not(.tel-btn){color:#8F2B1F}
+
+/* ---------- NUIT : texte clair, nuages bleu nuit (plus de glacis brun) ---------- */
+html.peint:not(.peint-jour) .peint-s{--p-nuage:rgba(6,11,24,.62);--p-ombre:0 1px 3px rgba(2,6,16,.85),0 0 18px rgba(2,6,16,.55)}
+html.peint:not(.peint-jour) .p-hero .txt::before{background:radial-gradient(closest-side,rgba(6,11,24,.6),rgba(6,11,24,.36) 62%,rgba(6,11,24,0))!important}
+html.peint:not(.peint-jour) .peint-s .sec-head::before{background:radial-gradient(closest-side,rgba(6,11,24,.62),rgba(6,11,24,.32) 60%,rgba(6,11,24,0))}
+html.peint:not(.peint-jour) .peint-s :is(.peurs,.acc,.chemin,.voies,.pillars,.scrolls,.bes-situ,.cha-p,.apr-terrain,.medecin,.ema)::after{background:radial-gradient(closest-side,rgba(6,11,24,.64),rgba(6,11,24,.42) 64%,rgba(6,11,24,0))}
+html.peint:not(.peint-jour) .peint-s :has(> details.maki)::after{background:linear-gradient(90deg,rgba(6,11,24,0),rgba(6,11,24,.52) 16%,rgba(6,11,24,.52) 84%,rgba(6,11,24,0))!important}
+html.peint:not(.peint-jour) .peint-s .aida .peurs::after{background:linear-gradient(90deg,rgba(6,11,24,0),rgba(6,11,24,.6) 14%,rgba(6,11,24,.6) 86%,rgba(6,11,24,0))!important}
+html.peint:not(.peint-jour) .o-chips::after{background:radial-gradient(closest-side,rgba(6,11,24,.62),rgba(6,11,24,.38) 66%,rgba(6,11,24,0))}
+html.peint:not(.peint-jour) #p-tarifs details.tf-cond[open]::after{background:linear-gradient(90deg,rgba(6,11,24,0),rgba(6,11,24,.55) 15%,rgba(6,11,24,.55) 85%,rgba(6,11,24,0))}
+html.peint:not(.peint-jour) body .btn.btn.ghost{background:rgba(8,14,28,.45)!important}
+}
+@media (min-width:1200px){
+/* médaillon animé : l'ensō de l'ancien site, peint en or (or clair la nuit, or plus soutenu le jour) */
+html.peint .moon[data-moon] > img.halo{object-position:-99999px 0!important;background:linear-gradient(150deg,#F4E2AE 0%,#D9B468 30%,#B98C3E 55%,#E8CB82 75%,#C9A45C 100%)!important;-webkit-mask:url(/enso.webp) 0 0/100% 100% no-repeat,url(/enso.webp) 0 0/100% 100% no-repeat;mask:url(/enso.webp) 0 0/100% 100% no-repeat,url(/enso.webp) 0 0/100% 100% no-repeat;opacity:1!important;filter:none!important}
+html.peint.peint-jour .moon[data-moon] > img.halo{background:linear-gradient(150deg,#D7AE5E 0%,#A97C34 35%,#8E6426 55%,#C99A4A 78%,#A47A34 100%)!important}
+}
+@media (min-width:1200px){
+/* jour : derniers textes clairs (fil d'Ariane, histoire de Qui suis-je, conditions des Tarifs, carte du coach des pages situation) */
+html.peint.peint-jour .peint-s .fil [aria-current]{color:var(--pj-fort)}
+html.peint.peint-jour .peint-s :is(.cha-lead,.cha-lead *,.cha-p p,.cha-p span){color:var(--pj-fort)!important}
+html.peint.peint-jour .peint-s .cha-p em{color:#8F2B1F!important}
+html.peint.peint-jour #p-tarifs :is(.tf-court,.tf-mentions,details.tf-cond summary){color:var(--pj-corps)!important}
+html.peint.peint-jour .bes-carte{background:var(--papier)!important;box-shadow:var(--anneau)!important;border-color:transparent!important;color:var(--p-encre)!important}
+html.peint.peint-jour .bes-carte *{text-shadow:none!important}
+html.peint.peint-jour .bes-carte :is(p,span,small,strong,b){color:var(--p-encre)!important}
+html.peint.peint-jour .bes-carte a{color:var(--cire)!important}
+}
+@media (min-width:1200px){
+html.peint.peint-jour #p-coach .peint-s :is(.cha-lead,.cha-lead *,.cha-p p,.cha-p span){color:var(--pj-fort)!important}
+html.peint.peint-jour #p-coach .peint-s :is(.cha-p em,.cha-lead em){color:#8F2B1F!important}
+}
+@media (min-width:1200px){html.peint.peint-jour #p-coach .peint-s .ap-et b em{color:#8F2B1F!important}}
+@media (min-width:1200px){
+/* hauteur exacte du tableau (largeur utile, sans la barre de défilement) ; le haut de page ne dépasse pas son tableau */
+html.peint body .peint-s:not(.sans-fond):not([data-suite]){min-height:calc((100vw - var(--sb,0px)) * 941 / 1672 - var(--monte,0px) + var(--bord))}
+html.peint body .peint-s.p-hero:not(.sans-fond):not([data-suite]){min-height:calc((100vw - var(--sb,0px)) * 941 / 1672 - var(--monte,0px))!important}
+/* jour : petites lignes dorées et fil d'Ariane bien lisibles même sur le feuillage */
+html.peint.peint-jour .peint-s .eyebrow{color:#5E4115;font-weight:700;text-shadow:0 0 3px rgba(255,250,240,.95),0 0 12px rgba(250,244,232,.92),0 0 24px rgba(250,244,232,.6)}
+html.peint.peint-jour .peint-s .fil{text-shadow:0 0 3px rgba(255,250,240,.95),0 0 12px rgba(250,244,232,.9)}
+html.peint.peint-jour .peint-s .fil a{color:#8F2B1F}
+}
+
+/* ordinateur : le bouton jour / nuit reste dans l'en-tête jusqu'en bas de la page */
+html.peint .theme-btn.en-tete.tb-pied{opacity:1!important;pointer-events:auto!important}
+/* jour : flèches des questions en rouge cire sur un rond crème */
+html.peint.peint-jour .peint-s :is(.acc-i,.maki) summary::after{border-color:rgba(143,43,31,.5)!important;background:rgba(250,244,232,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%238F2B1F' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat!important}
+html.peint.peint-jour .peint-s :is(.acc-i,.maki)[open] summary::after{background-color:rgba(232,214,184,.92)!important;border-color:#8F2B1F!important}
+/* jour : petits textes posés à même le tableau, un léger nuage crème derrière */
+html.peint.peint-jour #p-tarifs .p-hero .txt>.body,html.peint.peint-jour #p-tarifs .tf-court{background:radial-gradient(closest-side,rgba(250,244,232,.86),rgba(250,244,232,.62) 62%,rgba(250,244,232,0));font-weight:500}
+/* jour : halo crème un peu plus dense pour les textes posés sur les zones chargées */
+html.peint.peint-jour .peint-s{--p-ombre:0 0 2px rgba(255,251,242,.95),0 0 7px rgba(250,244,232,.92),0 0 18px rgba(250,244,232,.8)}
+
+/* Méthode (haut) : schéma et texte remontés dans le ciel, au-dessus de la frise */
+html.peint #grades .trio{align-items:start!important}
+html.peint #grades .wrap{max-width:max(1240px,88vw)!important}
+html.peint #grades .trio .venn.constel{--S:clamp(480px,37vw,760px)!important;margin-top:max(0px,calc((100vw - var(--sb,0px)) * 941 / 1672 * .43 - 92px - var(--S) / 2))!important}
+html.peint #grades .txt{margin-top:max(0px,calc((100vw - var(--sb,0px)) * 941 / 1672 * .43 - 92px - 8.6vw))!important}
+html.peint #grades .txt h2{font-size:clamp(44px,3.1vw,62px)!important}
+html.peint #grades .txt .body{font-size:clamp(18px,1.25vw,23px)!important;max-width:36em!important}
+html.peint #grades .txt .eyebrow{font-size:clamp(19px,1.35vw,26px)!important}
+/* noms des médaillons : posés sous le médaillon, sans étiquette */
+html.peint #grades .c-astre b{top:calc(100% + 4px)!important;bottom:auto!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;font-size:13px!important;letter-spacing:.16em!important;font-weight:700!important}
+html.peint.peint-jour #grades .c-astre b{color:var(--pj-titre)!important;text-shadow:0 0 2px rgba(255,251,242,.95),0 0 8px rgba(250,244,232,.92),0 0 18px rgba(250,244,232,.8)!important}
+html.peint:not(.peint-jour) #grades .c-astre b{color:#F4E7CC!important;text-shadow:0 0 2px rgba(6,11,24,.95),0 0 10px rgba(6,11,24,.85),0 0 20px rgba(6,11,24,.6)!important}
+html.peint #grades .c-astre b{font-size:clamp(13px,.95vw,18px)!important}
+
+/* Qui suis-je, « Du ballon à votre salon » : un papyrus entre deux rouleaux, qui se déroule une fois à l'arrivée */
+html.peint #sport{--pap:#F3E4BF;--pap2:#E6D1A2;--pap3:#C9AD7C;padding-bottom:30px!important}
+html.peint:not(.peint-jour) #sport{--pap:#E3D1A9;--pap2:#D3BD90;--pap3:#B39871}
+html.peint #sport .rouleau{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0 58px!important;margin-inline:0!important;container-type:inline-size}
+html.peint #sport .estampes{position:relative;padding:28px 18px 24px;
+  background:
+    url(/fond/peint/fibres.webp) 0 0/256px repeat,
+    repeating-linear-gradient(90deg,rgba(140,100,45,.045) 0 2px,rgba(140,100,45,0) 2px 11px,rgba(255,246,220,.05) 11px 19px,rgba(140,100,45,.03) 19px 21px,rgba(140,100,45,0) 21px 34px),
+    repeating-linear-gradient(0deg,rgba(140,100,45,.025) 0 1px,rgba(140,100,45,0) 1px 23px,rgba(255,246,220,.03) 23px 31px,rgba(140,100,45,0) 31px 47px),
+    linear-gradient(90deg,var(--pap3),var(--pap2) 5%,var(--pap) 22%,var(--pap) 78%,var(--pap2) 95%,var(--pap3));
+  box-shadow:inset 0 0 50px rgba(120,80,30,.28),inset 0 14px 18px -14px rgba(90,58,20,.5),inset 0 -14px 18px -14px rgba(90,58,20,.5),0 30px 46px -28px rgba(0,0,0,.7)}
+html.peint #sport .rouleau::before,html.peint #sport .rouleau::after{content:""!important;display:block!important;position:absolute!important;z-index:2;top:-26px!important;bottom:-26px!important;width:58px!important;height:auto!important;left:22px;right:auto;border-radius:10px;pointer-events:none;
+  background:
+    radial-gradient(circle at 42% 38%,#FFF0BE 0 3px,#E0B25A 7px,#9A6A22 13px,#5E3E12 15px,rgba(0,0,0,0) 16px) 50% 0/32px 32px no-repeat,
+    radial-gradient(circle at 42% 38%,#FFF0BE 0 3px,#E0B25A 7px,#9A6A22 13px,#5E3E12 15px,rgba(0,0,0,0) 16px) 50% 100%/32px 32px no-repeat,
+    linear-gradient(90deg,#5A3A1A,#9C7440 35%,#C89B5C 50%,#7A5428 80%) 50% 0/12px 100% no-repeat,
+    repeating-linear-gradient(0deg,rgba(90,60,25,.16) 0 1px,rgba(0,0,0,0) 1px 9px) 0 24px/100% calc(100% - 48px) no-repeat,
+    linear-gradient(90deg,#7C6438,#B79C6A 14%,#E7D4A6 36%,#F6E9C6 46%,#DCC596 62%,#A88E5C 84%,#6E5832) 0 24px/100% calc(100% - 48px) no-repeat!important;
+  box-shadow:none!important;filter:drop-shadow(0 14px 12px rgba(0,0,0,.5))}
+html.peint #sport .rouleau::after{left:auto!important;right:22px!important}
+html.peint #sport .estampes :is(p,h3,a,span,b,strong,em,small){text-shadow:none!important}
+/* fermé tant que la section n'est pas arrivée, puis il se déroule du centre vers les côtés (une seule fois) */
+html.peint #sport .rouleau{clip-path:none!important;transition:none!important}
+@media (prefers-reduced-motion:no-preference){
+  html.peint.js-anim:not(.confort) #sport .estampes{clip-path:inset(-20px -40px -60px -40px);transition:clip-path 1.3s cubic-bezier(.55,.06,.2,1) .2s}
+  html.peint.js-anim:not(.confort) #sport .rouleau::before,html.peint.js-anim:not(.confort) #sport .rouleau::after{transition:translate 1.3s cubic-bezier(.55,.06,.2,1) .2s}
+  html.peint.js-anim:not(.confort) #sport:not(.in) .estampes{clip-path:inset(-20px calc(50% - 6px) -60px calc(50% - 6px))}
+  html.peint.js-anim:not(.confort) #sport:not(.in) .rouleau::before{translate:calc(50cqw - 22px) 0}
+  html.peint.js-anim:not(.confort) #sport:not(.in) .rouleau::after{translate:calc(-50cqw + 22px) 0}
+}
+
+
+/* ===== Lisibilité (ordinateur) : texte en Atkinson Hyperlegible Next, titres plus pleins, couleurs
+   jour : titres bleu indigo, texte bleu nuit, accents or bruni (les tableaux sont chauds, le bleu ressort) ;
+   nuit : titres or champagne, texte crème lumineux, accents or (les tableaux sont bleus, l'or ressort). ===== */
+html.peint{--pj-titre:#1F4787;--pj-fort:#14213D;--pj-corps:#1E2A44;--pj-doux:#3A4A66;--pj-or:#84600F;
+  --pn-titre:#F5DCA6;--pn-fort:#FFF8EA;--pn-corps:#F4ECDC;--pn-or:#EAC77C;
+  --p-encre:#1E2A44;--p-encre-2:#3A4A66}
+html.peint body{font-weight:500;font-synthesis:none;-webkit-font-smoothing:antialiased}
+html.peint:not(.peint-jour) body{font-weight:450}
+/* grands titres : la même antiqua, plus pleine */
+html.peint .peint-s :is(h1,h2){font-weight:700!important;letter-spacing:0}
+/* petits titres, questions, intitulés : la police lisible en gras, plus de filets trop fins */
+html.peint .peint-s h3,html.peint .peint-s :is(.acc-i,details.maki) summary,html.peint .aida .peurs-q{font-family:var(--f-body)!important;font-weight:700!important;font-size:1.14rem;letter-spacing:0}
+/* jour */
+html.peint.peint-jour .peint-s{--text:var(--pj-corps);--text-2:var(--pj-corps);--strong:var(--pj-fort);--silver:var(--pj-fort);--mist:var(--pj-doux);--gold:var(--pj-or);--or-clair:var(--pj-or);color:var(--pj-corps)}
+html.peint.peint-jour .peint-s :is(h1,h2),html.peint.peint-jour .peint-s h3,html.peint.peint-jour .peint-s :is(.acc-i,details.maki) summary,html.peint.peint-jour .aida .peurs-q{color:var(--pj-titre)!important}
+html.peint.peint-jour .peint-s .eyebrow,html.peint.peint-jour .aida .peurs-h{color:var(--pj-or)!important}
+/* nuit */
+html.peint:not(.peint-jour) .peint-s{--text:var(--pn-corps);--text-2:var(--pn-corps);--strong:var(--pn-fort);--silver:var(--pn-corps);color:var(--pn-corps)}
+html.peint:not(.peint-jour) .peint-s :is(p,li,dd,dt,label,small,figcaption,blockquote){color:var(--pn-corps)}
+html.peint:not(.peint-jour) .peint-s :is(b,strong){color:var(--pn-fort)}
+html.peint:not(.peint-jour) .peint-s :is(h1,h2),html.peint:not(.peint-jour) .peint-s h3,html.peint:not(.peint-jour) .peint-s :is(.acc-i,details.maki) summary,html.peint:not(.peint-jour) .aida .peurs-q{color:var(--pn-titre)!important}
+html.peint:not(.peint-jour) .peint-s .eyebrow,html.peint:not(.peint-jour) .aida .peurs-h{color:var(--pn-or)!important}
+/* phrases d'accroche et citations : la police lisible plutôt que l'italique fine */
+html.peint .bes-hero .bes-promesse,html.peint .peint-s .bes-promesse{font-family:var(--f-body)!important;font-style:italic;font-weight:500!important;font-size:1.1rem!important;line-height:1.6!important}
+html.peint .peint-s figure.washi-c :is(blockquote,p,q){font-family:var(--f-body)!important;font-size:1.1rem!important;line-height:1.6!important;font-weight:500!important}
+/* ===== Voile léger derrière les textes posés sur les tableaux : bords fondus, jamais de cadre ===== */
+html.peint.peint-jour{--v1:rgba(250,244,232,.88);--v2:rgba(250,244,232,.64);--v0:rgba(250,244,232,0)}
+html.peint:not(.peint-jour){--v1:rgba(6,11,24,.74);--v2:rgba(6,11,24,.5);--v0:rgba(6,11,24,0)}
+/* voiles déjà en place : un peu plus denses */
+html.peint:is(.peint-jour,:not(.peint-jour)) .p-hero .txt::before{background:radial-gradient(closest-side,var(--v1),var(--v1) 30%,var(--v2) 66%,var(--v0))!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .sec-head::before{background:radial-gradient(closest-side,var(--v1),var(--v1) 28%,var(--v2) 64%,var(--v0))!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s :is(.peurs,.acc,.chemin,.voies,.pillars,.scrolls,.bes-situ,.cha-p,.apr-terrain,.medecin,.ema)::after{background:radial-gradient(closest-side,var(--v1),var(--v1) 34%,var(--v2) 68%,var(--v0))!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s :has(> details.maki)::after,html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .aida .peurs::after,html.peint:is(.peint-jour,:not(.peint-jour)) #p-tarifs details.tf-cond[open]::after{background:linear-gradient(90deg,var(--v0),var(--v1) 14%,var(--v1) 86%,var(--v0))!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) .o-chips::after{background:radial-gradient(closest-side,var(--v1),var(--v1) 34%,var(--v2) 68%,var(--v0))!important}
+/* textes qui n'en avaient pas */
+html.peint :is(.bes-hero .wrap,.bes-ariane,.bes-auteur,.voies-source,.r-ici-x,.tf-faq,#diplomes .st,figure.apr-grande,.bil-lien,.sap-sceau){position:relative;isolation:isolate}
+html.peint :is(nav.fil,.peurs-ex){isolation:isolate}
+html.peint :is(.bes-hero .wrap,.bes-ariane,.bes-auteur,.voies-source,.r-ici-x,.tf-faq,#diplomes .st,figure.apr-grande,.bil-lien,.sap-sceau,nav.fil,.peurs-ex)::after{content:"";position:absolute;inset:-14px -40px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--v1),var(--v1) 34%,var(--v2) 68%,var(--v0))}
+html.peint .bes-hero .wrap::after{inset:-24px 3%}
+html.peint :is(nav.fil,.bes-ariane,.bil-lien,.tf-faq)::after{inset:-10px -34px}
+html.peint figure.apr-grande::after{inset:-10px 12%}
+/* derniers petits textes en antiqua fine : la police lisible */
+html.peint .peint-s :is(.cha-lead,.cha b,.ap-et b,.ai-ex-t,.r-sub,.lune-badge,.apr-terrain li > b){font-family:var(--f-body)!important;letter-spacing:0}
+html.peint .peint-s .cha-lead{font-size:1.12rem!important;font-weight:500!important;line-height:1.6}
+html.peint .peint-s :is(.cha b,.ap-et b,.ai-ex-t,.apr-terrain li > b){font-weight:700!important}
+html.peint .peint-s .lune-badge{font-weight:700!important;letter-spacing:.08em}
+/* chiffres : toujours alignés sur la même ligne (le raccourci « font » des prix effaçait ce réglage) */
+html.peint .peint-s *{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
+/* Tarifs : ce que paie la personne, mis en avant dans une pastille dorée, détachée du prix et plus petite que lui
+   (arrêté du 17 mars 2015, art. 5 : mention de l'avantage fiscal détachée du prix, en caractères plus petits) */
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-v b{margin-top:12px;padding:9px 20px!important;border-radius:999px!important;background:linear-gradient(180deg,#F6E2AA 0%,#E2BC6C 52%,#CB9C48 100%)!important;border:1px solid #9C7330!important;box-shadow:inset 0 1px 0 rgba(255,250,235,.75),0 4px 10px rgba(70,45,10,.28)!important;font:800 1.32rem/1.15 var(--f-body)!important;font-variant-numeric:lining-nums!important;color:#14213D!important;letter-spacing:0!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-v b::after{color:#14213D!important}
+/* À propos : les « pancartes » deviennent des cartouches en parchemin à liseré doré, comme les cartes de Tarifs */
+html.peint #p-coach .ema{rotate:0deg!important;padding-top:0!important}
+html.peint #p-coach .ema::after,html.peint #p-coach .ema-corde,html.peint #p-coach .ema-b::before,html.peint #p-coach .ema-b::after{display:none!important}
+html.peint #p-coach .ema-b{clip-path:none!important;background:none!important;border:18px solid transparent;border-image:url(/accueil/img/cadre_carte.webp) 46 fill / 18px stretch;padding:12px 8px 10px!important;gap:8px!important;filter:drop-shadow(0 18px 22px rgba(0,0,0,.42));color:var(--p-encre)}
+html.peint #p-coach .ema-t{font-family:var(--f-display)!important;font-weight:700!important;font-size:1.28rem!important;color:var(--pj-titre)!important;border-bottom:1px solid rgba(156,115,48,.45)!important;text-shadow:none!important}
+html.peint #p-coach .ema-p{color:var(--p-encre)!important;font-weight:500;text-shadow:none!important}
+html.peint #p-coach .ema-l{border:1.5px solid rgba(143,43,31,.55)!important;color:var(--cire)!important;background:rgba(250,244,232,.6);text-shadow:none!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-p span{font-size:.9rem!important;white-space:nowrap}
+/* Méthode, étapes : un seul voile continu derrière les cinq textes ; les médaillons restent posés sur le paysage */
+html.peint:is(.peint-jour,:not(.peint-jour)) #parcours ol.chemin::after{display:block!important;width:auto!important;height:auto!important;margin:0!important;transform:none!important;border:0!important;box-shadow:none!important;inset:76px -72px -30px!important;border-radius:0!important;filter:none!important;background:var(--v1)!important;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-composite:intersect}
+html.peint #parcours .et-t p{font-size:1.04rem!important;line-height:1.5!important}
+/* surtitres : gardés seulement quand ils disent ce que le titre ne dit pas (nom du parcours, « Vos questions », « Ma philosophie », « Ce que le sport m'a appris ») */
+html.peint :is(.bes-hero .wrap,#grades .txt) > .eyebrow,
+html.peint .peint-s:is(.aida,.bes-aidants,.fusion,:has(figure.washi-c)) .sec-head > .eyebrow,
+html.peint :is(#parcours,#accompagnements,#histoire,#diplomes,#facon,#questions.faq) .sec-head > .eyebrow{display:none!important}
+
+/* ===== Lisibilité, passe 2 (mesure du contraste réel texte / tableau) =====
+   1) voiles : les nuages ronds laissaient les bords et les coins des blocs sur la peinture ;
+      ils deviennent des voiles qui couvrent tout le texte et ne s'estompent qu'au-delà (aucun cadre) */
+html.peint{--vfx:72px;--vfy:34px}
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .peurs::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .acc::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .voies::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .pillars::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .bes-situ::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .cha-p::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .apr-terrain::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .medecin::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s :has(> details.maki)::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) #p-tarifs details.tf-cond[open]::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .o-chips::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .bes-hero .wrap::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .bes-ariane::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .bes-auteur::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .voies-source::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .r-ici-x::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .tf-faq::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) #diplomes .st::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) figure.apr-grande::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .bil-lien::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .sap-sceau::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) nav.fil::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .peurs-ex::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .scrolls .scroll::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) #p-tarifs .tf-court::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) #p-tarifs .tf-mentions::after,
+html.peint:is(.peint-jour,:not(.peint-jour)) .p-hero .txt::before,
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .sec-head::before{inset:calc(-1 * var(--vfy) - 8px) calc(-1 * var(--vfx) - 18px)!important;border-radius:0!important;filter:none!important;box-shadow:none!important;background:var(--v1)!important;
+  -webkit-mask:linear-gradient(90deg,transparent,rgba(0,0,0,.18) calc(var(--vfx) * .3),rgba(0,0,0,.55) calc(var(--vfx) * .6),rgba(0,0,0,.88) calc(var(--vfx) * .85),#000 var(--vfx),#000 calc(100% - var(--vfx)),rgba(0,0,0,.88) calc(100% - var(--vfx) * .85),rgba(0,0,0,.55) calc(100% - var(--vfx) * .6),rgba(0,0,0,.18) calc(100% - var(--vfx) * .3),transparent),linear-gradient(180deg,transparent,rgba(0,0,0,.18) calc(var(--vfy) * .3),rgba(0,0,0,.55) calc(var(--vfy) * .6),rgba(0,0,0,.88) calc(var(--vfy) * .85),#000 var(--vfy),#000 calc(100% - var(--vfy)),rgba(0,0,0,.88) calc(100% - var(--vfy) * .85),rgba(0,0,0,.55) calc(100% - var(--vfy) * .6),rgba(0,0,0,.18) calc(100% - var(--vfy) * .3),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,rgba(0,0,0,.18) calc(var(--vfx) * .3),rgba(0,0,0,.55) calc(var(--vfx) * .6),rgba(0,0,0,.88) calc(var(--vfx) * .85),#000 var(--vfx),#000 calc(100% - var(--vfx)),rgba(0,0,0,.88) calc(100% - var(--vfx) * .85),rgba(0,0,0,.55) calc(100% - var(--vfx) * .6),rgba(0,0,0,.18) calc(100% - var(--vfx) * .3),transparent),linear-gradient(180deg,transparent,rgba(0,0,0,.18) calc(var(--vfy) * .3),rgba(0,0,0,.55) calc(var(--vfy) * .6),rgba(0,0,0,.88) calc(var(--vfy) * .85),#000 var(--vfy),#000 calc(100% - var(--vfy)),rgba(0,0,0,.88) calc(100% - var(--vfy) * .85),rgba(0,0,0,.55) calc(100% - var(--vfy) * .6),rgba(0,0,0,.18) calc(100% - var(--vfy) * .3),transparent);mask-composite:intersect}
+html.peint .peint-s .scrolls .scroll{position:relative;isolation:isolate}
+html.peint .peint-s .scrolls .scroll::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .scrolls .scroll::after{display:none!important}
+/* Méthode, sept vertus : une bande de voile par rangée, sous les textes ; les médaillons restent sur le tableau */
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .scrolls::before,html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .scrolls::after{content:""!important;display:block!important;position:absolute!important;z-index:-1!important;pointer-events:none;border-radius:0!important;filter:none!important;box-shadow:none!important;background:var(--v1)!important;-webkit-mask:linear-gradient(90deg,transparent,rgba(0,0,0,.18) calc(var(--vfx) * .3),rgba(0,0,0,.55) calc(var(--vfx) * .6),rgba(0,0,0,.88) calc(var(--vfx) * .85),#000 var(--vfx),#000 calc(100% - var(--vfx)),rgba(0,0,0,.88) calc(100% - var(--vfx) * .85),rgba(0,0,0,.55) calc(100% - var(--vfx) * .6),rgba(0,0,0,.18) calc(100% - var(--vfx) * .3),transparent),linear-gradient(180deg,transparent,rgba(0,0,0,.18) calc(var(--vfy) * .3),rgba(0,0,0,.55) calc(var(--vfy) * .6),rgba(0,0,0,.88) calc(var(--vfy) * .85),#000 var(--vfy),#000 calc(100% - var(--vfy)),rgba(0,0,0,.88) calc(100% - var(--vfy) * .85),rgba(0,0,0,.55) calc(100% - var(--vfy) * .6),rgba(0,0,0,.18) calc(100% - var(--vfy) * .3),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,rgba(0,0,0,.18) calc(var(--vfx) * .3),rgba(0,0,0,.55) calc(var(--vfx) * .6),rgba(0,0,0,.88) calc(var(--vfx) * .85),#000 var(--vfx),#000 calc(100% - var(--vfx)),rgba(0,0,0,.88) calc(100% - var(--vfx) * .85),rgba(0,0,0,.55) calc(100% - var(--vfx) * .6),rgba(0,0,0,.18) calc(100% - var(--vfx) * .3),transparent),linear-gradient(180deg,transparent,rgba(0,0,0,.18) calc(var(--vfy) * .3),rgba(0,0,0,.55) calc(var(--vfy) * .6),rgba(0,0,0,.88) calc(var(--vfy) * .85),#000 var(--vfy),#000 calc(100% - var(--vfy)),rgba(0,0,0,.88) calc(100% - var(--vfy) * .85),rgba(0,0,0,.55) calc(100% - var(--vfy) * .6),rgba(0,0,0,.18) calc(100% - var(--vfy) * .3),transparent);mask-composite:intersect}
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .scrolls::before{inset:64px -58px auto!important;height:146px!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .scrolls::after{inset:285px auto auto -58px!important;width:1012px!important;height:146px!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) figure.apr-grande::after{inset:-14px calc(50% - 250px)!important}
+html.peint #p-tarifs :is(.tf-court,.tf-mentions){position:relative;isolation:isolate}
+html.peint #p-tarifs :is(.tf-court,.tf-mentions)::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+html.peint:is(.peint-jour,:not(.peint-jour)) #p-tarifs :is(.tf-court,.tf-mentions){background:none!important}
+/* 2) papier clair : encre sombre de jour comme de nuit (de nuit, le texte clair y devenait invisible) */
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s div.washi-c :is(p,li,span:not(.sceau),small,b,strong,em){color:var(--p-encre)!important;text-shadow:none!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s div.washi-c a{color:var(--cire)!important;text-shadow:none!important;text-decoration-color:rgba(143,43,31,.5)!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) form.r-ici :is(p,small,label,legend,b,strong,.r-field > span,.r-appel > span,.r-sub){color:var(--p-encre)!important;text-shadow:none!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) form.r-ici :is(.r-sub small,.r-ici-n){color:var(--p-encre-2)!important;opacity:1!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) form.r-ici :is(p,small,span,div) a:not(.tel-btn):not(.btn){color:var(--cire)!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) form.r-ici .tel-btn :is(b,span){color:var(--p-encre)!important}
+/* 3) petits libellés fins devenus lisibles */
+html.peint:is(.peint-jour,:not(.peint-jour)) .aida .peurs-h{font-family:var(--f-body)!important;font-style:normal!important;font-weight:700!important;font-size:1rem!important;letter-spacing:.01em!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) .p-hero .txt > .eyebrow{font-family:var(--f-body)!important;font-style:normal!important;font-weight:700!important;font-size:1.02rem!important;letter-spacing:.01em!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .est-s{color:var(--p-encre-2)!important;font-weight:500!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .cha .cha-q{font-size:.84rem!important;font-weight:700!important}
+/* grands blocs (haut de page, titres de section) : bords du voile très progressifs, pour un nuage et non un panneau */
+html.peint:is(.peint-jour,:not(.peint-jour)) .p-hero .txt::before{--vfx:150px;--vfy:80px}
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .sec-head::before{--vfx:130px;--vfy:56px}
+html.peint:is(.peint-jour,:not(.peint-jour)) .bes-hero .wrap::after{--vfx:140px;--vfy:70px}
+
+/* ===== Lecture sur les tableaux (classe « nuages » posée par /commun/nuages.js) : ni voile ni nuage, seulement un halo qui épouse
+   les lettres (comme sur l'ancien accueil). Les anciens voiles en blocs (qui faisaient « cadre ») sont retirés. ===== */
+html.nuages .nu-c{display:none}
+/* recette de l'ancien site (montagnes) : lueur serrée pour le texte courant, lueur large et très douce pour les titres */
+html.peint.nuages.peint-jour .peint-s{--p-ombre:0 0 1px rgba(250,246,238,1),0 0 3px rgba(250,246,238,1),0 0 6px rgba(250,246,238,.95),0 0 12px rgba(250,246,238,.85),0 0 24px rgba(250,246,238,.55);--p-ombre-g:0 0 14px rgba(251,248,242,.95),0 0 30px rgba(251,248,242,.8),0 0 60px rgba(251,248,242,.55)}
+html.peint.nuages:not(.peint-jour) .peint-s{--p-ombre:0 0 1px rgba(4,8,20,1),0 0 3px rgba(4,8,20,1),0 0 6px rgba(4,8,20,.95),0 0 12px rgba(4,8,20,.85),0 0 24px rgba(4,8,20,.55);--p-ombre-g:0 0 14px rgba(4,8,20,.95),0 0 30px rgba(4,8,20,.8),0 0 60px rgba(4,8,20,.55)}
+html.peint.nuages .peint-s :is(h1,h2){text-shadow:var(--p-ombre-g)}
+html.peint.nuages .peint-s .peurs-h{text-shadow:var(--p-ombre)}
+html.peint.nuages #p-coach :is(.ema-t,.ema-p){text-shadow:var(--p-ombre)!important}
+html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .peurs::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .acc::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .chemin::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .voies::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .pillars::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .scrolls::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .bes-situ::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .cha-p::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .apr-terrain::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .medecin::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .ema::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s :has(> details.maki)::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) #p-tarifs details.tf-cond[open]::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .o-chips::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .bes-hero .wrap::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .bes-ariane::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .bes-auteur::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .voies-source::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .r-ici-x::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .tf-faq::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) #diplomes .st::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) figure.apr-grande::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .bil-lien::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .sap-sceau::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) nav.fil::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peurs-ex::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .scrolls .scroll::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) #p-tarifs .tf-court::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) #p-tarifs .tf-mentions::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) #parcours ol.chemin::after,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .p-hero .txt::before,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .sec-head::before,html.peint.nuages:is(.peint-jour,:not(.peint-jour)) .peint-s .scrolls::before{display:none!important}
+html.peint.nuages:is(.peint-jour,:not(.peint-jour)) #p-tarifs :is(.p-hero .txt > .body,.tf-court,.tf-mentions){background:none!important}
+/* étiquettes du schéma qui tourne (Méthode) : police très lisible, halo comme le reste du texte */
+html.peint.nuages #grades .c-astre b{font-family:var(--f-body)!important;letter-spacing:.09em!important}
+html.peint.nuages.peint-jour #grades .c-astre b{color:var(--pj-titre)!important}
+/* intitulés des colonnes « Ce qui vous inquiète / Ce que je fais » : or plus profond le jour */
+html.peint.nuages.peint-jour .aida .peurs-h{color:#6A4A0C!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .est-s{color:var(--p-encre)!important}
+html.peint.nuages.peint-jour .peint-s .eyebrow{color:#6A4A0C!important}
+/* sections plus hautes que leur tableau : le tableau entier reste visible pendant la lecture (collant, aucun calcul au défilement) */
+html.nuages .peint-s > .pf{position:absolute;left:0;right:0;bottom:0;z-index:-2;pointer-events:none;overflow:clip}
+html.nuages .peint-s:not(.peint-long) > .pf{display:none}
+html.nuages .pf > i{display:block;position:sticky;top:var(--hd,58px);aspect-ratio:1672/941;box-sizing:content-box;padding-bottom:260px;margin-bottom:-260px;
+  background:url(/fond/peint/fibres.webp) 0 0/256px repeat,
+    linear-gradient(transparent,var(--bas)) 0 100%/100% 260px no-repeat padding-box,
+    linear-gradient(90deg,var(--basg)) 0 100%/100% 260px no-repeat padding-box,
+    var(--fond) 0 0/100% 100% no-repeat content-box}
+html.peint.nuages .peint-s.peint-long:not(.sans-fond)::after{background:none!important}
+/* bouton du téléphone posé sur un tableau : une pastille pleine et nette, lisible aussi au survol */
+html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .tel-btn,html.peint:is(.peint-jour,:not(.peint-jour)) .peint-s .tel-btn :is(b,span){text-shadow:none!important}
+html.peint.peint-jour .peint-s .tel-btn:not(form .tel-btn){background:#FBF6EC!important;border-color:rgba(132,96,15,.6)!important;box-shadow:0 6px 18px -8px rgba(60,40,10,.45)!important}
+html.peint.peint-jour .peint-s .tel-btn:not(form .tel-btn) :is(b,span){color:var(--pj-titre)!important}
+html.peint.peint-jour .peint-s .tel-btn:not(form .tel-btn):hover{background:#F3E6CC!important;border-color:#8F2B1F!important}
+html.peint.peint-jour .peint-s .tel-btn:not(form .tel-btn):hover :is(b,span){color:#8F2B1F!important}
+html.peint:not(.peint-jour) .peint-s .tel-btn:not(form .tel-btn){background:#0B1328!important;border-color:rgba(234,199,124,.6)!important;box-shadow:0 6px 18px -8px rgba(0,0,0,.6)!important}
+html.peint:not(.peint-jour) .peint-s .tel-btn:not(form .tel-btn) :is(b,span){color:#FFF4DE!important}
+html.peint:not(.peint-jour) .peint-s .tel-btn:not(form .tel-btn):hover{background:#16213D!important;border-color:#EAC77C!important}
+html.peint:not(.peint-jour) .peint-s .tel-btn:not(form .tel-btn):hover :is(b,span){color:#F5DCA6!important}
+html.peint:is(.peint-jour,:not(.peint-jour)) #p-coach .rouleau .est-s,html.peint body .est-s{color:#3E3020!important;font-size:.875rem!important}
+/* pied de page anglais vers 1200 px : le numéro et l.e-mail (police plus large) dépassaient de 6 px */
+@media (max-width:1299px){html.peint .pied-c{min-width:0}html.peint .pied a.pied-mail{font-size:.86em}html.peint .pied a.pied-tel{font-size:.9em;padding-inline:12px}}

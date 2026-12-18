@@ -1,0 +1,153 @@
+/* Accueil ordinateur : version jour (par défaut) et version nuit (html.nuit).
+   Chaque tableau est montré en entier, sur toute la largeur ; le texte se pose dessus avec un halo de lecture
+   qui épouse les lettres, jamais dans un cadre ni un nuage. Sous un tableau, sa couleur se fond dans le fond de la page. */
+
+/* police du texte : Atkinson Hyperlegible Next (licence SIL OFL 1.1, voir /accueil/polices/LICENCES.txt) */
+@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:200 800;font-display:swap;src:url(/accueil/polices/AtkinsonHyperlegibleNext-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:200 800;font-display:swap;src:url(/accueil/polices/AtkinsonHyperlegibleNext-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible Next';font-style:italic;font-weight:200 800;font-display:swap;src:url(/accueil/polices/AtkinsonHyperlegibleNext-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ---------- couleurs ---------- */
+:root{
+  --f-texte:'Atkinson Hyperlegible Next','Source Sans 3','Segoe UI',system-ui,sans-serif;
+  --bas:#E9E0D2; --nuit:var(--bas); --hd:88px;
+  --t1:#1F4787; --t2:#1E2A44; --t3:#3A4A66; --or-t:#6A4A0C; --lien:#8F2B1F}
+html.nuit{--bas:#101B30; --nuit:var(--bas);
+  --t1:#FFF4DE; --t2:#EFE6D4; --t3:#D3C8B2; --or-t:#F2CF85; --lien:#F2CF85}
+/* dans la page (pas l'en-tête ni le pied), les couleurs de texte suivent le tableau du moment */
+html main{color:var(--t2); --parchemin:var(--t1); --texte:var(--t2); --texte-doux:var(--t3); --or-clair:var(--or-t); --or:#84600F}
+html.nuit main{--or:#D9B263}
+html body{background:url(/fond/peint/fibres.webp) 0 0/256px repeat, var(--bas)}
+
+/* tableau du thème actif seulement (l'autre n'est même pas téléchargé : chargement différé) */
+html:not(.nuit) .tn, html.nuit .tj{display:none!important}
+html.nuit :is(.scene > .fond, .toile-fond img, .t-fond img){filter:none}
+html.nuit :is(.slot img, .astre img){filter:brightness(.9)}
+
+/* plus de voiles sombres ni de fondus vers le noir : le nuage de lecture suffit */
+html main .voile{display:none}
+html main :is(.fondu-bas)::after, html main :is(.fondu-haut)::before{content:none}
+html main :is(.haut .slogan, .haut-txt .lede, .haut > .preuves, .bilan-intro, .etape, .t-dev .col, .scene-qui .pasbon)::before{content:none}
+html main :not(.dec, .btn-plaque, .btn-cire, .reco){text-shadow:none!important}
+html main :is(.etape svg, .slot, .descendre){filter:none}
+html main .slot{filter:drop-shadow(0 6px 10px rgba(40,26,10,.35))}
+
+/* sous chaque tableau, sa propre couleur se fond dans le fond de la page */
+.scene-bilan .toile-fond::after, .scene-parcours .t-p.t-fond::after, .scene-qui .t-q.t-fond::after, .scene-arc .t-f.t-fond::after{
+  content:""; position:absolute; left:0; right:0; top:100%; height:clamp(80px, 7vw, 120px); pointer-events:none;
+  background:url(/fond/peint/fibres.webp) 0 0/256px repeat, linear-gradient(var(--basg), var(--bas))}
+.haut{--basg:#8E8072} .scene-bilan{--basg:#61361C} .scene-parcours{--basg:#AB9D93} .scene-qui{--basg:#A29484} .scene-arc{--basg:#9F968C} .contact{--basg:#AA9C8B}
+html.nuit .haut{--basg:#3A4759} html.nuit .scene-bilan{--basg:#1E1B1E} html.nuit .scene-parcours{--basg:#2B3F5D} html.nuit .scene-qui{--basg:#2B3B54} html.nuit .scene-arc{--basg:#273955} html.nuit .contact{--basg:#263041}
+
+/* ---------- texte posé sur un tableau : un halo qui épouse les lettres (comme l'ancien accueil), ni voile ni nuage ---------- */
+:root{--halo:0 0 1px rgba(250,246,238,1),0 0 3px rgba(250,246,238,1),0 0 6px rgba(250,246,238,.95),0 0 12px rgba(250,246,238,.85),0 0 24px rgba(250,246,238,.55); --halo-g:0 0 14px rgba(251,248,242,.95),0 0 30px rgba(251,248,242,.8),0 0 60px rgba(251,248,242,.55)}
+html.nuit{--halo:0 0 1px rgba(4,8,20,1),0 0 3px rgba(4,8,20,1),0 0 6px rgba(4,8,20,.95),0 0 12px rgba(4,8,20,.85),0 0 24px rgba(4,8,20,.55); --halo-g:0 0 14px rgba(4,8,20,.95),0 0 30px rgba(4,8,20,.8),0 0 60px rgba(4,8,20,.55)}
+html main .peint-s :is(h1,h2,h3,h4,p,li,a,span,b,strong,em,small,i,dt,dd,blockquote,figcaption,label):not(.sans-nuage, .sans-nuage *, .carte, .carte *, .quiz, .quiz *, .btn-cire, .btn-cire *, .btn-plaque, .btn-plaque *, .btn-trait, .btn-trait *, .dec, .reco, .pvx, .pvx *){text-shadow:var(--halo)!important}
+html main .peint-s :is(h1,h2,.slogan,h1 *,h2 *,.slogan *):not(.sans-nuage, .sans-nuage *, .carte *, .quiz *){text-shadow:var(--halo-g)!important}
+
+/* ---------- en-tête ---------- */
+.tete{background:#130D08}
+html.nuit .tete{background:#0A1122}
+html.nuit .menu-p{background:linear-gradient(180deg, #17233B, #0E182B)}
+html.nuit .menu-p::before{background:#17233B}
+
+/* ---------- haut : le tableau entier sous l'en-tête, le texte au centre du mur libre ---------- */
+.haut.peint-s{display:block; height:auto; min-height:0; aspect-ratio:auto; padding:var(--hd) 0 0; background:none; container-type:inline-size; --Hp:56.28cqw}
+.haut.peint-s > .fond{position:relative; inset:auto; display:block; width:100%; height:auto; max-width:none; aspect-ratio:1672/941; object-fit:fill; -webkit-mask-image:none; mask-image:none}
+.haut.peint-s .haut-txt{position:absolute; left:50cqw; top:calc(var(--hd) + var(--Hp) * .43); translate:-50% -50%; width:min(660px, 54cqw)}
+.haut.peint-s > .preuves{position:absolute; left:50cqw; top:calc(var(--hd) + var(--Hp) * .79); translate:-50% 0; margin:0; max-width:58cqw}
+.haut .preuves a{color:var(--t2)}
+.haut .preuves a:hover{color:var(--lien)}
+
+/* ---------- bilan : la toile entière, les exemples dessous ---------- */
+.bilan{display:block; height:auto; padding-bottom:0}
+.scene-bilan.peint-s{height:auto; min-height:0; flex:none; aspect-ratio:auto; container-type:inline-size; --Hp:66.667cqw}
+.scene-bilan .toile{top:0; width:100%}
+.scene-bilan .toile-fond{position:relative}
+.scene-bilan .bilan-tete{top:calc(var(--Hp) * .05)}
+.scene-bilan .bilan-bas{position:relative; left:auto; bottom:auto; translate:none; margin:clamp(52px, 5.4cqw, 84px) auto 0}
+.scene-bilan .e1{left:21%; top:62%}
+.bilan-bas-haut{border-bottom-color:rgba(132,96,15,.32)}
+html:not(.nuit) .etape:hover b{color:#14213D}
+html:not(.nuit) .etape:hover small{color:var(--lien)}
+.bilan .bh-alt{padding-top:clamp(10px, 1.6vh, 18px)}
+
+/* ---------- parcours : la pierre entière, une colonne par parcours dessous ---------- */
+.parcours{padding-bottom:0}
+html .scene-parcours.peint-s{height:auto; min-height:0; aspect-ratio:auto; container-type:inline-size; background:none; padding-bottom:clamp(28px, 3vw, 48px);
+  --Hp:56.28cqw; --P:var(--Hp)!important; --L:100cqw!important}
+.scene-parcours .t-p{left:0; width:100%; height:auto; aspect-ratio:1672/941}
+.scene-parcours .t-p.t-dev{position:relative; aspect-ratio:auto; padding-top:var(--Hp)}
+.scene-parcours .t-p.t-fond img{-webkit-mask-image:none; mask-image:none}
+.scene-parcours .parcours-tete{top:calc(var(--Hp) * .035)}
+.scene-parcours .slot{top:calc(var(--Hp) * .52); width:15%}
+.scene-parcours .s1, .scene-parcours .t-dev .g1{left:17.9%}
+.scene-parcours .s2, .scene-parcours .t-dev .g2{left:39.4%}
+.scene-parcours .s3, .scene-parcours .t-dev .g3{left:60.6%}
+.scene-parcours .s4, .scene-parcours .t-dev .g4{left:82.1%}
+.scene-parcours .t-dev .grave{top:calc(var(--Hp) * .70)}
+.scene-parcours .t-dev .cols{position:relative; top:auto; left:auto; width:auto; display:grid; grid-template-columns:repeat(4, 21.4%); padding-left:7.2%; margin:clamp(44px, 4.4cqw, 68px) 0 0}
+.scene-parcours .t-dev .col:nth-child(n){position:relative; top:auto; left:auto; width:auto; translate:none; padding:0 12px}
+.scene-parcours .t-dev .col .tag::after{background:rgba(132,96,15,.5)}
+.scene-parcours .t-dev .col .txt{color:var(--t2)}
+.scene-parcours .quiz-ouvre{position:relative; left:auto; right:auto; bottom:auto; margin:clamp(20px, 2.2cqw, 34px) 0 0}
+.btn-trait{background:rgba(251,246,236,.86); border-color:rgba(31,71,135,.45); color:var(--t1)}
+.btn-trait:hover{background:#F3E6CC}
+html.nuit .btn-trait{background:rgba(8,14,30,.72); border-color:rgba(210,169,94,.7); color:#FFF4DE}
+html.nuit .btn-trait:hover{background:#16213D}
+/* questionnaire : papier clair le jour, bleu nuit la nuit */
+.quiz{background:linear-gradient(180deg, #FBF6EC, #F1E8D8); box-shadow:0 0 0 1px rgba(132,96,15,.45), 0 24px 50px -28px rgba(60,40,15,.45)}
+.choix button{background:rgba(255,255,255,.55); border-color:rgba(132,96,15,.5)}
+.choix button[aria-pressed="true"]{background:rgba(210,169,94,.28); border-color:#84600F}
+.q-res{border-top-color:rgba(132,96,15,.35)}
+html.nuit .quiz{background:linear-gradient(180deg, #16223A, #0E182B); box-shadow:0 0 0 1px rgba(210,169,94,.5), 0 30px 60px -30px rgba(0,0,0,.9)}
+html.nuit .choix button{background:rgba(255,255,255,.04); border-color:rgba(210,169,94,.55)}
+html.nuit .choix button[aria-pressed="true"]{background:rgba(210,169,94,.2); border-color:#F2CF85}
+
+/* ---------- qui vient chez vous : la photo dans l'anneau peint, le texte sur le mur ---------- */
+.qui{padding-bottom:0}
+html .scene-qui.peint-s{height:auto; min-height:0; aspect-ratio:auto; container-type:inline-size; background:none; padding-bottom:clamp(36px, 4cqw, 64px);
+  --Hp:56.28cqw; --d:27.2cqw; --L:100cqw; --P:var(--Hp); --g:0px}
+.scene-qui .qui-grille{position:relative; inset:auto; display:block; padding:var(--Hp) 0 0}
+.scene-qui .qui-photo{position:absolute; left:calc(22.4cqw - var(--d) / 2); top:calc(var(--Hp) * .384 - var(--d) / 2)}
+.scene-qui .t-q{top:calc(var(--d) / 2 - .384 * var(--P))}
+.scene-qui .t-q.t-fond img{-webkit-mask-image:none; mask-image:none}
+.scene-qui .qui-txt{position:absolute; left:42cqw; top:calc(var(--Hp) * .075); width:39cqw}
+/* diplômes : une ligne chacun (nom, puis établissement), plus de colonnes à l'étroit */
+.scene-qui .qui-txt .diplomes{grid-template-columns:1fr; row-gap:clamp(8px, 1.2vh, 12px)}
+.scene-qui .qui-txt .diplomes li{line-height:1.38}
+.scene-qui .qui-txt .diplomes b{display:inline}
+.scene-qui .qui-txt .diplomes small{display:inline}
+.scene-qui .qui-txt .diplomes small::before{content:" · "}
+/* le fond de la photo suit le thème : mur clair le jour, lueur chaude la nuit */
+html:not(.nuit) .portrait{background:radial-gradient(circle at 50% 38%, #F6EEE0 0%, #E3D3BA 62%, #CDB894 100%)}
+html:not(.nuit) .portrait::after{box-shadow:inset 0 0 34px 6px rgba(92,62,30,.32); background:none}
+.scene-qui .qui-txt .diplomes{border-top-color:rgba(132,96,15,.32)}
+.scene-qui .pasbon{width:min(1080px, 100% - 64px); margin:clamp(44px, 4.4cqw, 68px) auto 0}
+.scene-qui .pasbon-fin{border-top-color:rgba(132,96,15,.32)}
+
+/* ---------- formules : l'arche entière, les cartes posées sur la terrasse ---------- */
+.formules{padding-bottom:0}
+.scene-arc.peint-s{min-height:0; aspect-ratio:auto; display:block; container-type:inline-size; background:none; padding:0 0 clamp(18px, 2vw, 32px); --Hp:56.28cqw}
+.scene-arc .cartes{margin-top:calc(var(--Hp) * .56)}
+.scene-arc .a1{left:17%; top:19%}
+.scene-arc .a2{left:39%; top:8.8%}
+.scene-arc .a3{left:61%; top:8.8%}
+.scene-arc .a4{left:83%; top:19.7%}
+.scene-arc .arc-tete{top:21%}
+.f-bas.page-seule{min-height:0; padding:clamp(40px, 5vw, 72px) 0}
+.f-bas .tf-cond summary{color:var(--lien)}
+
+/* ---------- on en parle : le tableau entier, le texte sur le mur ---------- */
+.contact.peint-s{height:auto; aspect-ratio:auto; container-type:inline-size}
+.contact.peint-s > .fond{position:relative; inset:auto; display:block; width:100%; height:auto; aspect-ratio:1672/941; object-fit:fill}
+html:not(.nuit) .prix-fin .pvx{background:rgba(143,43,31,.1); border-color:rgba(143,43,31,.4); color:#6E1F16}
+.fp-tel a{color:var(--lien)}
+
+/* ---------- pied ---------- */
+html.nuit .pied{background:#070D1A}
+/* Boutons des cartes : une seule ligne même avec la police très lisible (plus large) */
+@media (max-width:1499px){html .scene-arc .carte .btn-cire{font-size:clamp(.8rem,1.18vw,.94rem); padding-inline:8px; white-space:nowrap}}
+/* Texte du haut centré : le sceau « descendre » reste sous les garanties */
+.haut.peint-s .descendre{bottom:12px}
+@media (max-width:1359px){.haut.peint-s .descendre{width:54px; height:54px; bottom:8px}}
