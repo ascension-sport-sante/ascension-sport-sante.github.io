@@ -515,7 +515,7 @@ html.nuit .menu-p::before{background:#141217}
 /* parcours : le tableau garde ses proportions ; s’il faut de la place, il se réduit et ses bords se fondent dans le noir */
 .parcours{padding-bottom:0}
 .scene-parcours{aspect-ratio:auto; height:max(620px, 100svh); container-type:size; background:#0E0905;
-  --P:min(100cqh, 56.28cqw, calc((100cqh - 262px) / .74)); --L:calc(var(--P) * 1.7768)}
+  --P:min(100cqh, 56.28cqw, calc((100cqh - 280px) / .805)); --L:calc(var(--P) * 1.7768)}
 .t-p{position:absolute; top:0; left:calc((100cqw - var(--L)) / 2); width:var(--L); height:var(--P); pointer-events:none}
 .t-fond{z-index:-2}
 .t-fond img{display:block; width:100%; height:100%}
@@ -612,6 +612,37 @@ html.nuit .scene-qui .pasbon{filter:none}
 .contact{aspect-ratio:auto; height:max(620px, 100svh)}
 
 html.nuit .t-fond img{filter:brightness(.62) saturate(.85)}
+
+/* ===== Parcours : la pierre seule avec ses noms gravés ; sous elle, une étiquette par parcours ===== */
+.scene-parcours .t-p.t-fond img{
+  -webkit-mask-image:linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%), linear-gradient(to bottom, #000 0, #000 76.5%, transparent 83%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%), linear-gradient(to bottom, #000 0, #000 76.5%, transparent 83%);
+  mask-composite:intersect}
+.scene-parcours .t-dev .cols{top:80.5%}
+.scene-parcours .t-dev .col::before{content:none}
+.scene-parcours .t-dev .col .tag{position:relative; padding-bottom:13px; font:italic 500 clamp(1.3rem, calc(var(--L) * .0138), 1.7rem)/1.15 var(--f-titre);
+  letter-spacing:.01em; color:var(--or-clair); text-shadow:none}
+.scene-parcours .t-dev .col .tag::after{content:""; position:absolute; left:50%; bottom:0; width:44px; height:1px; translate:-50% 0;
+  background:linear-gradient(to right, rgba(214,170,92,0), rgba(214,170,92,.95), rgba(214,170,92,0))}
+.scene-parcours .t-dev .col .txt{margin-top:11px; min-height:0; max-width:calc(var(--L) * .192); font-size:clamp(1rem, calc(var(--L) * .0108), 1.0625rem); font-weight:400; line-height:1.48; text-wrap:balance;
+  color:rgba(239,228,208,.82); text-shadow:none}
+.scene-parcours .t-dev .col .txt{min-height:calc(1.48em * 3)}
+@media (max-height:700px){.scene-parcours .t-dev .col .txt{min-height:calc(1.48em * 4)} .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 300px) / .805))}}
+.scene-parcours .t-dev .col .dec{margin-top:16px; min-width:min(172px, calc(var(--L) * .19))}
+/* les noms gravés dans le marbre : grands, appuyés, chacun dans la couleur de son parcours (comme son bouton),
+   avec un léger nuage clair derrière pour qu’ils se détachent des veines de la pierre (pas de cadre) */
+.scene-parcours .t-dev .grave{isolation:isolate; font-weight:700; font-size:clamp(1.35rem, calc(var(--L) * .0255), 2.8rem); letter-spacing:.13em;
+  -webkit-text-stroke:.35px currentColor; text-shadow:0 1px 0 rgba(255,248,232,.9), 0 -1px 1px rgba(0,0,0,.35)}
+.scene-parcours .t-dev .grave::before{content:""; position:absolute; inset:-.3em -.55em; z-index:-1; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,246,228,.72) 0%, rgba(255,246,228,.45) 55%, rgba(255,246,228,0) 100%); filter:blur(5px)}
+.scene-parcours .t-dev .g1{color:#0E5747} .scene-parcours .t-dev .g2{color:#A32604} .scene-parcours .t-dev .g3{color:#55257A} .scene-parcours .t-dev .g4{color:#4B5506}
+html.nuit .scene-parcours .t-dev .grave{text-shadow:0 1px 2px rgba(0,0,0,.55)}
+html.nuit .scene-parcours .t-dev .grave::before{background:radial-gradient(closest-side, rgba(255,240,212,.46) 0%, rgba(255,240,212,.26) 55%, rgba(255,240,212,0) 100%)}
+html.nuit .scene-parcours .t-dev .g1{color:#0F6653} html.nuit .scene-parcours .t-dev .g2{color:#B12C06} html.nuit .scene-parcours .t-dev .g3{color:#6A35A0} html.nuit .scene-parcours .t-dev .g4{color:#5A6608}
+/* texte agrandi (Aa) : un peu plus de place sous la pierre */
+html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .805))}
+@media (max-height:700px){html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 360px) / .805))}}
 </style>
 </head>
 <body>
@@ -735,8 +766,8 @@ html.nuit .t-fond img{filter:brightness(.62) saturate(.85)}
     <span class="grave g3" aria-hidden="true">Envol</span>
     <span class="grave g4" aria-hidden="true">Plume</span>
   <div class="cols">
-    <a class="col" href="/activite-physique-adaptee-domicile/"><h3 class="vh">Éveil</h3><p class="tag">Repartir de loin</p><p class="txt">Douleurs, maladie, handicap : on réveille le corps, à votre rythme.</p><span class="dec dec-eveil">Découvrir</span></a>
-    <a class="col" href="/remise-en-forme-domicile/"><h3 class="vh">Élan</h3><p class="tag">Retrouver la forme</p><p class="txt">Énergie, force, endurance : on s’y remet, et ça tient.</p><span class="dec dec-elan">Découvrir</span></a>
+    <a class="col" href="/activite-physique-adaptee-domicile/"><h3 class="vh">Éveil</h3><p class="tag">Repartir de loin</p><p class="txt">Douleurs, maladie, handicap&nbsp;: on réveille le corps, à votre rythme.</p><span class="dec dec-eveil">Découvrir</span></a>
+    <a class="col" href="/remise-en-forme-domicile/"><h3 class="vh">Élan</h3><p class="tag">Retrouver la forme</p><p class="txt">Énergie, force, endurance&nbsp;: on s’y remet, et ça tient.</p><span class="dec dec-elan">Découvrir</span></a>
     <a class="col" href="/preparation-physique-domicile/"><h3 class="vh">Envol</h3><p class="tag">Se dépasser</p><p class="txt">Vous entraîner plus intensément et viser plus haut.</p><span class="dec dec-envol">Découvrir</span></a>
     <a class="col" href="/coach-sportif-enfants/"><h3 class="vh">Plume</h3><p class="tag">Enfants et ados</p><p class="txt">Bouger en s’amusant, prendre confiance, progresser.</p><span class="dec dec-plume">Découvrir</span></a>
   </div>
