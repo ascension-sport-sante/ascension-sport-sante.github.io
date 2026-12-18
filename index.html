@@ -900,6 +900,34 @@ html.ant:is(#_a #_b #_c,html) #formules #ai-t .ti{font-style:italic!important;fo
 html.ant:is(#_a #_b #_c,html) #on-en-parle #fp-t .ti{font-style:italic!important;color:var(--l-r)!important}
 html.ant:is(#_a #_b #_c,html) #on-en-parle #fp-t::after{width:96px!important;background:linear-gradient(90deg,var(--l-r),color-mix(in srgb,var(--a-o) 70%,transparent) 45%,transparent)!important}
 html.ant.peint-jour:is(#_a #_b #_c,html) #formules .lunes-titre .ti{color:var(--a-t)!important}
+html.ant.peint-jour:is(#_a #_b #_c,html) body{background-color:#e6d8bc!important}
+html.ant:not(.peint-jour):is(#_a #_b #_c,html) body{background-color:#1b2a44!important}
+html.ant:is(#_a #_b #_c,html) #apropos .pasbon li .pb-n b{-webkit-text-stroke:.35px currentColor!important;paint-order:stroke fill!important}
+html.ant.peint-jour:is(#_a #_b #_c,html) #apropos .pasbon li .pb-n b{color:#21170e!important}
+html.ant:not(.peint-jour):is(#_a #_b #_c,html) #apropos .pasbon li .pb-n b{color:#FFF7EA!important}
+html.ant:is(#_a #_b #_c,html) .hero .h-conf li{font-size:18px!important;font-weight:700!important}
+html.ant:is(#_a #_b #_c,html) .hero .h-conf li::before{width:20px!important;height:20px!important}
+html.ant.peint-jour:is(#_a #_b #_c,html) .hero .h-conf li,html.ant.peint-jour:is(#_a #_b #_c,html) .hero .h-conf li a{color:#21170e!important}
+html.ant:not(.peint-jour):is(#_a #_b #_c,html) .hero .h-conf li,html.ant:not(.peint-jour):is(#_a #_b #_c,html) .hero .h-conf li a{color:#FFF7EA!important}
+html.ant:is(#_a #_b #_c,html) #prestations .card-p p:not(.cp-tag){font-size:17px!important;font-weight:600!important}
+html.ant.peint-jour:is(#_a #_b #_c,html) #prestations .card-p p:not(.cp-tag){color:#21170e!important}
+html.ant:not(.peint-jour):is(#_a #_b #_c,html) #prestations .card-p p:not(.cp-tag){color:#FFF7EA!important}
+html.ant:is(#_a #_b #_c,html) #formules .lune-c .lune-v b{font-size:26px!important}
+html.ant:is(#_a #_b #_c,html) #formules .lune-c .lune-det{margin-top:5px!important}
+html.ant:is(#_a #_b #_c,html) #formules .ai-boite .ai-r1 b{font-size:32px!important}
+html.ant:is(#_a #_b #_c,html) #formules .ai-boite .ai-r2 b{font-size:23px!important}
+html.ant:is(#_a #_b #_c,html) #formules .ai-boite .ai-r3 b{font-size:30px!important}
+html.ant:is(#_a #_b #_c,html) #on-en-parle .prix-fin b{font-size:2.1em!important}
+html.ant:is(#_a #_b #_c,html) #on-en-parle .prix-fin .pvx strong{font-size:1.62em!important}
+html.ant.peint-jour:is(#_a #_b #_c,html) .hero .slogan em{color:#7a5019!important}
+html.ant.peint-jour:is(#_a #_b #_c,html) .hero .lede .mc,html.ant.peint-jour:is(#_a #_b #_c,html) .hero .lede .nw{color:#5a3a10!important}
+html.ant.peint-jour:is(#_a #_b #_c,html) #prestations h2.rv .ti,html.ant.peint-jour:is(#_a #_b #_c,html) #apropos h2 .ti,html.ant.peint-jour:is(#_a #_b #_c,html) #formules #ai-t .ti{color:#4e320d!important}
+html.ant.peint-jour:is(#_a #_b #_c,html) #apropos .pasbon-t,html.ant.peint-jour:is(#_a #_b #_c,html) #apropos .creds-t{color:#4e320d!important}
+html.ant.peint-jour:is(#_a #_b #_c,html) #apropos .col-txt .mc{color:#3f290a!important}
+html.ant.peint-jour:is(#_a #_b #_c,html) #formules .ai-r2,html.ant.peint-jour:is(#_a #_b #_c,html) #formules .ai-r2 :is(span,b){color:#5a3a10!important}
+html.ant.peint-jour:is(#_a #_b #_c,html) #on-en-parle .mc{color:#5a3a10!important}
+html.ant:is(#_a #_b #_c,html) #on-en-parle>.wrap{padding-bottom:120px!important}
+html.ant:is(#_a #_b #_c,html).confort #on-en-parle>.wrap{padding-bottom:40px!important}
 </style><style>span.nw, span.nw-t{all:unset !important} span.nw{white-space:nowrap !important}</style><style>.theme-btn.tb-pied{opacity:0; pointer-events:none}</style><svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="inkedge"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
 </svg>
@@ -1487,11 +1515,20 @@ var a=f[0],z=f[f.length-1],act=document.activeElement;
 if(!m.contains(act)){e.preventDefault();(e.shiftKey?z:a).focus();return}
 if(e.shiftKey&&act===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&act===z){e.preventDefault();a.focus()}},true)})();
 
-/* Tableaux de l'accueil (PC) : après le chargement de la page, les images des sections suivantes (thème affiché seulement) sont téléchargées une à une pendant les temps morts ; quand la section approche, son tableau sort du cache et ne paraît jamais vide (défilement rapide, lien interne). */
+/* Accueil (bureau) : les tableaux sont posés plus tôt et décodés d'avance, pour qu'un défilement rapide ne montre jamais de zone vide. Même qualité d'image. */
 (function(){if(!matchMedia("(min-width:1200px)").matches)return;var D=document,H=D.documentElement;if(!H.classList.contains("ant"))return;
-var oisif=window.requestIdleCallback||function(f){return setTimeout(f,120)},L=[];
-function suite(){var u=L.shift();if(!u)return;var i=new Image();i.onload=i.onerror=function(){oisif(suite)};i.src=u}
-function go(){var t=H.classList.contains("peint-jour")?"jour":"nuit";var ph=D.querySelector("#apropos .ph-"+(t==="jour"?"clair":"sombre"));if(ph)ph.loading="eager";[].forEach.call(D.querySelectorAll(".ant-s[data-scene]"),function(x){var a=x.getAttribute("data-an");if(a&&x.getAttribute("data-scene")===a){L.push("/fond/ant/"+a+"-"+t+"-f.webp","/fond/ant/"+a+"-"+t+".webp");if(/formules$/.test(a))L.push("/fond/ant/"+a+"-ciel-"+t+".webp","/fond/ant/"+a+"-marbre-"+t+".webp")}});oisif(suite,{timeout:2500})}
+var S=[].slice.call(D.querySelectorAll(".ant-s[data-scene]")).filter(function(e){var a=e.getAttribute("data-an");return a&&e.getAttribute("data-scene")===a});
+/* Ces sections sont prises en charge ici (ant.js les ignore : data-scene ≠ data-an). */
+S.forEach(function(e){e.setAttribute("data-scene","~")});
+function poser(e){if(e.getAttribute("data-scene")!=="~")return;var n="/fond/ant/"+e.getAttribute("data-an"),s=e.style;
+s.setProperty("--an-j","url("+n+"-jour.webp)");s.setProperty("--an-n","url("+n+"-nuit.webp)");s.setProperty("--an-fj","url("+n+"-jour-f.webp)");s.setProperty("--an-fn","url("+n+"-nuit-f.webp)");e.removeAttribute("data-scene")}
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){poser(x.target);io.unobserve(x.target)}})},{rootMargin:"150% 0px"});S.forEach(function(e){io.observe(e)})}else S.forEach(poser);
+var oisif=window.requestIdleCallback||function(f){return setTimeout(f,60)},F=[];
+function decoder(u,fin){var i=new Image();i.decoding="async";i.src=u;var ok=function(){fin()};if(i.decode)i.decode().then(ok,ok);else i.onload=i.onerror=ok}
+function suite(){var u=F.shift();if(u)decoder(u,function(){oisif(suite,{timeout:400})})}
+function go(){var t=H.classList.contains("peint-jour")?"jour":"nuit";var ph=D.querySelector("#apropos .ph-"+(t==="jour"?"clair":"sombre"));if(ph)ph.loading="eager";
+S.forEach(function(e){poser(e);var a="/fond/ant/"+e.getAttribute("data-an");F.push(a+"-"+t+".webp");if(/formules$/.test(a))F.push(a+"-ciel-"+t+".webp",a+"-marbre-"+t+".webp")});
+suite();suite()}
 if(D.readyState==="complete")go();else addEventListener("load",go)})();
 
 /* Questionnaire de l'accueil (ordinateur ≥ 1200 px) : panneau indépendant, fermeture par ×, Échap ou clic hors du panneau, focus gardé dedans puis rendu au bouton. Sur téléphone, rien ne change. */
