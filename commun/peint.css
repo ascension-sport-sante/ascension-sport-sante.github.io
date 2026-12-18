@@ -1,0 +1,395 @@
+/* Pages intérieures sur ordinateur (≥ 1200 px) : tableaux peints, médaillons Renaissance, matières de l'accueil.
+   Chargé avec media="(min-width:1200px)" : le téléphone et la tablette ne l'appliquent jamais.
+   La disposition des pages ne change pas. Le texte est posé sur les tableaux avec un léger nuage, jamais un cadre.
+   Les tableaux se fondent l'un dans l'autre (bord « au pinceau »), une lumière dorée prolonge la plus vive des deux,
+   et une brume ou une poussière lente lie certaines jonctions. Tout mouvement s'arrête hors écran et en mouvement réduit. */
+
+/* polices de l'accueil (téléchargées seulement si elles servent) */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 700;font-display:swap;src:url(/accueil/polices/CormorantGaramond-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 700;font-display:swap;src:url(/accueil/polices/CormorantGaramond-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500 700;font-display:swap;src:url(/accueil/polices/CormorantGaramond-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 700;font-display:swap;src:url(/accueil/polices/SourceSans3-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 700;font-display:swap;src:url(/accueil/polices/SourceSans3-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Source Sans 3';font-style:italic;font-weight:400 700;font-display:swap;src:url(/accueil/polices/SourceSans3-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+@media (min-width:1200px){
+html.peint{--night:#120C07;--navy:#1A130C;--indigo:#241A12;--card:rgba(27,20,13,.82);--silver:#EFE3C8;--mist:#DCCBA9;--gold:#D2A95E;--gold-soft:rgba(210,169,94,.16);--line:rgba(237,205,138,.18);--surface:rgba(27,20,13,.86);--surface-2:#241A12;--text:#EFE3C8;--text-2:#E6D6B8;--strong:#FFF6E4;--line-2:rgba(237,205,138,.34);--gold-hover:#EDCD8A;--on-gold:#1A1209;--cl-bord:rgba(210,169,94,.62);--cl-fond:rgba(22,15,9,.5);--cl-survol:rgba(210,169,94,.16);
+  --f-display:'Cormorant Garamond',Georgia,'Times New Roman',serif;--f-body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  --parchemin:#F4EAD5;--or:#D2A95E;--or-clair:#EDCD8A;--bronze:#A27A44;--bronze-fonce:#76531F;--cire:#8F2B1F;--p-encre:#2B1E14;--p-encre-2:#5B4532;--marbre:#F2EBDF;
+  --p-fond:#120C07;--p-nuage:rgba(12,8,5,.6);--p-ombre:0 1px 3px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.55);
+  --papier:url(/accueil/img/papier.webp) 0 0/320px repeat,linear-gradient(170deg,#F6F0E5 0%,#F2EBDF 50%,#E9DFCC 100%);
+  --anneau:0 0 0 1px rgba(162,122,68,.75),0 0 0 8px rgba(210,169,94,.28),0 36px 60px -30px rgba(0,0,0,.9)}
+html.peint body{background:var(--p-fond);font-family:var(--f-body)}
+html.peint .voile,html.peint .grain,html.peint canvas#gl,html.peint .gl-wrap{display:none!important}
+html.peint body::after{display:none!important}
+/* anciens décors des fonds bleus : remplacés par les tableaux et leurs jonctions */
+html.peint :is(.m-aura,.kseam,.m-reflet,.fondvid,.bes-fond){display:none!important}
+/* les pages « situation » commencent sous l'en-tête : leur premier tableau remonte jusqu'en haut */
+html.peint .bes-hero.peint-s{--monte:140px}
+
+/* ================= les tableaux ================= */
+html.peint .peint-s{--fond:none;--jh:0px;--jb:0px;--ext:360px;position:relative;isolation:isolate;background:none!important;background-color:transparent!important}
+html.peint .peint-s.pro-sec{min-height:calc(78vh - var(--hd,59px));padding-block:88px}
+/* le tableau, sa toile commune et son glacis ; il se prolonge sous le haut de la section suivante */
+html.peint .peint-s:not(.sans-fond)::after{content:""!important;display:block!important;position:absolute!important;z-index:-2!important;left:0!important;right:0!important;top:calc(-1 * var(--monte,0px))!important;bottom:calc(-1 * var(--ext))!important;width:auto!important;height:auto!important;margin:0!important;transform:none!important;border-radius:0!important;opacity:1!important;filter:none!important;animation:none!important;box-shadow:none!important;border:0!important;pointer-events:none;
+  background:
+    url(/fond/peint/fibres.webp) 0 0/256px repeat,
+    var(--p-voile,linear-gradient(rgba(14,9,5,var(--v,.22)),rgba(14,9,5,var(--v,.22)))),
+    var(--fond) var(--pos,center)/cover no-repeat;
+  background-color:var(--p-fond);
+  -webkit-mask:url(/fond/peint/bord-1.webp) 0 0/100% var(--jh) no-repeat,linear-gradient(#000,#000) 0 calc(var(--jh) - 1px)/100% calc(100% - var(--jh) - var(--jb) + 2px) no-repeat,url(/fond/peint/bord-bas.webp) 0 100%/100% var(--jb) no-repeat;
+          mask:url(/fond/peint/bord-1.webp) 0 0/100% var(--jh) no-repeat,linear-gradient(#000,#000) 0 calc(var(--jh) - 1px)/100% calc(100% - var(--jh) - var(--jb) + 2px) no-repeat,url(/fond/peint/bord-bas.webp) 0 100%/100% var(--jb) no-repeat}
+html.peint .peint-s.jm2:not(.sans-fond)::after{-webkit-mask-image:url(/fond/peint/bord-2.webp),linear-gradient(#000,#000),url(/fond/peint/bord-bas.webp);mask-image:url(/fond/peint/bord-2.webp),linear-gradient(#000,#000),url(/fond/peint/bord-bas.webp)}
+html.peint .peint-s.jm3:not(.sans-fond)::after{-webkit-mask-image:url(/fond/peint/bord-3.webp),linear-gradient(#000,#000),url(/fond/peint/bord-bas.webp);mask-image:url(/fond/peint/bord-3.webp),linear-gradient(#000,#000),url(/fond/peint/bord-bas.webp)}
+/* le dernier tableau se fond dans le pied de page (il passe sous les sections sans tableau qui le suivent) */
+html.peint .peint-s.peint-fin{--jb:240px;--ext:0px}
+html.peint .peint-s.peint-fin[data-suite]{--jb:300px}
+html.peint footer.pied{position:relative;z-index:5}
+html.peint .sans-fond{position:relative;z-index:1}
+/* nuit : les tableaux sont assombris, la lumière reste chaude */
+html.peint:not(.peint-jour) .peint-s:not(.sans-fond)::after{background:
+    url(/fond/peint/fibres.webp) 0 0/256px repeat,
+    linear-gradient(rgba(8,5,3,.46),rgba(8,5,3,.46)),
+    var(--p-voile,linear-gradient(rgba(14,9,5,var(--v,.22)),rgba(14,9,5,var(--v,.22)))),
+    var(--fond) var(--pos,center)/cover no-repeat;background-color:var(--p-fond)}
+/* haut de page : un voile doux du côté du texte */
+html.peint :is(.p-hero,.bes-hero).peint-s{--p-voile:linear-gradient(90deg,rgba(14,9,5,.7) 0,rgba(14,9,5,.42) 36%,rgba(14,9,5,.06) 62%,rgba(14,9,5,0) 100%)}
+html.peint .p-hero.peint-s.flip{--p-voile:linear-gradient(270deg,rgba(14,9,5,.7) 0,rgba(14,9,5,.42) 36%,rgba(14,9,5,.06) 62%,rgba(14,9,5,0) 100%)}
+html.peint .p-hero.tarif.peint-s,html.peint :is(.p-hero,.bes-hero).peint-s.centre{--p-voile:linear-gradient(rgba(14,9,5,.3),rgba(14,9,5,.3))}
+
+/* ---- jonctions : la lumière la plus vive des deux tableaux se prolonge, une brume ou une poussière lente lie les deux ---- */
+html.peint .peint-s.j:not(.cta-final)::before{content:""!important;display:block!important;position:absolute!important;z-index:-1!important;pointer-events:none;left:-5%!important;right:-5%!important;top:-48px!important;bottom:auto!important;width:auto!important;height:calc(var(--jh) + 48px)!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;
+  background:var(--j-tex,none),radial-gradient(ellipse 30% 58% at var(--lx,50%) 46%,rgb(var(--lc,236 190 112) / var(--la,.2)),rgb(var(--lc,236 190 112) / 0) 72%);
+  -webkit-mask:linear-gradient(transparent,#000 22%,#000 70%,transparent);mask:linear-gradient(transparent,#000 22%,#000 70%,transparent);
+  animation:j-souffle 38s ease-in-out infinite alternate}
+html.peint .peint-s.j-brume{--j-tex:radial-gradient(ellipse 36% 24% at 20% 60%,rgba(242,228,204,.14),rgba(242,228,204,0) 70%),radial-gradient(ellipse 32% 20% at 72% 44%,rgba(242,228,204,.11),rgba(242,228,204,0) 70%),radial-gradient(ellipse 58% 16% at 48% 68%,rgba(242,228,204,.09),rgba(242,228,204,0) 72%)}
+html.peint .peint-s.j-poussiere{--j-tex:url(/fond/peint/poussiere.webp) 0 0/512px repeat}
+html.peint .peint-s.j-poussiere:not(.cta-final)::before{animation-name:j-poussiere;animation-duration:46s}
+@keyframes j-souffle{from{transform:translate3d(-1.6%,0,0)}to{transform:translate3d(1.6%,-5px,0)}}
+@keyframes j-poussiere{from{transform:translate3d(-1%,10px,0)}to{transform:translate3d(1.2%,-14px,0)}}
+@supports (animation-timeline:view()){
+  html.peint .peint-s.j:not(.cta-final)::before{animation:j-souffle 38s ease-in-out infinite alternate,j-lueur linear both;animation-timeline:auto,view();animation-range:normal,cover 0% cover 100%}
+  html.peint .peint-s.j-poussiere:not(.cta-final)::before{animation:j-poussiere 46s ease-in-out infinite alternate,j-lueur linear both;animation-timeline:auto,view();animation-range:normal,cover 0% cover 100%}
+  @keyframes j-lueur{0%{opacity:.45}40%{opacity:1}60%{opacity:1}100%{opacity:.6}}
+}
+html.peint .hors-ecran.j::before{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){html.peint .peint-s.j::before{animation:none!important;opacity:.85}}
+
+/* ================= le texte sur les tableaux ================= */
+html.peint .peint-s :is(h1,h2,h3,p,li,summary,dt,dd,blockquote,figcaption,.eyebrow,.fil,label,small){text-shadow:var(--p-ombre)}
+html.peint .peint-s :is(.btn,.btn *,button,button *){text-shadow:none}
+html.peint .peint-s :is(h1,h2){color:#FBF1DC;font-family:var(--f-display);font-weight:600;letter-spacing:-.005em}
+html.peint .peint-s h3{font-family:var(--f-display);font-weight:600}
+html.peint .peint-s h1{font-size:clamp(3rem,4.1vw,4.4rem);line-height:1.04}
+html.peint .peint-s h2{font-size:clamp(2.4rem,3.1vw,3.3rem);line-height:1.08}
+html.peint .peint-s .eyebrow{color:#EDCD8A;font:italic 600 1.35rem/1.2 var(--f-display);letter-spacing:.01em;text-transform:none}
+html.peint .peint-s .eyebrow::before{content:"";display:inline-block;width:22px;height:20px;margin-right:.45em;vertical-align:-3px;background:url(/accueil/img/laurier.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+html.peint .peint-s p{font-size:max(1.0625rem,1em)}
+/* nuage léger derrière le texte du haut (remplace la plaque sombre) */
+html.peint .p-hero .txt::before{inset:-46px -70px!important;border-radius:50%!important;box-shadow:none!important;filter:blur(12px);
+  background:radial-gradient(closest-side,rgba(12,8,5,.55),rgba(12,8,5,.32) 62%,rgba(12,8,5,0))!important;display:block!important}
+html.peint .sec-head{position:relative;isolation:isolate}
+html.peint .peint-s .sec-head::before{content:"";position:absolute;inset:-26px -12%;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(12px);
+  background:radial-gradient(closest-side,var(--p-nuage),rgba(12,8,5,.3) 60%,rgba(12,8,5,0))}
+/* nuage commun : les blocs de texte longs posés sur la peinture */
+html.peint .peint-s :is(.peurs,.acc,.chemin,.voies,.pillars,.scrolls,.bes-situ,.cha-p,.apr-terrain,.maki-l,.r-plus,.medecin,.bes-medecin,.sources,.ema){position:relative;isolation:isolate}
+html.peint .peint-s :is(.peurs,.acc,.chemin,.voies,.pillars,.scrolls,.bes-situ,.cha-p,.apr-terrain,.medecin,.ema)::after{content:"";position:absolute;inset:-34px -64px;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(16px);
+  background:radial-gradient(closest-side,rgba(12,8,5,.64),rgba(12,8,5,.42) 64%,rgba(12,8,5,0))}
+
+/* ---- « ce qui vous inquiète / ce que je fais » : lignes sans boîtes, coches de l'accueil ---- */
+html.peint .aida .peurs{gap:0}
+html.peint .aida .peurs-h{color:#EDCD8A;padding-bottom:10px;font-family:var(--f-display);font-style:italic;font-size:1.2rem;letter-spacing:0;text-transform:none}
+html.peint .aida .peurs-r{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:18px 26px;border-top:1px solid rgba(237,205,138,.24)!important}
+html.peint .aida .peurs-r:last-child{border-bottom:1px solid rgba(237,205,138,.24)!important}
+html.peint .aida .peurs-q{color:#FBF1DC;font-family:var(--f-display);font-size:1.3rem;font-weight:600}
+html.peint .aida .peurs-a{color:#EFE3C8}
+html.peint .aida .peurs-a::before{background:url(/accueil/img/coche.webp) center/contain no-repeat!important;color:transparent!important;border:0!important;box-shadow:none!important;width:26px!important;height:26px!important}
+html.peint .aida .peurs-ex{position:relative}
+
+/* ---- questions : filets dorés, sans boîtes ---- */
+html.peint .peint-s :is(.acc-i,details.maki){background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;border-top:1px solid rgba(237,205,138,.26)!important}
+html.peint .peint-s :is(.acc-i,details.maki):last-child{border-bottom:1px solid rgba(237,205,138,.26)!important}
+html.peint .peint-s :is(.acc-i,details.maki) summary{color:#FBF1DC;font-family:var(--f-display);font-size:1.3rem;font-weight:600}
+html.peint .peint-s :is(.acc-r,.maki) p{color:#EFE3C8}
+html.peint .peint-s :is(.acc-i,details.maki) summary :is(svg,.chev,i){color:#EDCD8A}
+html.peint .peint-s .maki-l,html.peint .peint-s :has(> details.maki){position:relative;isolation:isolate}
+html.peint .peint-s :has(> details.maki)::after{content:"";position:absolute;inset:-40px -80px;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(18px);
+  background:radial-gradient(closest-side,rgba(12,8,5,.66),rgba(12,8,5,.46) 70%,rgba(12,8,5,0))}
+
+/* ---- cartes et encadrés posés sur la peinture : plus de boîte, le nuage commun porte le texte ---- */
+html.peint .peint-s :is(.et-t,.medecin,.bes-medecin,.bes-situ,.cha-p,.voie-c,.apr-terrain li,.r-plus li,.pillar,.scroll){background:none!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+html.peint .peint-s :is(.et-t,.voie-c,.pillar,.scroll) :is(h3,b,strong){color:#FBF1DC}
+html.peint .peint-s .medecin{border-top:1px solid rgba(237,205,138,.3)!important;border-bottom:1px solid rgba(237,205,138,.3)!important;border-radius:0!important}
+html.peint .peint-s .bes-situ li::before{background:url(/accueil/img/laurier.webp) center/contain no-repeat!important;color:transparent!important;border:0!important}
+
+/* ---- citations (OMS, HAS, CSP) : la feuille de papier de l'accueil, encre sombre, guillemet de bronze ---- */
+html.peint .peint-s figure.washi-c{background:var(--papier)!important;box-shadow:var(--anneau)!important;border:0!important;border-radius:6px!important;color:var(--p-encre);position:relative}
+html.peint .peint-s figure.washi-c *{text-shadow:none!important}
+html.peint .peint-s figure.washi-c :is(blockquote,p,q){color:var(--p-encre)!important;font-family:var(--f-display);font-size:1.32rem;line-height:1.4;font-weight:600}
+html.peint .peint-s figure.washi-c :is(figcaption,cite,small){color:var(--p-encre-2)!important;font-family:var(--f-body)}
+html.peint .peint-s figure.washi-c a{color:var(--cire)!important}
+html.peint .peint-s figure.washi-c::before{content:"";position:absolute;left:-18px;top:-20px;width:46px;height:46px;background:url(/fond/med/guillemet.webp) center/contain no-repeat;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+html.peint .peint-s figure.washi-c :is(.k,.src-k,b:first-child){color:var(--bronze-fonce)!important;font-family:'Cinzel',var(--f-display);letter-spacing:.14em}
+
+/* ---- boutons : la cire rouge de l'accueil (sans la lanterne animée ni la couche dorée) ---- */
+html.peint body .btn.btn.btn.btn:not(.ghost),html.peint body .nv-cta.nv-cta.nv-cta.nv-cta,html.peint body .sm-cta.sm-cta.sm-cta{
+  background-image:radial-gradient(120% 140% at 30% 20%,#B4472F 0%,#8F2B1F 55%,#6A1D14 100%)!important;color:#FCF0DC!important;border-color:transparent!important;border-radius:999px!important;text-shadow:none!important;font-family:var(--f-body)!important;font-weight:700!important;
+  box-shadow:inset 0 1px 0 rgba(255,214,170,.35),inset 0 -2px 0 rgba(0,0,0,.25),0 0 0 1px rgba(237,205,138,.55),0 10px 24px -10px rgba(0,0,0,.8)!important}
+html.peint .btn:not(.ghost)::after,html.peint .btn:not(.ghost)::before,html.peint .sm-cta::after,html.peint .sm-cta::before{display:none!important;animation:none!important}
+html.peint body .btn.btn.btn.btn:not(.ghost):hover,html.peint body .nv-cta.nv-cta.nv-cta.nv-cta:hover{filter:brightness(1.1)}
+html.peint .btn :is(svg,path){stroke:currentColor}
+html.peint body .btn.btn.ghost{color:#F4E6C8!important;border-color:rgba(237,205,138,.6)!important;background:rgba(18,12,7,.35)!important;border-radius:999px!important}
+
+/* ---- bouton clair / sombre : « jour » = tableaux pleins, « nuit » = tableaux assombris ---- */
+html.peint-jour .theme-btn .lune,html.peint-jour .theme-alt .lune{display:block!important}
+html.peint-jour .theme-btn .soleil,html.peint-jour .theme-alt .soleil{display:none!important}
+
+/* ================= médaillons Renaissance ================= */
+/* l'ancien dessin disparaît, le nouveau médaillon (avec son propre anneau d'or) prend sa place */
+html.peint :is(svg.vg,.c-med > svg){background:var(--med,none) center/contain no-repeat;overflow:visible}
+html.peint :is(svg.vg,.c-med > svg) > *{display:none}
+html.peint :is(.vgx,.c-med,.bes-lune .vgx){box-shadow:none!important;background:none!important;border:0!important}
+html.peint .c-med{filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+html.peint .vgx{filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+/* d'après le dessin remplacé */
+html.peint :is(svg.vg,svg):has(use[href^="#vg-sante"]){--med:url(/fond/med/eveil.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-forme"]){--med:url(/fond/med/elan.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-aube"]){--med:url(/fond/med/envol.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-enfant"]){--med:url(/fond/med/plume.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-force"]){--med:url(/fond/med/muscles.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-cardio"]){--med:url(/fond/med/coeur.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-coord"]){--med:url(/fond/med/cerveau.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-eau"]){--med:url(/fond/med/genou.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-lanterne"]){--med:url(/fond/med/lampe.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-zen"]){--med:url(/fond/med/maison.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-fuji"]){--med:url(/fond/med/objectif.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-pagode"]){--med:url(/fond/med/halteres.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-fude"]){--med:url(/fond/med/protege.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-koi"]){--med:url(/fond/med/protege.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-daruma"]){--med:url(/fond/med/relever.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-bambou"]){--med:url(/fond/med/temple.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-sakura"]){--med:url(/fond/med/rameau.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-cascade"]){--med:url(/fond/med/fontaine.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-pont"]){--med:url(/fond/med/pont.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vgm-cible"]){--med:url(/fond/med/cible.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vgm-main"]){--med:url(/fond/med/protege.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vgm-salut"]){--med:url(/fond/med/amphore.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vgm-parole"]){--med:url(/fond/med/lanterne.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vgm-sceau"]){--med:url(/fond/med/suivi.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vgm-cordee"]){--med:url(/fond/med/objectif.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vgm-visite"]){--med:url(/fond/med/maison.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vgm-coeur"]){--med:url(/fond/med/coeur.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vgm-progres"]){--med:url(/fond/med/progression.webp)}
+/* d'après la place (un même dessin servait à plusieurs idées) */
+html.peint .etape:nth-child(5) svg.vg{--med:url(/fond/med/progression.webp)}
+html.peint .chemin:not(.frise) .etape:nth-child(1) svg.vg{--med:url(/fond/med/protege.webp)}
+html.peint .chemin:not(.frise) .etape:nth-child(3) svg.vg{--med:url(/fond/med/halteres.webp)}
+html.peint .chemin:not(.frise) .etape:nth-child(4) svg.vg{--med:url(/fond/med/progression.webp)}
+html.peint .bes-hero .chemin .etape:nth-child(1) svg.vg{--med:url(/fond/med/suivi.webp)}
+html.peint .pillars .pillar:nth-child(1) svg.vg{--med:url(/fond/med/muscles.webp)}
+html.peint .pillars .pillar:nth-child(2) svg.vg{--med:url(/fond/med/genou.webp)}
+html.peint .pillars .pillar:nth-child(3) svg.vg{--med:url(/fond/med/coeur.webp)}
+html.peint .pillars .pillar:nth-child(4) svg.vg{--med:url(/fond/med/cerveau.webp)}
+html.peint .scrolls .scroll:nth-child(1) svg.vg{--med:url(/fond/med/cible.webp)}
+html.peint .scrolls .scroll:nth-child(2) svg.vg{--med:url(/fond/med/relever.webp)}
+html.peint .scrolls .scroll:nth-child(3) svg.vg{--med:url(/fond/med/protege.webp)}
+html.peint .scrolls .scroll:nth-child(4) svg.vg{--med:url(/fond/med/amphore.webp)}
+html.peint .scrolls .scroll:nth-child(5) svg.vg{--med:url(/fond/med/lanterne.webp)}
+html.peint .scrolls .scroll:nth-child(6) svg.vg{--med:url(/fond/med/suivi.webp)}
+html.peint .scrolls .scroll:nth-child(7) svg.vg{--med:url(/fond/med/pont.webp)}
+html.peint .ema-b:has(use[href^="#vg-sante"]) svg.vg{--med:url(/fond/med/vitalite.webp)}
+html.peint .ema-b:has(use[href^="#vgm-parole"]) svg.vg{--med:url(/fond/med/amphore.webp)}
+html.peint .ema-b:has(use[href^="#vg-pagode"]) svg.vg{--med:url(/fond/med/maison.webp)}
+html.peint .apr-terrain li:has(use[href^="#vg-enfant"]) svg.vg{--med:url(/fond/med/dauphins.webp)}
+html.peint .apr-terrain li:has(use[href^="#vg-pagode"]) svg.vg{--med:url(/fond/med/relever.webp)}
+html.peint .ap-et:has(use[href^="#vg-aube"]) svg.vg{--med:url(/fond/med/protege.webp)}
+/* pages situation : le médaillon du haut */
+html.peint .bes-lune .halo{display:none}
+html.peint .bes-lune .vgx{width:118px!important;height:118px!important}
+html.peint .bes-lune svg.vg{width:100%!important;height:100%!important}
+html.peint .bes-hero:has(use[href^="#vg-daruma"]) .bes-lune svg.vg{--med:url(/fond/med/g/maison.webp)}
+html.peint .bes-hero:has(use[href^="#vg-bambou"]) .bes-lune svg.vg{--med:url(/fond/med/g/temple.webp)}
+html.peint .bes-hero:has(use[href^="#vg-aube"]) .bes-lune svg.vg{--med:url(/fond/med/g/olivier.webp)}
+html.peint .bes-hero .bes-lune svg.vg:has(use[href^="#vg-fude"]){--med:url(/fond/med/g/suivi.webp)}
+
+/* parcours et « Qui suis-je ? » : le grand médaillon = l'emblème du parcours ; le petit = la silhouette dorée sur bronze */
+html.peint .moon[data-moon]::before{content:""!important;display:block!important;position:absolute;inset:0;border-radius:50%;box-shadow:none!important;opacity:1!important;
+  background:var(--emb) center/contain no-repeat!important;filter:drop-shadow(0 22px 30px rgba(0,0,0,.6))}
+html.peint .moon[data-moon]::after{display:none!important}
+html.peint .moon[data-moon] > .halo{display:none!important}
+html.peint .moon[data-moon="2"]{--emb:url(/fond/med/g/eveil.webp);--sil:url(/fond/peint/silor-2.webp)}
+html.peint .moon[data-moon="1"]{--emb:url(/fond/med/g/elan.webp);--sil:url(/fond/peint/silor-1.webp)}
+html.peint .moon[data-moon="8"]{--emb:url(/fond/med/g/envol.webp);--sil:url(/fond/peint/silor-8.webp)}
+html.peint .moon[data-moon="0"]{--emb:url(/fond/med/g/plume.webp);--sil:url(/fond/peint/silor-0.webp)}
+html.peint .moon[data-moon="3"]{--emb:url(/fond/med/g/lampe.webp);--sil:url(/fond/peint/silor-3.webp)}
+html.peint .moon[data-moon] .tag.vgt{border-radius:50%;background:var(--sil) center 58%/auto 60% no-repeat,url(/fond/med/disque.webp) center/contain no-repeat!important;box-shadow:none!important;border:0!important;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+html.peint .moon[data-moon] .tag.vgt svg{display:none}
+html.peint .moon.est-m[data-moon="7"]::before{background:url(/fond/peint/silor-7.webp) center 56%/auto 58% no-repeat,url(/fond/med/disque.webp) center/contain no-repeat!important}
+/* Tarifs : les quatre médaillons des formules */
+html.peint .lune-c .m-med{background:var(--med) center/contain no-repeat;box-shadow:none!important;border:0!important;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+html.peint .lune-c .m-med img{opacity:0}
+html.peint #lc-nouvelle-lune{--med:url(/fond/med/aube.webp)}
+html.peint #lc-clair-de-lune{--med:url(/fond/med/eclat.webp)}
+html.peint #lc-trois-lunes{--med:url(/fond/med/zenith.webp)}
+html.peint #lc-eclipse{--med:url(/fond/med/eclipse.webp)}
+
+/* ================= Tarifs : les cartes de l'accueil (papier, cadre de bronze, encre) ================= */
+/* (deux identifiants dans le sélecteur : les anciennes couleurs par carte en ont deux) */
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse){--g:none;--glow:none;color:var(--p-encre)!important;background:none!important;border:20px solid transparent!important;border-image:url(/accueil/img/cadre_carte.webp) 46 fill / 20px stretch!important;border-radius:0!important;box-shadow:none!important;outline:0;padding:16px 10px 14px!important;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse)::before,html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse)::after{display:none!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) *{text-shadow:none!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) :is(h3,p,span,small,em,strong,b){color:var(--p-encre)!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) h3{font:600 2.5rem/1 var(--f-display)!important;letter-spacing:0!important;font-variant-numeric:lining-nums}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-nom{font:600 .98rem/1.3 var(--f-body)!important;letter-spacing:0!important;color:var(--p-encre-2)!important;text-transform:none!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) :is(.lune-tag,.lune-tag em){font:italic 600 1.22rem/1.3 var(--f-display)!important;color:var(--p-encre-2)!important;text-wrap:balance}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-p b{font:700 3.2rem/1 var(--f-display)!important;font-variant-numeric:lining-nums}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-p b small{font-size:.55em!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-p span{font:600 1rem/1.2 var(--f-body)!important;color:var(--p-encre-2)!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-v b{display:inline-block;margin-top:8px;padding:6px 14px!important;border-radius:12px!important;background:rgba(143,43,31,.09)!important;border:1px solid rgba(143,43,31,.32)!important;box-shadow:none!important;text-decoration:none!important;font:600 1.02rem/1.3 var(--f-body)!important;color:#6E1F16!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-v b::before{display:none!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-v b sup,html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-v b sup *{color:var(--cire)!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre#lc-trois-lunes{filter:drop-shadow(0 0 26px rgba(237,205,138,.35)) drop-shadow(0 26px 30px rgba(0,0,0,.6))}
+html.peint #p-tarifs .lunes-g .lune-c.offre#lc-trois-lunes .lune-badge{background:linear-gradient(180deg,#B4472F,var(--cire))!important;color:#FCF0DC!important;border:0!important;box-shadow:0 0 0 1px rgba(237,205,138,.7)!important;font:600 .78rem/1 'Cinzel',var(--f-display)!important;letter-spacing:.16em!important;padding:7px 16px 8px!important}
+html.peint #p-tarifs .lunes-g .lune-c .m-med::before,html.peint #p-tarifs .lunes-g .lune-c .m-med::after{display:none!important}
+html.peint #p-tarifs .lunes-g .lune-c:hover{filter:drop-shadow(0 0 18px rgba(237,205,138,.28)) drop-shadow(0 26px 30px rgba(0,0,0,.6))}
+html.peint #p-tarifs .lunes-g .lune-c:focus-visible{outline:2px solid var(--or-clair)!important;outline-offset:4px}
+/* le sceau SAP et l'encadré de l'avance immédiate, comme sur l'accueil */
+html.peint #p-tarifs .sap-sceau{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;display:flex;align-items:center;justify-content:center;gap:16px;font-size:1.0625rem;color:#EFE3C8}
+html.peint #p-tarifs .sap-sceau > svg{display:none}
+html.peint #p-tarifs .sap-sceau::before{content:"";width:58px;height:58px;flex:none;background:url(/accueil/img/sceau.webp) center/contain no-repeat}
+html.peint #p-tarifs .sap-sceau b{color:#F4EAD5!important}
+html.peint #p-tarifs .ai-boite{background:var(--papier)!important;box-shadow:var(--anneau)!important;border:0!important;border-radius:6px!important;backdrop-filter:none!important;color:var(--p-encre)!important}
+html.peint #p-tarifs .ai-boite *{text-shadow:none!important}
+html.peint #p-tarifs .ai-boite :is(p,li,span,small){color:var(--p-encre-2)!important}
+html.peint #p-tarifs .ai-boite h3{font:600 2.2rem/1.1 var(--f-display)!important;color:var(--p-encre)!important}
+html.peint #p-tarifs .ai-boite .ai-lead{font:italic 600 1.6rem/1.2 var(--f-display)!important;color:var(--cire)!important}
+html.peint #p-tarifs .ai-boite .ai-ex{background:rgba(255,250,238,.55)!important;border:1px solid rgba(118,83,31,.3)!important;border-radius:8px!important}
+html.peint #p-tarifs .ai-boite .ai-ex-t{color:var(--bronze-fonce)!important;font-family:'Cinzel',var(--f-display)!important;letter-spacing:.12em}
+html.peint #p-tarifs .ai-boite .ai-r{border-color:rgba(118,83,31,.35)!important}
+html.peint #p-tarifs .ai-boite .ai-r span{color:var(--p-encre)!important}
+html.peint #p-tarifs .ai-boite .ai-r b{font:700 2rem/1 var(--f-display)!important;color:var(--p-encre)!important;font-variant-numeric:lining-nums}
+html.peint #p-tarifs .ai-boite .ai-r2 b{color:#3F6F66!important}
+html.peint #p-tarifs .ai-boite .ai-r3 b{font-size:2.8rem!important;color:var(--cire)!important}
+html.peint #p-tarifs .ai-boite summary{color:var(--bronze-fonce)!important}
+html.peint #p-tarifs .ai-boite a{color:var(--cire)!important}
+html.peint #p-tarifs .ai-boite .ai-pied{border-color:rgba(118,83,31,.3)!important}
+
+/* ================= Être appelé : le formulaire sur une feuille de papier ================= */
+html.peint form.r-ici{background:var(--papier)!important;box-shadow:var(--anneau)!important;border:0!important;border-radius:6px!important;color:var(--p-encre);backdrop-filter:none!important}
+html.peint form.r-ici *{text-shadow:none!important}
+html.peint form.r-ici :is(span,p,small,label,b){color:var(--p-encre)}
+html.peint form.r-ici .r-sub{font:600 1.25rem/1.2 var(--f-display);color:var(--p-encre)}
+html.peint form.r-ici .r-sub small,html.peint form.r-ici .r-ici-n{color:var(--p-encre-2)}
+html.peint form.r-ici a:not(.tel-btn){color:var(--cire)}
+html.peint form.r-ici input:not([type=radio]):not([type=checkbox]){background:#FFFBF2!important;color:var(--p-encre)!important;border:1px solid rgba(118,83,31,.55)!important;border-radius:8px!important;box-shadow:inset 0 1px 2px rgba(60,40,20,.12)!important}
+html.peint form.r-ici input:focus-visible{outline:2px solid var(--cire)!important;outline-offset:2px}
+html.peint form.r-ici .chip span{background:rgba(255,250,238,.6)!important;color:var(--p-encre)!important;border:1px solid rgba(118,83,31,.5)!important}
+html.peint form.r-ici .chip input:checked + span{background:var(--cire)!important;color:#FCF0DC!important;border-color:var(--cire)!important}
+html.peint form.r-ici .chip input:focus-visible + span{outline:2px solid var(--cire);outline-offset:2px}
+html.peint form.r-ici .r-appel{border-color:rgba(118,83,31,.3)!important}
+html.peint form.r-ici .tel-btn{color:var(--p-encre)!important;border-color:rgba(118,83,31,.55)!important;background:rgba(255,250,238,.6)!important}
+html.peint form.r-ici .tel-btn svg{color:var(--cire)}
+html.peint .peint-s .r-plus li,html.peint .peint-s ul:has(> li > .r-i) > li{background:none!important;border-color:transparent!important;box-shadow:none!important}
+
+/* ================= en-tête et pied : ceux de l'accueil ================= */
+html.peint header.top{background:linear-gradient(to bottom,rgba(13,9,6,.94),rgba(13,9,6,.72))!important;backdrop-filter:blur(6px);box-shadow:none!important;border-bottom:0!important}
+html.peint header.top::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;pointer-events:none;background:url(/accueil/img/bandeau.webp) center/100% 100% no-repeat;opacity:.9}
+html.peint header.top .nv-l{font-family:var(--f-body);font-weight:600;font-size:1rem;color:#F4EAD5}
+html.peint header.top :is(.nv-aa,.theme-btn.en-tete,.nv-lang){width:42px;height:42px;border-radius:50%!important;border:1px solid rgba(210,169,94,.6)!important;background:rgba(21,16,11,.5)!important;color:#F4EAD5!important}
+html.peint header.top .nv-tel{border:0!important;background:none!important;color:#F4EAD5!important;font:700 1.0625rem/1 var(--f-body)}
+html.peint header.top .nv-tel svg{color:var(--or)}
+html.peint header.top .brand b{font-family:'Cinzel',var(--f-display)}
+html.peint .nv-menu{background:linear-gradient(rgba(21,15,10,.97),rgba(16,11,7,.97))!important;border:1px solid rgba(210,169,94,.35)!important}
+html.peint .nv-menu .vgx{width:46px!important;height:46px!important}
+html.peint footer.pied{background:var(--p-fond)!important;border-top:0!important}
+html.peint footer.pied::before{content:""!important;display:block!important;position:static!important;inset:auto!important;transform:none!important;height:44px!important;width:min(820px,90%)!important;margin:0 auto 26px!important;background:url(/accueil/img/separateur.webp) center/contain no-repeat!important;opacity:1!important;filter:none!important;border:0!important;box-shadow:none!important}
+html.peint .fleche-voile{background:linear-gradient(rgba(18,12,7,0),rgba(18,12,7,.9) 52%,rgba(18,12,7,.97))}
+
+/* ================= finitions ================= */
+/* soulignement des titres : le trait de pinceau doré de l'accueil, qui se trace */
+html.peint svg.brushline{background:url(/accueil/img/souligne.webp) left center/100% 100% no-repeat;height:18px!important;overflow:visible;animation:p-trace 1.1s .5s cubic-bezier(.3,.6,.2,1) both}
+html.peint svg.brushline > *{display:none}
+@keyframes p-trace{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){html.peint svg.brushline{animation:none}}
+/* flèche « voir la suite » : le sceau de cire de l'accueil, sans bandeau sombre en bas de l'écran */
+html.peint .suite-fleche{width:58px!important;height:58px!important;background:url(/accueil/img/fleche.webp) center/contain no-repeat!important;box-shadow:none!important;border:0!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+html.peint .suite-fleche:hover{filter:drop-shadow(0 6px 10px rgba(0,0,0,.6)) brightness(1.08)}
+html.peint .suite-fleche:focus-visible{outline:2px solid var(--or-clair);outline-offset:4px}
+html.peint .fleche-voile{display:none!important}
+html.peint .suite-fleche{transition:opacity .35s ease,filter .25s ease,transform .25s ease!important}
+html.peint body:has(.fleche-voile.on) .suite-fleche{opacity:0!important;pointer-events:none!important}
+/* en-tête un peu plus couvrant : le texte qui passe dessous ne se lit plus au travers */
+html.peint header.top{background:linear-gradient(to bottom,#0D0906,#100B07)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* citations : le sceau rouge en haut à droite, le guillemet de bronze posé sur le bord */
+html.peint .peint-s figure.washi-c{padding-right:104px!important}
+html.peint .peint-s figure.washi-c .sceau{position:absolute!important;right:22px;top:20px;display:grid!important;place-items:center;width:auto!important;min-width:54px;height:auto!important;padding:9px 9px!important;margin:0!important;background:radial-gradient(120% 140% at 30% 20%,#B4472F,#8F2B1F 60%,#6A1D14)!important;color:#FCF0DC!important;border-radius:6px!important;font:700 .7rem/1 var(--f-body)!important;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-5deg);box-shadow:inset 0 0 0 2px rgba(251,239,224,.3),0 4px 10px -2px rgba(0,0,0,.35)!important}
+html.peint .peint-s figure.washi-c .sceau::before,html.peint .peint-s figure.washi-c .sceau::after{display:none!important}
+html.peint .peint-s figure.washi-c::before{left:24px!important;top:-21px!important;width:42px!important;height:42px!important}
+/* « Pour qui ? » : rameaux de laurier à la place des points lumineux */
+html.peint .bes-situ li .enso-p{display:none!important}
+html.peint .bes-situ li::before{content:""!important;flex:none;width:18px!important;height:18px!important;margin:4px 10px 0 0;background:url(/accueil/img/laurier.webp) center/contain no-repeat!important}
+html.peint .bes-hero .bes-promesse{font:italic 600 1.3rem/1.45 var(--f-display)!important;color:#F1E2C2!important;max-width:30em;margin-inline:auto}
+/* Méthode : les étiquettes des médaillons, en plaques de bronze */
+html.peint .venn .c-med + b,html.peint .venn b{background:linear-gradient(#3A2817,#24180D)!important;color:#F1D79A!important;box-shadow:inset 0 0 0 1px rgba(210,169,94,.8),0 6px 12px -6px rgba(0,0,0,.7)!important}
+/* Qui suis-je ? : le portrait dans un disque chaud cerclé d'or, les onglets de l'histoire en bronze */
+html.peint .ap-portrait::before{background:radial-gradient(circle at 50% 36%,#7A5530 0%,#3A2614 60%,#1E140B 100%)!important;box-shadow:0 0 0 2px rgba(210,169,94,.75),0 0 0 9px rgba(210,169,94,.16),0 24px 40px -18px rgba(0,0,0,.8)!important}
+html.peint .cha{background:rgba(24,17,10,.72)!important;border:1px solid rgba(210,169,94,.5)!important;color:#EFE3C8!important}
+html.peint .cha .cha-q{color:#D9B66E!important;font-family:'Cinzel',var(--f-display)!important}
+html.peint .cha b{font-family:var(--f-display)!important;font-weight:600;font-size:1.1rem}
+html.peint .cha[aria-selected=true]{background:radial-gradient(120% 140% at 30% 20%,#B4472F,#8F2B1F 60%,#6A1D14)!important;border-color:rgba(237,205,138,.6)!important;color:#FCF0DC!important}
+html.peint .cha[aria-selected=true] .cha-q{color:#F6DDB0!important}
+/* encarts « en bref » (Être appelé, Tarifs) : plus de boîtes bleues, posés sur le tableau avec un nuage */
+html.peint .o-chips li,html.peint body #p-reserver ul.o-chips.o-chips2 li{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;color:#EFE3C8!important}
+html.peint .o-chips{position:relative;isolation:isolate}
+html.peint .o-chips::after{content:"";position:absolute;inset:-28px -60px;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(16px);background:radial-gradient(closest-side,rgba(12,8,5,.62),rgba(12,8,5,.38) 66%,rgba(12,8,5,0))}
+html.peint .o-chips li :is(span,b){text-shadow:var(--p-ombre)}
+html.peint .o-chips li b{color:#F1D79A!important}
+html.peint .o-chips .oc-i{background:radial-gradient(circle at 35% 30%,#EDCD8A,#C79A4E 60%,#8E672E)!important;color:#2B1E14!important;box-shadow:0 0 0 1px rgba(255,236,190,.5),0 6px 14px -6px rgba(0,0,0,.6)!important}
+/* formulaire : tous les choix au même dessin, liens en rouge cire */
+html.peint body form.r-ici .chip span{background:rgba(255,250,238,.6)!important;background-image:none!important;border-radius:999px!important;font:600 1rem/1.2 var(--f-body)!important;box-shadow:none!important}
+html.peint body form.r-ici .chip input:checked + span{background:var(--cire)!important;color:#FCF0DC!important;border-color:var(--cire)!important}
+html.peint body form.r-ici :is(p,small,span,div) a:not(.tel-btn){color:var(--cire)!important;text-decoration-color:rgba(143,43,31,.5)!important}
+/* Tarifs : l'astérisque du crédit d'impôt reste après « pour vous » ; le fil d'Ariane sort de dessous l'en-tête */
+html.peint #p-tarifs .lunes-g .lune-c.offre:is(#lc-nouvelle-lune,#lc-clair-de-lune,#lc-trois-lunes,#lc-eclipse) .lune-v b::after{display:inline!important;position:static!important;content:"*"!important;color:var(--cire)!important;background:none!important;margin-left:1px}
+html.peint .p-hero.tarif{padding-top:112px!important}
+html.peint body #p-tarifs section#tarifs.p-hero.tarif .fil{top:calc(var(--hd, 60px) + 20px)!important}
+/* parcours (Méthode, pages situation) : titres lisibles, flèche « aller » en anneau d'or centré */
+html.peint .voie-c h3{font:600 1.75rem/1.1 var(--f-display)!important;letter-spacing:0!important}
+html.peint .voie-c{padding-bottom:58px!important}
+html.peint .voie-c .voie-go{left:50%!important;right:auto!important;bottom:8px!important;top:auto!important;width:36px!important;height:36px!important;display:grid!important;place-items:center;border-radius:50%;border:1px solid rgba(237,205,138,.55);color:var(--or-clair)!important;font:400 1.05rem/1 var(--f-body)!important;transform:translateX(-50%)!important;transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .25s ease!important;text-shadow:none!important}
+html.peint .voie-c:is(:hover,:focus-visible) .voie-go{background:var(--cire);border-color:var(--cire);color:#FCF0DC!important;transform:translateX(-50%) translateX(3px)!important}
+/* Qui suis-je : « Sur le terrain » centré comme les diplômes */
+html.peint .apr-sous{text-align:center!important;font:600 1.7rem/1.2 var(--f-display)!important;margin-top:34px!important}
+html.peint .apr-terrain li{justify-items:center!important;text-align:center!important}
+html.peint .apr-terrain li b{font:600 1.2rem/1.2 var(--f-display)!important}
+/* Méthode : « Vous » au centre devient un sceau de cire rond */
+html.peint .venn .c-sceau{border-radius:50%!important;background:radial-gradient(circle at 36% 30%,#C24A33,#952D20 52%,#5E1A12)!important;box-shadow:inset 0 2px 3px rgba(255,205,175,.35),inset 0 -4px 8px rgba(40,6,2,.45),0 10px 22px -6px rgba(0,0,0,.65)!important;color:#FCEBD2!important;font:600 1.6rem/1 var(--f-display)!important;letter-spacing:.01em;text-shadow:0 1px 1px rgba(60,10,4,.6)!important}
+html.peint .venn .c-sceau::before{content:""!important;display:block!important;position:absolute!important;inset:7px!important;border-radius:50%!important;border:1.5px solid rgba(252,215,185,.38)!important;background:none!important;pointer-events:none}
+/* Être appelé : sur PC le formulaire reste d'un seul tenant (pas de blocs poussés sous la ligne de flottaison) */
+html.peint #p-reserver [data-pe]{margin-top:0!important}
+html.peint #p-reserver form.r-ici .r-sub[data-pe]{margin-top:16px!important}
+html.peint #p-reserver .r-ici-n[data-pe]{margin-top:12px!important}
+html.peint body #p-reserver ul.o-chips.o-chips2{align-items:start!important}
+/* citations empilées : de l'air entre deux cartes, pour que chaque passe-partout reste lisible */
+html.peint .peint-s figure.washi-c + figure.washi-c{margin-top:34px!important}
+/* FAQ : un nuage en bande douce (pas une ellipse) pour que la première et la dernière question restent aussi lisibles que celles du milieu */
+html.peint .peint-s :has(> details.maki)::after{background:linear-gradient(90deg,rgba(12,8,5,0),rgba(12,8,5,.5) 16%,rgba(12,8,5,.5) 84%,rgba(12,8,5,0))!important;-webkit-mask:linear-gradient(transparent,#000 64px,#000 calc(100% - 64px),transparent);mask:linear-gradient(transparent,#000 64px,#000 calc(100% - 64px),transparent);border-radius:0!important;filter:none!important}
+/* tableaux « ce qui vous inquiète » : même nuage en bande douce, un peu plus dense, jusqu'au bord droit du texte */
+html.peint .peint-s .aida .peurs::after{inset:-30px -90px!important;border-radius:0!important;filter:none!important;background:linear-gradient(90deg,rgba(12,8,5,0),rgba(12,8,5,.6) 14%,rgba(12,8,5,.6) 86%,rgba(12,8,5,0))!important;-webkit-mask:linear-gradient(transparent,#000 56px,#000 calc(100% - 56px),transparent);mask:linear-gradient(transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+/* citations : même largeur sur toutes les pages */
+html.peint .peint-s figure.washi-c{max-width:880px!important;margin-inline:auto!important;box-sizing:border-box}
+/* Tarifs, « Voir comment ça fonctionne » : intitulés lisibles sur le papier */
+html.peint #p-tarifs .ai-boite :is(details,.ai-plus) li strong{color:var(--cire)!important}
+html.peint #p-tarifs .ai-boite :is(details,.ai-plus) li::marker{color:var(--bronze)}
+/* Tarifs, « Voir les conditions » : texte plus grand, chaud, sur un nuage */
+html.peint #p-tarifs details.tf-cond{position:relative;isolation:isolate}
+html.peint #p-tarifs details.tf-cond[open]::after{content:"";position:absolute;inset:-20px -60px;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(12,8,5,0),rgba(12,8,5,.55) 15%,rgba(12,8,5,.55) 85%,rgba(12,8,5,0));-webkit-mask:linear-gradient(transparent,#000 40px,#000 calc(100% - 40px),transparent);mask:linear-gradient(transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+html.peint #p-tarifs details.tf-cond .tf-notes{max-width:860px!important;margin-inline:auto!important;font-size:.95rem!important;line-height:1.6!important;color:#EFE3C8!important;text-shadow:var(--p-ombre)}
+html.peint #p-tarifs details.tf-cond .tf-notes strong{color:#F1D79A!important}
+html.peint header.top::before{display:none!important}
+html.peint :has(> .col > details.maki){row-gap:0!important}
+html.peint .col:has(> details.maki) + .col > details.maki:first-child{border-top:0!important}
+html.peint .rouleau::before,html.peint .rouleau::after{display:none!important}
+html.peint #p-tarifs .lunes-g{align-items:stretch!important}
+html.peint #p-tarifs .lunes-g .lune-c.offre .lune-tag{margin-bottom:auto!important}
+}

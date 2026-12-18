@@ -293,7 +293,7 @@ html.confort .obj{font-size:1.8rem}
 .ok{font:italic 600 1.12rem/1.2 var(--f-titre); color:var(--bronze-fonce)}
 .carte h3{margin-top:2px; font:600 2.5rem/1 var(--f-titre); color:var(--encre)}
 .carte .d{margin-top:6px; font:600 .98rem/1.3 var(--f-texte); color:var(--encre-2)}
-.carte .tag{margin-top:10px; font:italic 600 1.22rem/1.3 var(--f-titre); color:var(--encre-2)}
+.carte .tag{margin-top:10px; font:italic 600 1.22rem/1.3 var(--f-titre); color:var(--encre-2); text-wrap:balance}
 .prix{margin-top:14px; display:flex; align-items:baseline; justify-content:center; gap:8px; color:var(--encre)}
 .prix b{font:700 3.7rem/1 var(--f-titre)}
 .prix b small{font-size:.55em; margin-left:2px}
@@ -607,6 +607,33 @@ html.nuit .scene-qui .pasbon{filter:none}
 @media (max-height:720px){.cartes{zoom:.9} .carte::before{top:-34px; height:24px}}
 @media (max-height:670px){.cartes{zoom:.86}}
 @media (max-height:700px){.scene-arc{padding-top:calc(11.55vw + 116px)} .carte::before{top:-30px; height:22px}}
+/* formules : « Le détail » s’ouvre dans une fenêtre parchemin, les autres cartes ne bougent pas ;
+   Zénith reste en avant (carte plus haute) mais ses lignes restent au niveau des autres */
+.carte.zenith{--h:clamp(12px, 2.6vh, 26px); transform:none; margin-top:calc(-1 * var(--h)); padding-top:calc(clamp(8px, 1.6vh, 20px) + var(--h))}
+.carte summary{width:max-content; margin:0 auto; padding-left:4px; padding-right:4px; border-radius:6px}
+.carte summary::after{transform:translateY(-2px) rotate(-45deg)}
+.carte summary:hover{color:var(--cire)}
+.carte summary:focus-visible{outline:2px solid var(--cire); outline-offset:3px}
+.det-f{margin:auto; padding:0; width:min(600px, 92vw); max-height:min(88vh, 900px); border:28px solid transparent; border-image:url(/accueil/img/cadre_carte.webp) 46 fill / 28px stretch; background:transparent; color:var(--encre); overflow:visible;
+  filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
+.det-f::backdrop{background:rgba(9,6,3,.74); backdrop-filter:blur(5px)}
+.det-f[open]{animation:det-f .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes det-f{from{opacity:0; transform:translateY(14px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.det-f[open]{animation:none}}
+.det-f .df-in{position:relative; max-height:calc(min(88vh, 900px) - 56px); overflow:auto; padding:22px 30px 26px; text-align:center}
+.det-f .df-k{font:italic 600 1.12rem/1.2 var(--f-titre); color:var(--bronze-fonce)}
+.det-f h3{margin-top:4px; font:600 2.6rem/1 var(--f-titre); color:var(--encre)}
+.det-f .df-d{margin-top:8px; font:600 1rem/1.3 var(--f-texte); color:var(--encre-2)}
+.det-f .df-p{margin-top:10px; font:600 1.05rem/1.3 var(--f-texte); color:var(--encre-2)}
+.det-f .df-p b{font:700 1.6rem/1 var(--f-titre); color:var(--encre); font-variant-numeric:lining-nums}
+.det-f ul{margin:20px 0 0; padding:18px 0 0; border-top:1px solid rgba(118,83,31,.3); list-style:none; display:grid; gap:12px; text-align:left; font-size:1.0625rem; line-height:1.5; color:var(--encre)}
+.det-f li{padding-left:26px; background:url(/accueil/img/laurier.webp) 0 5px/16px no-repeat}
+.det-f li a{color:var(--cire)}
+.det-f .btn-cire{margin-top:22px; width:100%; min-height:54px}
+.det-f .df-x{position:absolute; top:-6px; right:-6px; width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:50%; background:transparent; color:var(--bronze-fonce); cursor:pointer}
+.det-f .df-x:hover{color:var(--cire)}
+.det-f .df-x:focus-visible{outline:2px solid var(--cire); outline-offset:-4px}
+.det-f .df-x svg{width:22px; height:22px; stroke:currentColor; stroke-width:2.2; fill:none; stroke-linecap:round}
 
 /* on en parle */
 .contact{aspect-ratio:auto; height:max(620px, 100svh)}
@@ -870,6 +897,7 @@ html.confort .scene-parcours{--P:min(100cqh, 56.28cqw, calc((100cqh - 318px) / .
     </article>
   </div>
     <p class="etoile">* Crédit d’impôt de 50&nbsp;% des services à la personne, sous conditions.</p>
+    <dialog class="det-f" aria-labelledby="df-t"><div class="df-in"><button class="df-x" type="button" aria-label="Fermer le détail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><p class="df-k"></p><h3 id="df-t"></h3><p class="df-d"></p><p class="df-p"></p><ul></ul><div class="df-b"></div></div></dialog>
   </div>
   <div class="f-bas page-seule">
     <p class="sap"><span><b>Organisme de services à la personne déclaré</b> · n° SAP 133247395</span></p>
@@ -986,8 +1014,19 @@ qz.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)r
 /* défilement doux une fois la page arrivée */
 if(document.readyState==='complete')R.classList.add('doux');else addEventListener('load',function(){setTimeout(function(){R.classList.add('doux')},60)});
 
-/* médaillons des formules : ouvrent le détail de la carte */
-$$('.astre').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector(a.getAttribute('href')+' details');if(d)d.open=true})});
+/* formules : « Le détail » s'ouvre dans une fenêtre (les autres cartes ne bougent pas) ; les médaillons l'ouvrent aussi */
+var DF=$('.det-f');
+function detail(carte){if(!DF||!DF.showModal){var d=$('details',carte);if(d)d.open=true;return}
+  var t=function(sel){var e=$(sel,carte);return e?e.textContent:''};
+  $('.df-k',DF).textContent=t('.ok');$('h3',DF).textContent=t('h3');$('.df-d',DF).textContent=t('.d');
+  var pb=$('.prix b',carte),ps=$('.prix span',carte),pp=$('.df-p',DF);pp.innerHTML='';if(pb){var b=document.createElement('b');b.textContent=pb.textContent;pp.append(b,' ',ps?ps.textContent:'')}
+  $('ul',DF).innerHTML=$('details ul',carte).innerHTML;
+  var bt=$('.btn-cire',carte),z=$('.df-b',DF);z.innerHTML='';if(bt)z.appendChild(bt.cloneNode(true));
+  DF.showModal();$('.df-in',DF).scrollTop=0}
+$$('.carte summary').forEach(function(s){s.setAttribute('aria-haspopup','dialog');s.addEventListener('click',function(e){if(!DF||!DF.showModal)return;e.preventDefault();detail(s.closest('.carte'))})});
+if(DF){$('.df-x',DF).addEventListener('click',function(){DF.close()});
+  DF.addEventListener('click',function(e){if(e.target===DF){var r=DF.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)DF.close()}else if(e.target.closest('a'))DF.close()})}
+$$('.astre').forEach(function(a){a.addEventListener('click',function(){var c=document.querySelector(a.getAttribute('href'));if(c)detail(c)})});
 
 /* fenêtre devenue étroite (zoom, petite fenêtre) : retour à l'accueil habituel */
 try{var mq=matchMedia('(min-width:1200px)'),tm;var chk=function(){clearTimeout(tm);if(!mq.matches)tm=setTimeout(function(){if(!mq.matches)location.replace('/'+location.search+location.hash)},700)};
