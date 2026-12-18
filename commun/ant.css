@@ -41,8 +41,11 @@ html.ant .ant-s :is(b,strong,mark,.hl,.or,.accent){color:var(--ink-or)!important
 html.ant .ant-s :is(h1,h2,h3).an-sombre{color:#f7e6bd!important;text-shadow:0 1px 1px rgba(25,12,0,.95),0 0 10px rgba(25,12,0,.55)!important}
 /* médaillon du haut de page : grand médaillon peint qui remplit la niche */
 html.ant .ant-s .moonbox{aspect-ratio:1;height:auto!important}
-html.ant .ant-s .moonbox .moon{background:var(--an-med,none) center/contain no-repeat!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 6px 10px rgba(40,22,6,.35));width:100%!important;height:100%!important;inset:0!important;animation:none!important}
-html.ant .ant-s .moonbox .moon>*,html.ant .ant-s .moonbox .moon::before,html.ant .ant-s .moonbox .moon::after,html.ant .ant-s .moonbox::before,html.ant .ant-s .moonbox::after{display:none!important}
+html.ant .ant-s .moonbox .moon{background:none!important;border:0!important;box-shadow:none!important;filter:none!important;width:100%!important;height:100%!important;inset:0!important;animation:none!important}
+html.ant .ant-s .moonbox .moon>:not(.tag,.moonc),html.ant .ant-s .moonbox .moon::before,html.ant .ant-s .moonbox .moon::after,html.ant .ant-s .moonbox::before,html.ant .ant-s .moonbox::after,html.ant .ant-s .bes-lune .halo{display:none!important}
+/* animation du parcours (« gif ») dans le cercle peint */
+html.ant .ant-s .moonbox .moon>.tag.vgt{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:50%!important;overflow:hidden!important;filter:none!important;transform:none!important}
+html.ant .ant-s .moonbox .moon>.tag.vgt svg,html.ant :where(.ant-s .bes-lune) svg.vg{display:block!important;width:100%!important;height:100%!important;background:none!important}
 /* questions : la réponse s'ouvre par-dessus, sans pousser les autres plaques */
 html.ant .ant-s details.acc-i{position:relative}
 html.ant .ant-s details.acc-i[open]{z-index:8}
@@ -52,3 +55,18 @@ html.ant:not(.peint-jour) .ant-s details.acc-i>:not(summary){background:#1f2c47!
 html.ant .ant-s a:not(.btn):not(.sm-cta){color:var(--ink-or)!important}
 html.ant .ant-s{--pj-corps:var(--ink);--pj-doux:var(--ink);--pj-fort:var(--ink-t);--pj-titre:var(--ink-t);--pj-or:var(--ink-or);--pn-corps:var(--ink);--pn-fort:var(--ink-t);--pn-or:var(--ink-or);--pn-titre:var(--ink-t)}
 html.ant .ant-s :is(h1,h2,h3) em{color:var(--ink-or)!important}
+/* « Qui suis-je ? » : l'animation d'Ilyas (canvas) dans l'anneau peint */
+html.ant .ant-s .moonbox .moon>.moonc{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:50%!important}
+/* « Qui suis-je ? » : la photo remplit le cadre peint (sans le disque de l'ancienne page) */
+html.ant .ant-s .ap-portrait.ap-hors-cadre{overflow:hidden!important}
+html.ant .ant-s .ap-portrait.ap-hors-cadre::before{display:none!important}
+html.ant .ant-s .ap-portrait .ph-img{-webkit-mask:none!important;mask:none!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:50% 100%!important;filter:drop-shadow(0 6px 10px rgba(40,25,10,.25))}
+/* fil d'Ariane lisible sur le mur peint */
+html.ant .ant-s nav.fil,html.ant .ant-s nav.fil>*{color:var(--ink)!important;opacity:1!important}
+html.ant .ant-s nav.fil a{color:var(--ink-or)!important}
+html.ant .ant-s nav.fil [aria-current]{color:var(--ink-t)!important;font-weight:600!important}
+html.ant .ant-s .moonbox .moon>.moonc{clip-path:circle(33.8% at 50% 50%)}
+/* les animations (« gifs ») des cercles peints : annule le masquage hérité de peint.css */
+html.ant .ant-s .moonbox .moon>.tag.vgt svg.vg>*,html.ant .ant-s .bes-lune svg.vg>*{display:inline!important}
+html.ant .ant-s .bes-lune svg.vg{clip-path:circle(50% at 50% 50%)}
+html.ant .ant-s .moonbox .moon>.tag.vgt{display:none!important}
