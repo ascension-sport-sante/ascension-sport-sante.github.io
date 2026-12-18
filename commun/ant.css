@@ -13,12 +13,12 @@ html.ant:is(#_a #_b,html) .ant-s{
   --an-z:max(min(calc(var(--an-A,1) * var(--an-s)),var(--an-zm)),min(calc(var(--an-B) * var(--an-s)),calc(var(--an-C) * var(--an-s))));
   zoom:var(--an-z);position:relative;isolation:isolate;box-sizing:border-box;
   width:calc(1440px / var(--an-s))!important;max-width:none!important;
-  height:calc(var(--an-h) - var(--an-pre,0px))!important;min-height:0!important;max-height:none!important;
+  height:calc(var(--an-h) - var(--an-pre,0px) - var(--an-coupe,0px))!important;min-height:0!important;max-height:none!important;
   margin:0 auto!important;background:none!important;overflow:visible!important;
 }
 html.ant:is(#_a #_b,html) .ant-s.ant-c{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important}
 /* le tableau, et de chaque côté sa propre couleur floutée quand l'écran est plus large que lui */
-html.ant:is(#_a #_b,html) .ant-s::before,html.ant:is(#_a #_b,html) .ant-s::after{content:""!important;display:block!important;position:absolute!important;top:calc(-1 * var(--an-pre,0px))!important;bottom:0!important;pointer-events:none;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;opacity:1!important;animation:none!important;transform:none!important}
+html.ant:is(#_a #_b,html) .ant-s::before,html.ant:is(#_a #_b,html) .ant-s::after{content:""!important;display:block!important;position:absolute!important;top:calc(-1 * var(--an-pre,0px))!important;bottom:calc(-1 * var(--an-coupe,0px))!important;pointer-events:none;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;opacity:1!important;animation:none!important;transform:none!important}
 html.ant:is(#_a #_b,html) .ant-s::before{z-index:-2!important;left:50%!important;right:auto!important;width:calc(1440px * var(--an-A,1) / var(--an-z))!important;height:auto!important;translate:-50% 0;background:var(--an-fj,#e9dcc6) center/100% 100% no-repeat!important}
 html.ant:is(#_a #_b,html) .ant-s::after{z-index:-1!important;left:0!important;right:0!important;width:auto!important;height:auto!important;background:var(--an-j,none) center/100% 100% no-repeat!important;
   -webkit-mask:linear-gradient(90deg,transparent,#000 1.6%,#000 98.4%,transparent);mask:linear-gradient(90deg,transparent,#000 1.6%,#000 98.4%,transparent)}
@@ -70,3 +70,26 @@ html.ant:is(#_a #_b,html) .ant-s .moonbox .moon>.moonc{clip-path:circle(33.8% at
 html.ant:is(#_a #_b,html) .ant-s .moonbox .moon>.tag.vgt svg.vg>*,html.ant:is(#_a #_b,html) .ant-s .bes-lune svg.vg>*{display:inline!important}
 html.ant:is(#_a #_b,html) .ant-s .bes-lune svg.vg{clip-path:circle(50% at 50% 50%)}
 html.ant:is(#_a #_b,html) .ant-s .moonbox .moon>.tag.vgt{display:none!important}
+
+/* médaillons dont le dessin a été recopié dans la page (effet de relief) : même image Renaissance que le symbole d’origine */
+html.peint svg[data-sym="vg-sante"]{--med:url(/fond/med/eveil.webp)}
+html.peint svg[data-sym="vg-forme"]{--med:url(/fond/med/elan.webp)}
+html.peint svg[data-sym="vg-aube"]{--med:url(/fond/med/envol.webp)}
+html.peint svg[data-sym="vg-enfant"]{--med:url(/fond/med/plume.webp)}
+html.peint svg[data-sym="vg-force"]{--med:url(/fond/med/muscles.webp)}
+html.peint svg[data-sym="vg-cardio"]{--med:url(/fond/med/coeur.webp)}
+html.peint svg[data-sym="vg-coord"]{--med:url(/fond/med/cerveau.webp)}
+html.peint svg[data-sym="vg-eau"]{--med:url(/fond/med/genou.webp)}
+html.peint svg[data-sym="vg-lanterne"]{--med:url(/fond/med/lampe.webp)}
+html.peint svg[data-sym="vg-zen"]{--med:url(/fond/med/maison.webp)}
+html.peint svg[data-sym="vg-fuji"]{--med:url(/fond/med/objectif.webp)}
+html.peint svg[data-sym="vg-pagode"]{--med:url(/fond/med/halteres.webp)}
+html.peint svg[data-sym="vg-fude"]{--med:url(/fond/med/protege.webp)}
+html.peint svg[data-sym="vg-koi"]{--med:url(/fond/med/protege.webp)}
+html.peint svg[data-sym="vg-daruma"]{--med:url(/fond/med/relever.webp)}
+html.peint svg[data-sym="vg-bambou"]{--med:url(/fond/med/temple.webp)}
+html.peint svg[data-sym="vg-sakura"]{--med:url(/fond/med/rameau.webp)}
+html.peint svg[data-sym="vg-cascade"]{--med:url(/fond/med/fontaine.webp)}
+html.peint svg[data-sym="vg-pont"]{--med:url(/fond/med/pont.webp)}
+/* formules de l'accueil : le médaillon Renaissance de chaque formule (--med, comme sur Tarifs) à la place de l'ancienne image */
+html.ant .lune-c img.lune-m{background:var(--med) center/contain no-repeat!important;object-position:-99999px 0!important;border-radius:50%}
