@@ -37,7 +37,16 @@ html:is(#_a #_b #_c,html):not(.pt-ok) .shoji :is(.sd,.sd i),html:is(#_a #_b #_c,
 @keyframes pt-ombre{0%,15%{opacity:0}to{opacity:.75}}
 @keyframes pt-lum{0%{opacity:0}22%{opacity:.95}45%{opacity:.5}to{opacity:0}}
 @keyframes pt-off{to{visibility:hidden}}
-</style><style id="ant-leg">@media (min-width:1200px){html body .legal-sec .legal{max-width:780px}html:not(.confort) body .legal-sec .legal :is(p,li){font-size:1.1rem;line-height:1.62}}</style><script id="ant-portes-tete">(function(){var H=document.documentElement;try{if(!matchMedia("(min-width:1200px)").matches)return;var s=sessionStorage,l=localStorage,ok=function(){H.classList.add("pt-ok")},u="/sys/portes-"+(H.classList.contains("peint-jour")||H.classList.contains("clair")?"jour":"nuit")+".webp",
+</style><style id="ant-leg" media="(min-width:1200px)">html[lang=fr]:is(#_a #_b #_c,html) header.top .nv-tel{display:none!important}
+html[lang=fr]:is(#_a #_b #_c,html) header.top .brand{margin-right:0!important}
+html[lang=fr]:is(#_a #_b #_c,html) header.top .nav-pro{margin:0 auto!important}
+html[lang=fr]:is(#_a #_b #_c,html) main .legal-sec .sec-head h2{font-size:64px!important;line-height:1.08!important}
+html[lang=fr]:is(#_a #_b #_c,html) main .legal-sec .legal{max-width:740px!important}
+html[lang=fr]:is(#_a #_b #_c,html) main .legal-sec .legal h3{font-size:25px!important;line-height:1.2!important;margin:1.5em 0 .45em!important}
+html[lang=fr]:is(#_a #_b #_c,html) main .legal-sec .legal h3:first-child{margin-top:0!important}
+html[lang=fr]:is(#_a #_b #_c,html) main .legal-sec .legal :is(p,li){font-size:19px!important;line-height:1.62!important}
+html.confort[lang=fr]:is(#_a #_b #_c,html) main .legal-sec .legal :is(p,li){font-size:22px!important}
+html.confort[lang=fr]:is(#_a #_b #_c,html) main .legal-sec .legal h3{font-size:28px!important}</style><script id="ant-portes-tete">(function(){var H=document.documentElement;try{if(!matchMedia("(min-width:1200px)").matches)return;var s=sessionStorage,l=localStorage,ok=function(){H.classList.add("pt-ok")},u="/sys/portes-"+(H.classList.contains("peint-jour")||H.classList.contains("clair")?"jour":"nuit")+".webp",
 premiere=!(s.getItem("ascension-shoji")||s.getItem("ascension-portes")||l.getItem("ascension-vu")||l.getItem("ascension-confort")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches);
 if(premiere||s.getItem("ascension-portes")){var i=new Image();i.src=u;(i.decode?i.decode():Promise.reject()).then(ok,ok);setTimeout(ok,900)}else ok()}catch(e){H.classList.add("pt-ok")}})();</script>
 <link rel="preload" href="/polices/58ee1998cb.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/polices/96a222a1c8.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/polices/6f582a53d6.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/polices/b675b4374d.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/commun/6c5dfe3706.js?v=20261218f" as="script"><style id="amelio">
@@ -596,3 +605,12 @@ return EA.call(el,[{transform:"rotateY("+100*g+"deg)",opacity:0},{opacity:1,offs
 return EA.apply(el,arguments)}})();
 </script>
 <style id="lettre-css">.lt .lt-lan,.lt .lt-loin{display:none!important}</style><script id="lettre-js">/* La lettre messagère : chargée seulement quand le formulaire sert */(function(){var d=document,V="20261219b",on=0;function go(){if(on)return;on=1;var l=d.createElement("link");l.rel="stylesheet";l.href="/lettre/lettre.css?v="+V;d.head.appendChild(l);var s=d.createElement("script");s.src="/lettre/lettre.js?v="+V;s.async=!0;d.head.appendChild(s)}function q(e){var t=e.target;if(t&&t.closest&&t.closest("form,[data-via],.r-modal,[href*=\"etre-appele\"]"))go()}d.addEventListener("focusin",q,!0);d.addEventListener("pointerdown",q,!0);new MutationObserver(function(m,o){if(d.querySelector("body>.lt")){go();o.disconnect()}}).observe(d.body,{childList:!0})})();</script>
+<script id="ant-leg-js">
+/* Menu Parcours au clavier : flèches, Début, Fin (Échap, clic dehors et sortie du focus existent déjà) */
+(function(){if(!matchMedia("(min-width:1200px)").matches)return;var d=document.querySelector("header .nv-drop");if(!d)return;var b=d.querySelector(".nv-l"),m=d.querySelector(".nv-menu");if(!b||!m)return;
+d.addEventListener("keydown",function(e){var k=e.key;if(k!=="ArrowDown"&&k!=="ArrowUp"&&k!=="Home"&&k!=="End")return;var L=[].slice.call(m.querySelectorAll("a"));if(!L.length)return;
+if(m.hidden){if(e.target===b&&(k==="ArrowDown"||k==="ArrowUp")){e.preventDefault();b.click();if(k==="ArrowUp")L[L.length-1].focus()}return}
+var i=L.indexOf(document.activeElement);e.preventDefault();
+if(k==="Home")i=0;else if(k==="End")i=L.length-1;else if(k==="ArrowDown")i=i<0?0:(i+1)%L.length;else i=i<0?L.length-1:(i-1+L.length)%L.length;L[i].focus()})})();
+
+</script>
