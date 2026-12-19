@@ -41,7 +41,7 @@ function Hirondelle(parent,avant,nuit){
   var root=el("g",{},svg);this.root=root;
   var svg2=el("svg",{viewBox:"-130 -130 260 260",class:"hd-svg","aria-hidden":"true",focusable:"false"},avant);this.svg2=svg2;
   this.loin=el("g",{},root);
-  var corps=el("g",{},root);this.corps=corps;
+  var corps=el("g",{},svg2);this.corps=corps;
   var tete=el("g",{},svg2);
   this.pres=el("g",{},svg2);
   var self=this;
@@ -141,6 +141,7 @@ function monte(L){
   var face=pM.firstChild,feuille=div("lm-f",lt);
   var nm=div("lm-nom",feuille,"span");nm.textContent=nom;
   var tr=D.createElementNS(NS,"svg");tr.setAttribute("class","lm-trait");feuille.appendChild(tr);var trp=el("path",{},tr);
+  var bi=div("lm-bi",lt),bg=div("lm-bg",bi),bd=div("lm-bd",bi);[bg,bd].forEach(function(q){div("lm-sb",q,"i");div("lm-sh",q,"i")});var bdo=div("lm-bo",bd);
   var sceau=div("lm-sceau",lt);
   var plume=pc?div("lm-plume",pose):null;
   var ciel=div("lm-ciel",sc),bx=mail?null:div("hd",ciel),ciel2=div("lm-ciel",sc),bx2=mail?null:div("hd",ciel2),oi=bx?new Hirondelle(bx,bx2,nuit):null;
@@ -162,17 +163,17 @@ function monte(L){
   var n=nom.length,dw=cl(.42+.055*n,.6,1.05),T={};
   if(pc){T.a=[.05,.5];T.pi=[.35,.68];T.e=[.66,.66+dw];T.s=[T.e[1],T.e[1]+.3];T.po=[T.s[1],T.s[1]+.35];T.f=T.s[1]+.08}
   else{T.a=[.02,.4];T.e=[.32,.32+dw*.85];T.f=T.e[1]+.12}
-  T.b=[T.f,T.f+.3];T.h=[T.f+.2,T.f+.52];T.r=[T.f+.46,T.f+.78];T.c=[T.f+.64,T.f+.92];
-  var dv=pc?.62:.5,cv=pc?.92:.75;T.o=T.f+.8;T.g=T.o+dv;T.z=T.g+cv;
+  T.b=[T.f,T.f+.3];T.h=[T.f+.2,T.f+.52];T.v=[T.f+.5,T.f+.8];T.r=[T.f+.6,T.f+.92];T.c=[T.f+.8,T.f+1.08];
+  var dv=pc?.62:.5,cv=pc?.92:.75;T.o=T.f+.92;T.g=T.o+dv;T.z=T.g+cv;
   var fin=mail?T.c[1]+.6:T.z+.05;
   L.style.setProperty("--lm-c",(mail?T.c[1]+.05:T.g+.38).toFixed(2)+"s");
   // Lettre pliée : point de prise (haut, centre) et réduction
-  var kL=pc?.4:.46,G=[cx,cy-sh*.18];
-  var gx0=sw/2,gy0=mT;                                  // point de prise dans la lettre
-  var kO=pc?sw/320:sw/280,beak=[57,-.4];
+  var kL=pc?.46:.5,G=[cx,cy-sh*.18],kO=pc?sw/320:sw/280,beak=[57,-.4];
+  var gx0=sw*.06,gy0=mT+2*kO/kL;                        // prise : coin haut du billet, pincé entre les mandibules
+  var GR=6000,ayf=0,vyp=0;                              // pesanteur de la scène (px/s²)
   var P0=[-170,G[1]-vh*.36],C1=[P0[0]+(G[0]-P0[0])*.45,P0[1]-vh*.05],C2=[G[0]-sw*.55,G[1]+sw*.04];
   var C3=[G[0]+sw*.62,G[1]+sw*.05],C4=[G[0]+(vw-G[0])*.38,G[1]-vh*.34],P3=[vw+190,G[1]-vh*.56];
-  var axf=0,plie=0,ph=0,plN=0,last=0,phi=0,om=0,pvx=null,pvy=null,vxp=0,t0=0,raf=0,fini=0,nu=0;
+  var axf=0,bil=0,plie=0,ph=0,plN=0,last=0,phi=0,om=0,pvx=null,pvy=null,vxp=0,t0=0,raf=0,fini=0,nu=0;
   function frame(){
     var now=performance.now();if(!L.isConnected){fini=1;return}
     if(!t0)t0=now;var t=(now-t0)/1000,dt=last?Math.min(.05,(now-last)/1000):.016;last=now;
@@ -198,6 +199,11 @@ function monte(L){
     pB.firstChild.firstChild.style.opacity=pB.lastChild.firstChild.style.opacity=Math.sin(Math.PI*b)*.9;
     pH.firstChild.firstChild.style.opacity=pH.lastChild.firstChild.style.opacity=Math.sin(Math.PI*h)*.9;
     omb.style.top=(sh*(.08+.25*h)).toFixed(1)+"px";omb.style.bottom=(sh*.31*b).toFixed(1)+"px";
+    // Pli en deux : la moitié droite passe derrière (billet)
+    var v=eio(seg(t,T.v[0],T.v[1]));
+    if(t>=T.v[0]&&!bil){bil=1;lt.classList.add("lm-bil")}
+    bd.style.transform="rotateY("+(180*v).toFixed(1)+"deg)";bdo.style.opacity=(Math.sin(Math.PI*Math.min(v,.5))*.85).toFixed(3);
+    omb.style.right=(4+48*v).toFixed(1)+"%";
     // Réduction de la lettre pliée, cachet
     var r=eio(seg(t,T.r[0],T.r[1])),k=1+(kL-1)*r;
     var c=seg(t,T.c[0],T.c[1]),cs=c<=0?0:c<.55?1.35-.43*eo(c/.55):.92+.08*ss((c-.55)/.45);
@@ -211,7 +217,7 @@ function monte(L){
         if(tau>.86)f=7;}
       else{var tau2=seg(t,T.g,T.z),u4=Math.pow(tau2,1.1);bp=bez(G,C3,C4,P3,u4);tan=bez(G,C3,C4,P3,Math.min(1,u4+.01));
         f=7.2;kb=kO*(1-.4*u4);qu=.9*(1-ss(seg(tau2,0,.4)));ouv=.3;op=1-ss(seg(tau2,.84,1));}
-      var ang=Math.atan2(tan[1]-bp[1],tan[0]-bp[0])*180/Math.PI;ang=cl(ang,-48,40);
+      var ang=Math.atan2(tan[1]-bp[1],tan[0]-bp[0])*180/Math.PI;ang=t<T.g?cl(ang,-48,40):cl(ang,-24,30);
       if(t<T.g)ang-=14*ss(seg((t-T.o)/(T.g-T.o),.8,1));
       ph=(ph+f*dt)%1;
       plN+=(pl-plN)*Math.min(1,dt*10);
@@ -219,10 +225,11 @@ function monte(L){
       bx.style.opacity=bx2.style.opacity=op;
       var ar=ang*Math.PI/180,bxp=bp[0],byp=bp[1],ccx=bxp-kb*(beak[0]*Math.cos(ar)-beak[1]*Math.sin(ar)),ccy=byp-kb*(beak[0]*Math.sin(ar)+beak[1]*Math.cos(ar));
       bx.style.transform=bx2.style.transform="translate3d("+(ccx-130).toFixed(1)+"px,"+(ccy-130).toFixed(1)+"px,0) rotate("+ang.toFixed(2)+"deg) scale("+kb.toFixed(3)+")";
-      var vx=(bxp-(pvx===null?bxp:pvx))/dt;pvx=bxp;axf+=((vx-vxp)/dt-axf)*Math.min(1,dt*12);vxp=vx;
+      var vx=(bxp-(pvx===null?bxp:pvx))/dt,vy=(byp-(pvy===null?byp:pvy))/dt;pvx=bxp;pvy=byp;var fa=Math.min(1,dt*14);axf+=((vx-vxp)/dt-axf)*fa;ayf+=((vy-vyp)/dt-ayf)*fa;vxp=vx;vyp=vy;
       if(t>=T.g){ // la lettre suit le bec, en pendule amorti
-        var Lp=sh*kL*.5;om+=(-(2600/Lp)*Math.sin(phi)-6*om+(axf/Lp)*Math.cos(phi)*.16)*dt;phi+=om*dt;phi=cl(phi,-.32,.32);
-        k=kL*kb/kO;lx=bxp-gx0;ly=byp-gy0;rot=phi*180/Math.PI;ko=op;
+        k=kL*kb/kO;                                          // pendule pesant : le billet pend du coin pincé
+        var cxp=(sw/4-gx0)*k,cyp=(mT+mH/2-gy0)*k,Lc=Math.hypot(cxp,cyp),rx=cxp*Math.cos(phi)-cyp*Math.sin(phi),ry=cxp*Math.sin(phi)+cyp*Math.cos(phi);
+        om+=((rx*(GR-ayf)+ry*axf)/(Lc*Lc*1.35)-5*om)*dt;phi=cl(phi+om*dt,-.5,1.4);lx=bxp-gx0;ly=byp-gy0;rot=phi*180/Math.PI;ko=op;
       }
     }
     if(mail)ko=1-ss(seg(t,T.c[1]+.05,T.c[1]+.5));

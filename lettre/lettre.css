@@ -53,7 +53,7 @@ html:not(.clair):not(.peint-jour) .lm-pan>i.v{filter:brightness(.82) saturate(.8
 .lm-nom{position:absolute;left:0;top:0;white-space:nowrap;font:italic 600 40px/1 "LM Plume","Cormorant Garamond",Georgia,serif;color:#2C1E12;letter-spacing:.005em;padding:0 .3em;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p,0px) - 9px),transparent var(--p,0px));mask-image:linear-gradient(90deg,#000 calc(var(--p,0px) - 9px),transparent var(--p,0px))}
 .lm-trait{position:absolute;left:0;top:0;overflow:visible}
 .lm-trait path{fill:none;stroke:#2C1E12;stroke-width:1.7;stroke-linecap:round}
-.lm-sceau{position:absolute;left:50%;top:63.3%;width:23.5%;aspect-ratio:1;margin:-11.75% 0 0 -11.75%;background:url(/lettre/cachet.webp) center/contain no-repeat;transform:translateZ(6px) scale(0);filter:drop-shadow(0 3px 4px rgba(50,10,4,.45))}
+.lm-sceau{position:absolute;left:25%;top:63.3%;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;background:url(/lettre/cachet.webp) center/contain no-repeat;transform:translateZ(6px) scale(0);filter:drop-shadow(0 3px 4px rgba(50,10,4,.45))}
 .lm-plume{position:absolute;left:0;top:0;width:120px;height:120px;background:url(/lettre/plume-jour.webp) center/contain no-repeat;opacity:0;transform-origin:4.7% 96.7%;filter:drop-shadow(-6px 10px 6px rgba(60,36,14,.28));will-change:transform,opacity}
 html:not(.clair):not(.peint-jour) .lm-plume{background-image:url(/lettre/plume-nuit.webp);filter:drop-shadow(-6px 10px 6px rgba(0,0,0,.45))}
 .lm-ciel{position:absolute;inset:0}
@@ -64,3 +64,15 @@ html:not(.clair):not(.peint-jour) .lm-plume{background-image:url(/lettre/plume-n
 @keyframes lm-fondu{from{opacity:0}to{opacity:1}}
 .lm-sceau-c{display:block;width:64px;height:64px;margin:-4px auto 10px;background:url(/lettre/cachet.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(50,10,4,.35))}
 @media (prefers-reduced-motion:reduce){.lt.lm.on .lt-carte{animation:lm-fondu .25s ease both!important}.lm-sc{display:none}}
+
+/* Billet : pli en deux après le pli en trois (la moitié droite passe derrière) */
+.lm-bi{position:absolute;inset:0;transform-style:preserve-3d;visibility:hidden}
+.lm-bil .lm-bi{visibility:visible}.lm-bil .lm-pan{visibility:hidden!important}
+.lm-bg,.lm-bd{position:absolute;top:0;height:100%;width:50%}
+.lm-bg{left:0}.lm-bd{left:50%;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.lm-bi i{position:absolute;left:0;width:100%;display:block;background-image:url(/lettre/parchemin.webp);background-repeat:no-repeat;filter:brightness(.9) sepia(.15)}
+.lm-sb{top:38.34%;height:30.83%;background-size:200% 324.3%;background-position:0 100%}
+.lm-sh{top:31.67%;height:31.67%;background-size:200% 315.8%;background-position:0 0}
+.lm-bd .lm-sb{background-position:100% 100%}.lm-bd .lm-sh{background-position:100% 0}
+.lm-bo{position:absolute;left:0;right:0;top:31.67%;height:37.5%;background:linear-gradient(90deg,rgba(70,44,18,.5),rgba(70,44,18,.12));opacity:0}
+html:not(.clair):not(.peint-jour) .lm-bi i{filter:brightness(.82) saturate(.85)}
