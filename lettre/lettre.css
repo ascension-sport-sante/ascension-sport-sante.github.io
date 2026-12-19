@@ -1,0 +1,66 @@
+/* La lettre messagère : scène de confirmation du formulaire de rappel (remplace la lanterne). */
+@font-face{font-family:"LM Plume";font-style:italic;font-weight:500 700;font-display:swap;src:url(/accueil/polices/CormorantGaramond-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"LM Plume";font-style:italic;font-weight:500 700;font-display:swap;src:url(/accueil/polices/CormorantGaramond-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+.lt.lm .lt-lan,.lt.lm .lt-loin{display:none!important}
+/* Voile : jour crème chaud, nuit outremer */
+.lt.lm .lt-voile{background:radial-gradient(90% 70% at 50% 45%,rgba(255,250,238,.55),rgba(255,250,238,0) 70%),linear-gradient(180deg,rgba(246,238,220,.95),rgba(238,226,202,.95))}
+html:not(.clair):not(.peint-jour) .lt.lm .lt-voile{background:radial-gradient(90% 70% at 50% 42%,rgba(52,74,116,.42),rgba(52,74,116,0) 70%),linear-gradient(180deg,rgba(14,22,38,.95),rgba(10,16,29,.96))}
+/* Carte de confirmation : crème et encre brune le jour, outremer, ivoire et or la nuit */
+.lt.lm .lt-carte{background:#FBF4E4!important;border:1px solid rgba(143,94,34,.38)!important;border-radius:16px;box-shadow:0 24px 60px -24px rgba(60,40,20,.45)!important;color:#30251C}
+.lt.lm .lt-carte .lt-k{color:#8F3027!important}
+.lt.lm .lt-carte h3{color:#30251C!important;font-family:"Cormorant Garamond","Shippori Mincho",Georgia,serif;font-weight:700}
+.lt.lm .lt-carte p,.lt.lm .lt-carte .lt-p{color:#4A3B2C!important}
+.lt.lm .lt-carte strong,.lt.lm .lt-carte .lt-num{color:#30251C!important}
+.lt.lm .lt-carte .lt-corr,.lt.lm .lt-carte .lt-p a{color:#6B4511!important}
+.lt.lm .lt-carte .lt-x2{color:#5A4632!important}
+html:not(.clair):not(.peint-jour) .lt.lm .lt-carte{background:#17243A!important;border-color:rgba(233,197,125,.4)!important;box-shadow:0 24px 60px -20px rgba(0,0,0,.7)!important;color:#FDF6E6}
+html:not(.clair):not(.peint-jour) .lt.lm .lt-carte .lt-k{color:#E9C57D!important}
+html:not(.clair):not(.peint-jour) .lt.lm .lt-carte h3,html:not(.clair):not(.peint-jour) .lt.lm .lt-carte strong,html:not(.clair):not(.peint-jour) .lt.lm .lt-carte .lt-num{color:#FDF6E6!important}
+html:not(.clair):not(.peint-jour) .lt.lm .lt-carte p,html:not(.clair):not(.peint-jour) .lt.lm .lt-carte .lt-p{color:#E4DACA!important}
+html:not(.clair):not(.peint-jour) .lt.lm .lt-carte .lt-corr,html:not(.clair):not(.peint-jour) .lt.lm .lt-carte .lt-p a{color:#E9C57D!important}
+html:not(.clair):not(.peint-jour) .lt.lm .lt-carte .lt-x2{color:#D8CDB8!important}
+/* La carte arrive à la fin de la scène (environ 4 s) ; la page reste fermable à tout moment */
+.lt.lm.on .lt-carte{animation:lm-carte .6s cubic-bezier(.2,.8,.2,1) var(--lm-c,3.5s) both!important}
+@keyframes lm-carte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lt.lm .lt-act .btn,.lt.lm .lt-corr,.lt.lm .lt-x2{min-height:44px}
+.lm-x{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:14px;z-index:3;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(107,69,17,.35);background:rgba(251,244,228,.9);color:#30251C;cursor:pointer;transition:transform .2s ease}
+.lm-x:hover{transform:scale(1.04)}
+.lm-x:focus-visible{outline:3px solid #8F3027;outline-offset:2px}
+.lm-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+html:not(.clair):not(.peint-jour) .lm-x{background:rgba(23,36,58,.92);border-color:rgba(233,197,125,.45);color:#FDF6E6}
+html:not(.clair):not(.peint-jour) .lm-x:focus-visible{outline-color:#E9C57D}
+/* Scène */
+.lm-sc{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lm-pose{position:absolute;inset:0;perspective:1100px;opacity:0}
+.lm-l{position:absolute;left:0;top:0;transform-style:preserve-3d;transform-origin:50% 31.67%;will-change:transform}
+.lm-pan{position:absolute;left:0;width:100%;transform-style:preserve-3d;visibility:hidden}
+.lm-plie .lm-pan{visibility:visible}
+.lm-f{position:absolute;inset:0;background:url(/lettre/parchemin.webp) center/100% 100% no-repeat}
+.lm-h{top:0;height:31.67%;transform-origin:50% 100%}
+.lm-m{top:calc(31.67% - .5px);height:calc(37.5% + 1px)}
+.lm-b{top:69.17%;height:30.83%;transform-origin:50% 0}
+.lm-pan>i{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:url(/lettre/parchemin.webp) no-repeat}
+.lm-h>i{background-position:0 0;background-size:100% 315.8%}
+.lm-m>i{background-position:0 50.67%;background-size:100% 266.67%}
+.lm-b>i{background-position:0 100%;background-size:100% 324.3%}
+.lm-pan>i.v{transform:rotateX(180deg);filter:brightness(.9) sepia(.15)}
+.lm-pan>i>b{position:absolute;inset:0;background:linear-gradient(180deg,rgba(80,50,20,.35),rgba(80,50,20,0));opacity:0}
+.lm-b>i>b{background:linear-gradient(0deg,rgba(80,50,20,.35),rgba(80,50,20,0))}
+.lm-ombre{position:absolute;left:4%;right:4%;top:8%;bottom:0;transition:none;border-radius:8px;background:rgba(60,36,14,.2);filter:blur(16px);transform:translateZ(-2px)}
+html:not(.clair):not(.peint-jour) .lm-ombre{background:rgba(0,0,0,.55)}
+html:not(.clair):not(.peint-jour) .lm-pan>i,html:not(.clair):not(.peint-jour) .lm-f{filter:brightness(.94) saturate(.92)}
+html:not(.clair):not(.peint-jour) .lm-pan>i.v{filter:brightness(.82) saturate(.85)}
+.lm-nom{position:absolute;left:0;top:0;white-space:nowrap;font:italic 600 40px/1 "LM Plume","Cormorant Garamond",Georgia,serif;color:#2C1E12;letter-spacing:.005em;padding:0 .3em;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p,0px) - 9px),transparent var(--p,0px));mask-image:linear-gradient(90deg,#000 calc(var(--p,0px) - 9px),transparent var(--p,0px))}
+.lm-trait{position:absolute;left:0;top:0;overflow:visible}
+.lm-trait path{fill:none;stroke:#2C1E12;stroke-width:1.7;stroke-linecap:round}
+.lm-sceau{position:absolute;left:50%;top:63.3%;width:23.5%;aspect-ratio:1;margin:-11.75% 0 0 -11.75%;background:url(/lettre/cachet.webp) center/contain no-repeat;transform:translateZ(6px) scale(0);filter:drop-shadow(0 3px 4px rgba(50,10,4,.45))}
+.lm-plume{position:absolute;left:0;top:0;width:120px;height:120px;background:url(/lettre/plume-jour.webp) center/contain no-repeat;opacity:0;transform-origin:4.7% 96.7%;filter:drop-shadow(-6px 10px 6px rgba(60,36,14,.28));will-change:transform,opacity}
+html:not(.clair):not(.peint-jour) .lm-plume{background-image:url(/lettre/plume-nuit.webp);filter:drop-shadow(-6px 10px 6px rgba(0,0,0,.45))}
+.lm-ciel{position:absolute;inset:0}
+.hd{position:absolute;left:0;top:0;width:260px;height:260px;opacity:0;will-change:transform,opacity}
+.hd svg{display:block;width:100%;height:100%;overflow:visible}
+/* Animations réduites : la carte tout de suite, avec le cachet au logo */
+.lt.lm.lm-red.on .lt-carte{animation:lm-fondu .25s ease both!important}
+@keyframes lm-fondu{from{opacity:0}to{opacity:1}}
+.lm-sceau-c{display:block;width:64px;height:64px;margin:-4px auto 10px;background:url(/lettre/cachet.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(50,10,4,.35))}
+@media (prefers-reduced-motion:reduce){.lt.lm.on .lt-carte{animation:lm-fondu .25s ease both!important}.lm-sc{display:none}}
