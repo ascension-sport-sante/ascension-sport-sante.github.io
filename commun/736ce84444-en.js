@@ -1,4 +1,13 @@
 /* lot 177 : bilans d'exemple : la visionneuse */
+
+/* Nouvelle DA des bilans : en mode nuit, les bilans, leurs PDF et les vignettes passent en version nuit (et reviennent au jour) */
+window.ascBil=window.ascBil||(function(){var H=document.documentElement;
+ var nuit=function(){return !(H.classList.contains("clair")||H.classList.contains("peint-jour"))};
+ var sw=function(u,n){return String(u).replace(/\/sys\/bilans\/[\w.-]+/g,function(p){p=p.replace(/-nuit(?=-1[.-])/,"").replace(/-nuit(?=\.(webp|pdf)$)/,"");if(!n)return p;return p.replace(/-1(-hd)?\.webp$/,"-nuit-1$1.webp").replace(/(-vignette(?:-2x|-200)?)\.webp$/,"$1-nuit.webp").replace(/(-\d-[a-z-]+)\.pdf$/,"$1-nuit.pdf")})};
+ var tout=function(){var n=nuit();[].forEach.call(document.querySelectorAll('img[src*="/sys/bilans/"],img[data-hd*="/sys/bilans/"],source[srcset*="/sys/bilans/"],a[href*="/sys/bilans/"]'),function(e){["src","srcset","href","data-hd"].forEach(function(a){var v=e.getAttribute(a);if(v&&v.indexOf("/sys/bilans/")>=0){var w=sw(v,n);if(w!==v)e.setAttribute(a,w)}})})};
+ var der=null;new MutationObserver(function(){var n=nuit();if(n!==der){der=n;tout()}}).observe(H,{attributes:true,attributeFilter:["class"]});
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){der=nuit();tout()});else{der=nuit();tout()}
+ return function(u){return sw(u,nuit())}})();
 (function(){
   var B = {"odette": {"n": "Odette", "e": [{"t": "At the start", "p": ["/sys/bilans/eveil-senior-1-bilan-initial-1.webp"], "pdf": "/sys/bilans/eveil-senior-1-bilan-initial.pdf"}, {"t": "At 6 weeks", "p": ["/sys/bilans/eveil-senior-2-six-semaines-1.webp"], "pdf": "/sys/bilans/eveil-senior-2-six-semaines.pdf"}, {"t": "At the end", "p": ["/sys/bilans/eveil-senior-3-bilan-final-1.webp"], "pdf": "/sys/bilans/eveil-senior-3-bilan-final.pdf"}]}, "karim": {"n": "Karim", "e": [{"t": "At the start", "p": ["/sys/bilans/eveil-fauteuil-1-bilan-initial-1.webp"], "pdf": "/sys/bilans/eveil-fauteuil-1-bilan-initial.pdf"}, {"t": "At 6 weeks", "p": ["/sys/bilans/eveil-fauteuil-2-six-semaines-1.webp"], "pdf": "/sys/bilans/eveil-fauteuil-2-six-semaines.pdf"}, {"t": "At the end", "p": ["/sys/bilans/eveil-fauteuil-3-bilan-final-1.webp"], "pdf": "/sys/bilans/eveil-fauteuil-3-bilan-final.pdf"}]}, "thomas": {"n": "Thomas", "e": [{"t": "At the start", "p": ["/sys/bilans/elan-adulte-1-bilan-initial-1.webp"], "pdf": "/sys/bilans/elan-adulte-1-bilan-initial.pdf"}, {"t": "At 6 weeks", "p": ["/sys/bilans/elan-adulte-2-six-semaines-1.webp"], "pdf": "/sys/bilans/elan-adulte-2-six-semaines.pdf"}, {"t": "At the end", "p": ["/sys/bilans/elan-adulte-3-bilan-final-1.webp"], "pdf": "/sys/bilans/elan-adulte-3-bilan-final.pdf"}]}, "lina": {"n": "Lina", "e": [{"t": "At the start", "p": ["/sys/bilans/plume-enfant-1-bilan-initial-1.webp"], "pdf": "/sys/bilans/plume-enfant-1-bilan-initial.pdf"}, {"t": "At 6 weeks", "p": ["/sys/bilans/plume-enfant-2-six-semaines-1.webp"], "pdf": "/sys/bilans/plume-enfant-2-six-semaines.pdf"}, {"t": "At the end", "p": ["/sys/bilans/plume-enfant-3-bilan-final-1.webp"], "pdf": "/sys/bilans/plume-enfant-3-bilan-final.pdf"}]}, "julien": {"n": "Julien", "e": [{"t": "At the start", "p": ["/sys/bilans/envol-adulte-1-bilan-initial-1.webp"], "pdf": "/sys/bilans/envol-adulte-1-bilan-initial.pdf"}, {"t": "At 6 weeks", "p": ["/sys/bilans/envol-adulte-2-six-semaines-1.webp"], "pdf": "/sys/bilans/envol-adulte-2-six-semaines.pdf"}, {"t": "At the end", "p": ["/sys/bilans/envol-adulte-3-bilan-final-1.webp"], "pdf": "/sys/bilans/envol-adulte-3-bilan-final.pdf"}]}};
 
@@ -82,8 +91,8 @@
   var etape = function(k){
     var p = B[cur].e[k];
     [].forEach.call(tabs.children, function(b, i){ b.setAttribute("aria-selected", i === k ? "true" : "false"); });
-    pages.innerHTML = p.p.map(function(s, i){ return '<img src="' + s + '" data-hd="' + s.replace(/-1\.webp$/, "-1-hd.webp") + '" alt="' + B[cur].n + ', ' + p.t.toLowerCase() + ', page ' + (i + 1) + '" width="910" height="1287" loading="' + (i ? "lazy" : "eager") + '" decoding="async" draggable="false">'; }).join("");
-    z = 1; scroller.style.removeProperty("--z"); maj(); scroller.scrollTop = 0; scroller.scrollLeft = 0; dl.href = p.pdf;
+    pages.innerHTML = p.p.map(function(s, i){ return '<img src="' + ascBil(s) + '" data-hd="' + ascBil(s.replace(/-1\.webp$/, "-1-hd.webp")) + '" alt="' + B[cur].n + ', ' + p.t.toLowerCase() + ', page ' + (i + 1) + '" width="910" height="1287" loading="' + (i ? "lazy" : "eager") + '" decoding="async" draggable="false">'; }).join("");
+    z = 1; scroller.style.removeProperty("--z"); maj(); scroller.scrollTop = 0; scroller.scrollLeft = 0; dl.href = ascBil(p.pdf);
   };
   var ouvrir = function(id, b){
     if (!B[id]) return; if (!m) fab(); cur = id; from = b;

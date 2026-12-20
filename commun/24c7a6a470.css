@@ -120,7 +120,7 @@ html.clair .constel .c-astre b{color:#9E1B14 !important; background:linear-gradi
 
 /* ===== Lot 147 : pied de page — titres de colonne à l'écriture de la marque, liens réguliers et bien alignés ===== */
 footer.pied .pied-g{column-gap:clamp(24px, 3vw, 48px)}
-@media (min-width:981px){ footer.pied .pied-g{grid-template-columns:minmax(0, 1.25fr) minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.15fr)} }
+@media (min-width:981px){ footer.pied .pied-g{grid-template-columns:minmax(0, 1.25fr) minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(min-content, 1.15fr)} }
 footer.pied .pied-g h3{position:relative; margin:0 0 10px; padding-bottom:12px; font:700 .74rem/1.45 var(--f-mark); letter-spacing:.18em; text-transform:uppercase; color:var(--gold); text-wrap:balance}
 footer.pied .pied-g h3::after{content:""; position:absolute; left:0; bottom:0; width:28px; height:1px; background:currentColor; opacity:.75}
 footer.pied .pied-g nav{gap:0; align-items:start}
@@ -2274,3 +2274,40 @@ html:root #tel-fin .prix-fin,html:root #tel-fin .note-credit{display:none!import
  html:root body main .page:not(#p-accueil) .tel-fin .tf-form .tf-prix{margin:14px 0 12px!important;text-align:center!important;font:500 1rem/1.45 var(--f-body)!important}
  html:root body main .page:not(#p-accueil) .tel-fin .tf-form .tf-prix strong{font-weight:800}
 }
+
+/* Audit final — croix de fermeture : centre géométrique (grille), 44 × 44 au moins, croix dessinée (plus de glyphe « × » qui flotte selon la police) */
+html:is(#_a #_b #_c #_d #_e,html) :is(.rp-x,.bilv-x,.r-hx,.pil-x,.ema-dlg-x,.at-x,.aa-x,.df-x,.lune-fen-x,.quiz-x,.ld-x){display:grid!important;place-items:center!important;place-content:center!important;padding:0!important;min-width:44px!important;min-height:44px!important;line-height:0!important;box-sizing:border-box!important;text-indent:0!important}
+html:is(#_a #_b #_c #_d #_e,html) :is(.rp-x,.bilv-x,.r-hx,.ema-dlg-x,.aa-x,.df-x)>svg{display:block!important;margin:0!important;grid-area:1/1!important;position:static!important;transform:none!important}
+html:is(#_a #_b #_c #_d #_e,html) :is(.pil-x,.at-x,.lune-fen-x,.quiz-x,.ld-x){font-size:0!important;color:inherit}
+html:is(#_a #_b #_c #_d #_e,html) :is(.pil-x,.at-x,.lune-fen-x,.quiz-x,.ld-x)>span{display:none!important}
+html:is(#_a #_b #_c #_d #_e,html) :is(.pil-x,.at-x,.lune-fen-x,.quiz-x,.ld-x)::before,html:is(#_a #_b #_c #_d #_e,html) :is(.pil-x,.at-x,.lune-fen-x,.quiz-x,.ld-x)::after{content:""!important;display:block!important;grid-area:1/1!important;width:17px!important;height:2px!important;border-radius:1px!important;background:currentColor!important;position:static!important;margin:0!important;transform:rotate(45deg)!important}
+html:is(#_a #_b #_c #_d #_e,html) :is(.pil-x,.at-x,.lune-fen-x,.quiz-x,.ld-x)::after{transform:rotate(-45deg)!important}
+html:is(#_a #_b #_c #_d #_e,html) .ld .ld-x{width:44px!important;height:44px!important}
+/* Audit final — petits textes de l'en-tête, du fil d'Ariane et du pied : jamais sous 15 px à l'écran (Aa garde sa hausse via rem) */
+html:root body header.top .brand small{font-size:max(15px,.8rem)!important;line-height:1.25!important}
+html:root body header.top .nv-lang{font-size:max(15px,.8rem)!important}
+html:root body footer.pied :is(h3,.pied-bt){font-size:max(15px,.86rem)!important;letter-spacing:.12em!important}
+html:root body footer.pied small{font-size:max(15px,.8rem)!important}
+html:root body footer.pied a.pied-mail{font-size:max(15px,.86rem)!important}
+html:root body footer.pied .pied-l>span{font-size:max(15px,.86rem)!important}
+html:root body footer.pied .pied-a p{font-size:max(15.5px,.92rem)!important}
+html:root body:not(:has(.ant-s)) :is(nav.fil,nav.fil a,nav.fil span,.bes-ariane,.bes-ariane a,.bes-ariane span){font-size:max(15px,.9rem)!important}
+html:root body footer.pied .pied-l a{font-size:max(15px,.94rem)!important}
+/* Audit final — plancher de lecture hors scènes peintes (téléphone, tablette, pages anglaises et légales) : surtitres, légendes, sources et mentions jamais sous 15 px */
+html:not(.ant) body:not(#_a):not(#_b):not(#_c):not(#_d) main :is(.eyebrow,.cp-tag,.cp-t1,.lune-badge,.lune-d,.lune-p>span,.prix-fin .apr,.ai-cond,.ai-cond .nw,.ai-intro,.ai-r>span,.ai-ex-t,.sap-sceau>span,.sap-sceau b,.cha-q,.bh-who,.bh-n,.bh-ex,.apr-src,.apr-src a,.h-rass,.h-rass .nw,.tf-court,.tf-note,.tp-n,.note-credit,.bes-auteur,.bes-auteur a,.peurs-ex,.peurs-ex a,.r-legal,.r-legal a,.r-sub small,.r-ici-n,.r-ici-n a,.r-ici-n .nw,.chip>span,.voies-source,.voies-source small,.voies-source a,figcaption:not(.signature),figcaption:not(.signature) a,.est-n,.est-s,.est-s a,.pil-src,.pil-src cite,.pil-src .nw,nav.fil a,nav.fil span,.bes-ariane a,.bes-ariane span,.garantie>span,.mc,.ema-l,.ema-p,.st,.st>span,.st>strong,.tx>b,.tx>span,.et-t>small,[id^="bh-t-"]>small,#p-accueil li>a,#diplomes li>span){font-size:max(15px,.94rem)!important}
+@media (max-width:767px){html:not(.ant) body:not(#_a):not(#_b):not(#_c):not(#_d) main .apr-grande>figcaption.signature{font-size:max(18px,1.1rem)!important}}
+html.confort:not(.ant) body:not(#_a):not(#_b) #bilan-accueil .bh-chif{margin-top:14px!important}
+@media (min-width:768px) and (max-width:1199px){html.confort:not(.ant) body:not(#_a):not(#_b) footer.pied .pied-g{column-gap:10px!important}html.confort:not(.ant) body:not(#_a):not(#_b) footer.pied a.pied-mail{font-size:15px!important;letter-spacing:0!important}}
+@media (min-width:768px) and (max-width:1199px){html.confort:not(.ant) body:not(#_a):not(#_b) footer.pied .pied-c{min-width:0!important}html.confort:not(.ant) body:not(#_a):not(#_b) footer.pied .pied-c :is(a:not(.pied-mail),button){white-space:normal!important;text-align:left!important;height:auto!important}}
+html.confort:not(.ant) body:not(#_a):not(#_b) main .lune-p>span{margin-top:7px!important}
+/* Audit final — révélation commune : toute réponse ou condition qui s'ouvre apparaît en 200 ms (rien si l'animation est réduite) */
+@keyframes asc-rev{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){details:not(.maki):not(.acc-i)[open]>:not(summary),html:not(.ant) details.acc-i[open]>:not(summary){animation:asc-rev .2s cubic-bezier(.3,.7,.2,1)}}
+/* Signature « Rédigé par… » retirée de toutes les pages (la balise vide reste pour ne pas décaler la mise en place) */
+:is(#_a #_b #_c #_d #_e,html) body .bes-auteur{display:none!important}
+/* Bilans (téléphone) : l'extrait descend juste assez pour que « Données d'exemple » couvre la ligne ASCENSION sans jamais toucher « Votre bilan » */
+@media (max-width:860px){html body .bh-doc{container-type:inline-size}html body .bh-doc img{object-position:50% calc(38.5px - 8.8cqw);background:#0e1b32}html.clair body .bh-doc img{background:#eee3cf}html.confort body .bh-doc img{object-position:50% calc(44px - 8.8cqw)}@container (min-width:600px){html body .bh-doc img{object-position:50% calc(42.5px - 6.35cqw)}html.confort body .bh-doc img{object-position:50% calc(44.4px - 6.35cqw)}}}
+/* Audit final : aucune ligne de téléphone dans la barre du haut, sur toutes les pages (FR et EN, toutes largeurs) — le numéro reste dans le pied de page et les pages de contact */
+html:is(#_a #_b #_c,html) header.top .nv-tel{display:none!important}
+/* Audit final : le bouton « Être appelé » / « Request a call » reste toujours visible dans la barre (même règle que les pages peintes), sur toutes les pages dès que la barre complète s'affiche */
+@media (min-width:861px){html:is(#_a #_b #_c,html) header.top a.btn.nv-cta{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}}
