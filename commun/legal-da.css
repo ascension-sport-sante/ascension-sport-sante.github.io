@@ -1,0 +1,81 @@
+/* Pages légales (Mentions légales, Confidentialité, Conditions de vente) : un seul style commun.
+   Tableau unique en haut (jour / nuit), titre et date dans la zone dégagée, texte sur une pierre homogène.
+   Portée : html.leg (posé par le script de tête de ces trois pages seulement). */
+html.leg{--lg-mur:#E8C799;--lg-tab:url(/sys/legal-jour.webp);--lg-tab-m:url(/sys/legal-jour-m.webp);--lg-pierre:url(/sys/pierre-jour.webp);--lg-pierre-c:#F2E2C4;--lg-t:#30251C;--lg-h:#1C130A;--lg-o:#6B4511;--lg-a:#7a2a20;--lg-bord:rgba(118,83,31,.36);--lg-fil:rgba(118,83,31,.24);--lg-ombre:0 22px 44px -22px rgba(70,45,15,.42),0 2px 6px rgba(70,45,15,.10);--lg-hl:inset 0 1px 0 rgba(255,250,238,.65)}
+html.leg:not(.peint-jour):not(.clair){--lg-mur:#0E1925;--lg-tab:url(/sys/legal-nuit.webp);--lg-tab-m:url(/sys/legal-nuit-m.webp);--lg-pierre:url(/sys/pierre-nuit.webp);--lg-pierre-c:#182538;--lg-t:#EFE4CF;--lg-h:#FFF4DC;--lg-o:#FFD35C;--lg-a:#FFD35C;--lg-bord:rgba(216,183,119,.30);--lg-fil:rgba(216,183,119,.20);--lg-ombre:0 22px 44px -20px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.30);--lg-hl:inset 0 1px 0 rgba(255,244,220,.07)}
+
+/* fond : le mur du tableau, sans l'ancien paysage (ni image, ni voile, ni vidéo) */
+html.leg:is(#_a #_b #_c,html) body{background:var(--lg-mur)!important}
+html.leg:is(#_a #_b #_c,html) body::before,html.leg:is(#_a #_b #_c,html) body::after{background:none!important;display:none!important}
+html.leg:is(#_a #_b #_c,html) :is(canvas#gl,.voile,.fondvid){display:none!important;background-image:none!important}
+html.leg:is(#_a #_b #_c,html) main#principal{background:var(--lg-mur)!important}
+
+/* la section : tableau une seule fois en haut, fondu vers le mur */
+html.leg:is(#_a #_b #_c,html) main .legal-sec{display:block!important;position:relative!important;isolation:isolate!important;background:none!important;margin:0!important;padding:0 0 clamp(56px,7vw,112px)!important;min-height:0!important;overflow:visible!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec::before{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;width:100%!important;height:auto!important;aspect-ratio:1672/941!important;background:var(--lg-tab) center top/100% 100% no-repeat!important;-webkit-mask:linear-gradient(#000 80%,transparent 100%)!important;mask:linear-gradient(#000 80%,transparent 100%)!important;z-index:-1!important;pointer-events:none!important;opacity:1!important;filter:none!important;transform:none!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec::after{content:none!important;display:none!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec>.wrap{max-width:none!important;width:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+
+/* titre et date : dans la zone dégagée du tableau */
+html.leg:is(#_a #_b #_c,html) main .legal-sec nav.fil{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;translate:none!important;width:auto!important;height:auto!important;z-index:1!important;display:flex!important;align-items:center!important;gap:.45em!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important;justify-content:center!important;margin:0 auto!important;padding:0!important;background:none!important;color:var(--lg-t)!important;text-align:center!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec nav.fil::before,html.leg:is(#_a #_b #_c,html) main .legal-sec nav.fil::after{content:none!important;display:none!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec nav.fil :is(a,span){color:var(--lg-t)!important;-webkit-text-fill-color:var(--lg-t)!important;text-shadow:none!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec nav.fil a{text-decoration:underline!important;text-decoration-color:var(--lg-fil)!important;text-underline-offset:3px!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head{position:relative!important;top:auto!important;left:auto!important;transform:none!important;translate:none!important;width:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;max-width:none!important;margin:0 auto!important;padding:0 24px!important;background:none!important;border:0!important;box-shadow:none!important;box-sizing:border-box!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head::before,html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head::after{content:none!important;display:none!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head .eyebrow{font-weight:700!important;letter-spacing:.3em!important;text-transform:uppercase!important;color:var(--lg-o)!important;-webkit-text-fill-color:var(--lg-o)!important;text-shadow:none!important;background:none!important;margin:0 0 .5em!important;padding:0!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head .eyebrow::before,html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head .eyebrow::after{content:none!important;display:none!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head h2{font-weight:800!important;color:var(--lg-h)!important;-webkit-text-fill-color:var(--lg-h)!important;-webkit-text-stroke:0!important;text-shadow:none!important;background:none!important;letter-spacing:0!important;margin:0!important;padding:0!important;text-align:center!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head p.body{font-weight:500!important;color:var(--lg-t)!important;-webkit-text-fill-color:var(--lg-t)!important;text-shadow:none!important;background:none!important;margin:.55em 0 0!important;padding:0!important;max-width:none!important}
+
+/* la pierre : une seule surface homogène qui suit la hauteur du texte (plus de grands rectangles arrondis) */
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal{position:relative!important;z-index:1!important;box-sizing:border-box!important;margin:0 auto!important;background:var(--lg-pierre) 0 0/384px 384px repeat,var(--lg-pierre-c)!important;border:1px solid var(--lg-bord)!important;border-radius:3px!important;box-shadow:var(--lg-hl),var(--lg-ombre)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-align:left!important;color:var(--lg-t)!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal::before{content:""!important;display:block!important;position:absolute!important;inset:9px!important;border:1px solid var(--lg-fil)!important;border-radius:1px!important;pointer-events:none!important;background:none!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal::after{content:none!important;display:none!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal h3{font-weight:800!important;color:var(--lg-h)!important;-webkit-text-fill-color:var(--lg-h)!important;text-shadow:none!important;text-align:left!important;letter-spacing:0!important;line-height:1.18!important;margin:1.55em 0 .5em!important;padding:0!important;background:none!important;border:0!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal h3:first-child{margin-top:0!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal :is(p,li){font-weight:500!important;color:var(--lg-t)!important;-webkit-text-fill-color:var(--lg-t)!important;text-shadow:none!important;text-align:left!important;hyphens:none!important;max-width:none!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal p{margin:0 0 .85em!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal ul{margin:0 0 .9em!important;padding-left:1.25em!important;text-align:left!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal li{margin:0 0 .4em!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal li::marker{color:var(--lg-o)!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal :is(strong,b){font-weight:700!important;color:var(--lg-h)!important;-webkit-text-fill-color:var(--lg-h)!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal a{color:var(--lg-a)!important;-webkit-text-fill-color:var(--lg-a)!important;font-weight:700!important;text-decoration:underline!important;text-underline-offset:3px!important;text-decoration-thickness:1px!important;overflow-wrap:anywhere!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal a:focus-visible{outline:3px solid var(--lg-o)!important;outline-offset:2px!important;border-radius:2px!important}
+
+/* ordinateur : le tableau couvre tout le haut, la pierre commence à mi-hauteur du tableau, entre les livres et la colonne */
+@media (min-width:1200px){
+html.leg:is(#_a #_b #_c,html) main .legal-sec :is(nav.fil,.sec-head .eyebrow,.sec-head p.body,article.legal p,article.legal li){font-family:"Atkinson Hyperlegible Next","Source Sans 3","Segoe UI",sans-serif!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec :is(.sec-head h2,article.legal h3){font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif!important}
+html.leg:is(#_a #_b #_c,html) main#principal{padding-top:0!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec nav.fil{padding-top:calc(56.28vw * .135)!important;font-size:16.5px!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head{min-height:calc(56.28vw * .5 - 56.28vw * .135 - 26px)!important;padding-bottom:calc(56.28vw * .045)!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head .eyebrow{font-size:15px!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head h2{font-size:clamp(56px,4.6vw,76px)!important;line-height:1.05!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head p.body{font-size:19px!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal{width:min(880px,64vw)!important;max-width:none!important;padding:clamp(44px,3.6vw,60px) clamp(48px,4.4vw,72px)!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal h3{font-size:28px!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal :is(p,li){font-size:19px!important;line-height:1.65!important}
+html.leg.confort:is(#_a #_b #_c,html) main .legal-sec article.legal :is(p,li){font-size:22px!important}
+html.leg.confort:is(#_a #_b #_c,html) main .legal-sec article.legal h3{font-size:31px!important}
+}
+
+/* téléphone et tablette : même tableau, en entier en haut ; le titre tient dans le mur dégagé */
+@media (max-width:1199px){
+html.leg.clair{--lg-h:#1B1814;--lg-o:#765A22}
+html.leg:is(#_a #_b #_c,html) main .legal-sec{padding-top:var(--lg-hd,55px)!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec::before{top:var(--lg-hd,55px)!important;background-image:var(--lg-tab-m)!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec nav.fil{padding-top:calc(56.28vw * .07)!important;font-size:14.5px!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head{min-height:calc(56.28vw * .86 - 56.28vw * .07 - 20px)!important;padding-bottom:8px!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head .eyebrow{font-size:12.5px!important;letter-spacing:.24em!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head h2{font-size:clamp(28px,7.6vw,46px)!important;line-height:1.08!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head p.body{font-size:15.5px!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal{width:calc(100% - 24px)!important;max-width:760px!important;padding:26px 20px 18px!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal::before{inset:6px!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal h3{font-size:22px!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal :is(p,li){font-size:16.5px!important;line-height:1.6!important}
+}
+@media (min-width:700px) and (max-width:1199px){
+html.leg:is(#_a #_b #_c,html) main .legal-sec .sec-head{min-height:calc(56.28vw * .5 - 56.28vw * .07 - 20px)!important}
+html.leg:is(#_a #_b #_c,html) main .legal-sec article.legal{width:min(760px,64vw)!important;padding:36px 40px 26px!important}
+}
