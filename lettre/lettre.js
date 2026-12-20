@@ -75,7 +75,7 @@ function Hirondelle(parent,avant,nuit){
 }
 Hirondelle.prototype.pose=function(ph,o){ // ph : phase du battement (0..1) ; o : {plane, repli, ouv}
   var pl=o.plane||0,rp=o.repli||0;
-  // Dièdre : descente rapide (55 % du cycle), remontée ailes repliées
+  // Dièdre : descente rapide (55% du cycle), remontée ailes repliées
   var d=ph<.55?ph/.55:1-(ph-.55)/.45, e=.5-.5*Math.cos(Math.PI*d); // 0 en haut -> 1 en bas -> 0
   var th=(1.05-1.75*e)*(1-pl)+(.12)*pl;                 // +60° haut, -40° bas ; plané ~7°
   var vit=ph<.55?1:-1;                                  // sens du mouvement
