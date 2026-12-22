@@ -110,9 +110,15 @@
   }, true);
 
   /* Menu : « Accueil » en tête ; vrais médaillons sur les quatre parcours (CSS) */
+  /* clair / sombre : rangé dans le menu, à côté de « Fermer » (la barre du haut garde le téléphone et « Menu ») */
+  function themeMenu(som) {
+    var tete = som && $('.sm-tete', som), x = tete && $('.som-x', tete), t = $('header.top .theme-btn');
+    if (!x || !t) return;
+    tete.insertBefore(t, x);
+  }
   function menu() {
     var som = $('#sommaire'), corps = som && $('.sm-corps', som);
-    telMenu(som);
+    themeMenu(som);
     if (!corps || $('.m2-sm-acc', corps)) return;
     var modele = $('.sm-liste a', corps), a;
     if (modele) {
@@ -128,14 +134,6 @@
     var ul = el('ul', 'sm-liste m2-sm-acc'), li = el('li');
     li.appendChild(a); ul.appendChild(li);
     corps.insertBefore(ul, corps.firstChild);
-  }
-  /* bouton « Appeler » du bas du menu : présent partout (les 4 pages santé ne l'avaient pas) ; numéro repris de la page */
-  function telMenu(som) {
-    var bas = som && $('.sm-bas-l', som), t = $('a[href^="tel:"]');
-    if (!bas || !t || $('.sm-tel', bas)) return;
-    var a = el('a', 'sm-tel m2-tel', { href: t.getAttribute('href'), 'aria-label': 'Appeler le ' + ($('.pied-tel') || t).textContent.trim() });
-    a.innerHTML = '<svg class="ic-tel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l2.7.5 1.3 4.1-2 1.6a12.5 12.5 0 0 0 5.7 5.7l1.6-2 4.1 1.3.5 2.7c.1 1-.6 1.8-1.6 1.9C11.2 19.7 4.3 12.8 4.7 5.1c.1-1 .9-1.7 1.9-1.6z"></path></svg><span>Appeler</span>';
-    bas.insertBefore(a, bas.firstChild);
   }
   function guetteMenu() {
     menu();
@@ -161,35 +159,6 @@
     e.preventDefault(); e.stopPropagation();
     location.href = '/etre-appele/';
   }, true);
-
-  /* Action de contact compacte : toujours à portée, jamais sur le pied de page, un formulaire ou le clavier */
-  function contact() {
-    if (/^\/etre-appele\//.test(CH) || $('.m2-fab')) return;
-    var form = !ACCUEIL && $('#tel-fin');
-    var a = el('a', 'm2-fab m2-cache', { href: form ? '#tel-fin' : '/etre-appele/' });
-    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Être appelé</span>';
-    d.body.appendChild(a);
-    if (form) a.addEventListener('click', function (e) { if (window.ascVersFin) { e.preventDefault(); window.ascVersFin(); } });
-    var vus = [], cibles = [$('footer.pied')].concat($$('main form'), $$('#tel-fin')).filter(Boolean);
-    function maj() {
-      var f = d.activeElement, saisie = f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName);
-      a.classList.toggle('m2-cache', f !== a && (scrollY < innerHeight * 0.6 || vus.length > 0 || !!saisie));
-    }
-    if ('IntersectionObserver' in window) {
-      var o = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          var i = vus.indexOf(e.target);
-          if (e.isIntersecting && i < 0) vus.push(e.target); else if (!e.isIntersecting && i >= 0) vus.splice(i, 1);
-        });
-        maj();
-      }, { rootMargin: '0px 0px -24px 0px' });
-      cibles.forEach(function (c) { o.observe(c); });
-    }
-    addEventListener('scroll', maj, { passive: true });
-    d.addEventListener('focusin', maj);
-    d.addEventListener('focusout', function () { setTimeout(maj, 60); });
-    maj();
-  }
 
   /* Données officielles (formules de Tarifs, étapes de Méthode) : recopiées à la fabrication depuis ces deux pages, jamais à la main */
   var DONNEES = /*@DONNEES@*/{};
@@ -959,12 +928,16 @@
       paresseux(neuf(c, 'm2-pied-cta'));
       c.parentNode.insertBefore(paresseux(m), c.nextSibling);
     }
+    if (!(!ACCUEIL && $('#tel-fin')) && !/^\/etre-appele\//.test(CH)) {
+      var r = neuf(el('div'), 'm2-pied-rappel');
+      r.innerHTML = '<p>Je vous rappelle <span class="m2-nw">moi-même</span>. L’appel ne vous engage à rien.</p><a class="m2-rappel-btn" href="/etre-appele/">Être appelé<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
+      g.insertBefore(paresseux(r), g.firstChild);
+    }
     f.appendChild(paresseux(decor('m2-pied-socle')));
   }
 
   function apres() {
     parcoursFin();
-    contact();
     citesPlus();
   }
 

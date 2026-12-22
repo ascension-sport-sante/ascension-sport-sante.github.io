@@ -84,10 +84,6 @@
 @media (max-width:359px){@M header.top .brand small{font-size:11.5px!important}@M header.top .som-btn{width:44px;padding:0!important;justify-content:center;font-size:0!important;gap:0}}
 
 /* Action de contact compacte, toujours accessible (masquée sur les formulaires et le pied de page) */
-@M .m2-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:55;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px 0 16px;border-radius:999px;background:var(--m-cta);color:var(--m-cta-t)!important;-webkit-text-fill-color:var(--m-cta-t)!important;font:700 1rem/1 var(--m-f-b);text-decoration:none!important;box-shadow:0 8px 22px -8px rgba(40,15,5,.6),0 0 0 1px rgba(255,248,233,.25) inset;transition:opacity .2s,transform .2s}
-@M .m2-fab svg{width:19px;height:19px;flex:none}
-@M .m2-fab.m2-cache{opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden}
-@media (prefers-reduced-motion:reduce){@M .m2-fab{transition:none}}
 
 /* 4. Menu (panneau existant, re-thématisé) */
 @M .som.sm{background:var(--m-surf)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor}
@@ -1195,12 +1191,35 @@
 @M a.aller:focus{min-height:44px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important}
 /* sceau des citations la nuit : texte clair sur rouge sombre (contraste ≥ 4,5:1) */
 @N .washi-c .sceau{background:#8E2A22!important;color:#FFF4DF!important;-webkit-text-fill-color:currentColor!important}
-/* bouton « Appeler » ajouté au menu des pages santé : même allure que sur les autres pages */
-@M .som.sm .sm-tel.m2-tel{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:0 18px!important;box-sizing:border-box!important;border:1px solid var(--m-line)!important;border-radius:12px!important;font:600 .98rem/1.2 var(--m-f-b)!important;text-decoration:none!important}
-@M .som.sm .sm-tel.m2-tel svg{width:18px!important;height:18px!important;flex:none!important;fill:none!important;stroke-width:1.8!important;stroke-linejoin:round!important}
-@J .som.sm .sm-tel.m2-tel svg{stroke:#8E1A12!important}
-@N .som.sm .sm-tel.m2-tel svg{stroke:#C9A55C!important}
-@M .som.sm .sm-bas-l:has(.m2-tel){display:flex!important;gap:10px!important}
+/* Appel : un seul bouton téléphone en haut (toujours visible), un seul « Être appelé » en bas de page */
+@M header.top .nv-tel{display:inline-flex!important;order:0;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;flex:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#8E3028!important;color:#FFF8E9!important;-webkit-text-fill-color:currentColor!important;box-shadow:inset 0 0 0 1px rgba(242,208,142,.45),0 4px 10px -4px rgba(60,18,8,.5)!important;text-decoration:none!important}
+@N header.top .nv-tel{background:#A13B32!important}
+@M header.top .nv-tel .nv-tel-n{display:none!important}
+@M header.top .nv-tel svg{width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linejoin:round!important}
+@M header.top .nv-tel:focus-visible{outline:2px solid var(--m-acc)!important;outline-offset:2px!important}
+@M header.top .theme-btn{display:none!important}
+@M .som.sm .sm-tete .theme-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;min-width:44px!important;flex:none!important;margin:0 10px 0 auto!important;padding:0!important;border-radius:50%!important;border:1px solid var(--m-line)!important;background:transparent!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;position:static!important}
+@M .som.sm .sm-tete .theme-btn svg{width:21px!important;height:21px!important;position:static!important}
+@M .som.sm .sm-tete .theme-btn svg :is(path,circle,line){stroke:currentColor!important}
+@M .som.sm .sm-tete .theme-btn .theme-t{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+@M .som.sm .sm-tete .theme-btn:focus-visible{outline:2px solid var(--m-acc)!important;outline-offset:2px!important}
+@M .som .sm-tel{display:none!important}
+@M :is(#equilibre,#force,#envol-haut,#vitesse) .actions:has(>a.btn[href="#contact"]:only-child){display:none!important}
+@M .bes-hero .m2-9:has(>a.btn:only-child),@M .bes-actions:has(>a.m2-pbtn:only-child){display:none!important}
+/* Pas de bouton qui fait sauter des sections : on lit à son rythme (« Comment ça se passe », onglet « Pourquoi Ascension ») ; l'accueil n'a plus de boutons en haut : le téléphone est dans la barre */
+@M #p-accueil section.hero.hero-pro .h-txt>:is(.actions,p.h-rass){display:none!important}
+/* Élan : le bas du tableau remonte sous le cadre du texte (parchemin vide laissé par l'ancien bouton) */
+@M.m2-elan .m2-obas{margin-top:calc(-95 * var(--u))!important}
+@M.m2-qsj #histoire .cha-l a.cha-va{display:none!important}
+@M #tel-fin .r-appel{display:none!important}
+@M.m2-pied footer.pied .m2-pied-ment>a[href="/etre-appele/"]{display:none!important}
+@M.m2-pied footer.pied .m2-pied-rappel{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:14px!important;padding:max(22px,calc(70 * var(--u))) calc(64 * var(--u)) max(22px,calc(64 * var(--u)))!important}
+@M.m2-pied footer.pied .m2-pied-rappel.m2-on::before{border-width:calc(88 * var(--u)) calc(20.48 * var(--u)) calc(80 * var(--u))!important;border-image:var(--pied-ment) 15.225% 2% 13.841% 2% fill/calc(88 * var(--u)) calc(20.48 * var(--u)) calc(80 * var(--u)) stretch round!important}
+@M.m2-pied footer.pied .m2-pied-rappel p{margin:0!important;max-width:30ch;font:500 1.0625rem/1.5 var(--m-f-b)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important}
+@M.m2-pied footer.pied .m2-rappel-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:52px!important;width:min(100%,300px)!important;padding:0 22px!important;box-sizing:border-box!important;border:0!important;border-radius:7px!important;background:linear-gradient(180deg,#A2372A 0%,#842A1D 55%,#6F2016 100%)!important;color:#FBEEDB!important;-webkit-text-fill-color:currentColor!important;font:700 1.09375rem/1.2 var(--m-f-b)!important;text-decoration:none!important;box-shadow:inset 0 0 0 1px rgba(242,208,142,.55),inset 0 1px 0 rgba(255,225,190,.35),0 6px 14px -6px rgba(60,18,8,.55)!important}
+@M.m2-pied footer.pied .m2-rappel-btn svg{width:18px!important;height:18px!important;flex:none!important}
+@M.m2-pied footer.pied .m2-pied-rappel .m2-nw{white-space:nowrap!important;color:inherit!important;font:inherit!important}
+@M.m2-pied footer.pied .m2-rappel-btn:focus-visible{outline:2px solid var(--m-acc)!important;outline-offset:3px!important}
 /*@/P2:qsj@*/
 /*@P2:pied@*/
 @VARS footer.pied | --pied-ident=p2/pied/ident, --pied-nav1=p2/pied/nav1, --pied-nav2=p2/pied/nav2, --pied-nav3=p2/pied/nav3, --pied-cta=p2/pied/cta, --pied-ment=p2/pied/ment, --pied-socle=p2/pied/socle
