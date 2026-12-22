@@ -1042,10 +1042,12 @@ html.ant.peint-jour:is(#_a #_b #_c,html) main .ant-s[data-an="08-qui-suis-je_03-
 html.ant:not(.peint-jour):is(#_a #_b #_c,html) main .ant-s[data-an="08-qui-suis-je_03-ce-que-je-crois"]>:nth-child(1)>:nth-child(1)>:nth-child(2){color:#FFF4DC!important;-webkit-text-fill-color:#FFF4DC!important;text-shadow:none!important}
 html.ant:is(#_a #_b #_c,html) main .ap-philo{display:block!important;--pa:calc(1 + (var(--aa,1) - 1) * .5)}
 html.ant:is(#_a #_b #_c,html) main .ap-philo>.wrap{position:absolute!important;margin:0!important;padding:0!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;text-align:left!important;background:none!important;border:0!important;box-shadow:none!important}
-html.ant:is(#_a #_b #_c,html) main #sculpteur>.wrap{left:16%!important;width:41%!important;top:4%!important;bottom:5%!important}
-@media (max-width:1399px){html.ant:is(#_a #_b #_c,html) main #sculpteur>.wrap{left:16%!important;width:41%!important;top:4%!important;bottom:5%!important}}
-html.ant.confort:is(#_a #_b #_c,html) main #sculpteur>.wrap{left:16%!important;width:41%!important;top:4%!important;bottom:5%!important}
-@media (max-width:1279px){html.ant.confort:is(#_a #_b #_c,html) main #sculpteur>.wrap{top:2%!important;bottom:2.5%!important}html.ant.confort:is(#_a #_b #_c,html) main #sculpteur .philo-txt>p{font-size:calc(18.7px / var(--an-z,1))!important}}
+html.ant:is(#_a #_b #_c,html) main #sculpteur>.wrap{left:16%!important;width:41%!important;top:4%!important;bottom:10%!important}
+@media (max-width:1399px){html.ant:is(#_a #_b #_c,html) main #sculpteur>.wrap{left:16%!important;width:41%!important;top:4%!important;bottom:10%!important}}
+html.ant.confort:is(#_a #_b #_c,html) main #sculpteur>.wrap{left:16%!important;width:41%!important;top:3%!important;bottom:11.5%!important}
+/* sculpteur : le texte s’arrête avant le sol du tableau (vers 93 %) */
+html.ant.confort:is(#_a #_b #_c,html) main #sculpteur .philo-txt>p{font-size:calc(clamp(calc(18px / var(--an-z,1)),20.75px,calc(21.5px / var(--an-z,1))) * var(--pa) * .95)!important}html.ant.confort:is(#_a #_b #_c,html) main #sculpteur .philo-txt>p+p{margin-top:.6em!important}html.ant.confort:is(#_a #_b #_c,html) main #sculpteur .sec-head::after{margin-top:calc(14px / var(--an-z,1))!important;margin-bottom:calc(14px / var(--an-z,1))!important}
+@media (max-width:1279px){html.ant:is(#_a #_b #_c,html) main #sculpteur>.wrap{top:3%!important}html.ant:is(#_a #_b #_c,html) main #sculpteur .philo-txt>p{font-size:calc(17px / var(--an-z,1))!important}html.ant.confort:is(#_a #_b #_c,html) main #sculpteur .philo-txt>p{font-size:calc(17.8px / var(--an-z,1))!important}}
 html.ant:is(#_a #_b #_c,html) main #pourquoi-ascension>.wrap{left:6%!important;width:40%!important;top:5%!important;bottom:5%!important}
 html.ant.confort:is(#_a #_b #_c,html) main #pourquoi-ascension>.wrap{width:41%!important;top:4%!important;bottom:4%!important}
 html.ant:is(#_a #_b #_c,html) main .ap-philo .philo-vue{display:none!important}
