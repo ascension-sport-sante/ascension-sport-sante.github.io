@@ -158,11 +158,12 @@
 @J #p-accueil section.hero.hero-pro h1.eyebrow .to-t>b{color:#38271D!important;font-weight:700!important}
 /* mode clair : aucun halo derrière les textes (lueurs héritées du PC + voile localisé retirés), voile global très léger et uniforme sur la peinture */
 @J #p-accueil section.hero.hero-pro .h-txt :is(h1.eyebrow,h1.eyebrow *,p.slogan,p.slogan *,.lede-tel,.lede-tel *,p.h-rass,p.h-rass *){text-shadow:none!important;filter:none!important}
-/* mode clair : fond = tableau fourni (statue), prolongé en bas par son sol en miroir puis une dalle unie ; aucun voile ni halo */
+/* mode clair : fond = tableau fourni (statue), prolongé en bas par son sol en miroir puis une dalle unie */
 @MJ #p-accueil{--a-hs:url(/fond/m/jour/a1/h-sol-780.webp);--a-hd:url(/fond/m/jour/a1/h-dalle-780.webp)}
 @MJH #p-accueil{--a-hs:url(/fond/m/jour/a1/h-sol.webp);--a-hd:url(/fond/m/jour/a1/h-dalle.webp)}
 @J #p-accueil>section.hero.hero-pro{background:var(--a-hh) 50% 0/100% auto no-repeat,var(--a-hs) 50% calc(1536 * var(--u))/100% auto no-repeat,var(--a-hd) 50% calc(2072 * var(--u))/100% auto repeat-y,#EDD2AF!important}
-@J #p-accueil section.hero.hero-pro .h-txt::before{content:none!important;display:none!important}
+/* voile ivoire = même recette que le voile bleu de nuit ; intensité réglée pour égaler la lisibilité mesurée du mode sombre */
+@J #p-accueil section.hero.hero-pro .h-txt::before{top:-130px!important;height:560px!important;background:radial-gradient(closest-side,rgba(243,229,204,.56) 0,rgba(243,229,204,.56) 50%,rgba(243,229,204,0) 100%)!important}
 /* mode clair : palette ivoire, bronze, bordeaux (textes presque noirs, rouges en bordeaux profond) */
 @J #p-accueil section.hero.hero-pro .h-txt :is(p.slogan,p.slogan .bw,.lede-tel,.lede-tel .nw,.h-creds .tx,.h-creds .tx>span){color:#2B2119!important;-webkit-text-fill-color:currentColor!important}
 @J #p-accueil section.hero.hero-pro .h-txt :is(h1.eyebrow small,h1.eyebrow small *,p.slogan em,p.slogan em .bw,.h-creds .tx>b){color:#802D2A!important;-webkit-text-fill-color:currentColor!important}
