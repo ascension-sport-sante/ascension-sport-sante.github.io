@@ -19,10 +19,10 @@ html.ant:is(#_a #_b,html) .ant-s{
 html.ant:is(#_a #_b,html) .ant-s.ant-c{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important}
 /* le tableau, et de chaque côté sa propre couleur floutée quand l'écran est plus large que lui */
 html.ant:is(#_a #_b,html) .ant-s::before,html.ant:is(#_a #_b,html) .ant-s::after{content:""!important;display:block!important;position:absolute!important;top:calc(-1 * var(--an-pre,0px))!important;bottom:calc(-1 * var(--an-coupe,0px))!important;pointer-events:none;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;opacity:1!important;animation:none!important;transform:none!important}
-html.ant:is(#_a #_b,html) .ant-s::before{z-index:-2!important;left:50%!important;right:auto!important;width:calc(1440px * var(--an-A,1) / var(--an-z))!important;height:auto!important;translate:-50% 0;background:var(--an-fj,#e9dcc6) center/100% 100% no-repeat!important}
+html.ant:is(#_a #_b,html) .ant-s::before{z-index:-2!important;left:50%!important;right:auto!important;width:calc(1440px * var(--an-A,1) / var(--an-z))!important;height:auto!important;translate:-50% 0;background:var(--an-fj,#e9dcc6) center/100% 100% no-repeat!important;background-color:var(--an-cj,#c0a888)!important}
 html.ant:is(#_a #_b,html) .ant-s::after{z-index:-1!important;left:0!important;right:0!important;width:auto!important;height:auto!important;background:var(--an-j,none) center/100% 100% no-repeat!important;
   -webkit-mask:linear-gradient(90deg,transparent,#000 1.6%,#000 98.4%,transparent);mask:linear-gradient(90deg,transparent,#000 1.6%,#000 98.4%,transparent)}
-html.ant:is(#_a #_b,html):not(.peint-jour) .ant-s::before{background-image:var(--an-fn,none)!important;background-color:#1b2a44!important}
+html.ant:is(#_a #_b,html):not(.peint-jour) .ant-s::before{background-image:var(--an-fn,none)!important;background-color:var(--an-cn,#1b2a44)!important}
 html.ant:is(#_a #_b,html):not(.peint-jour) .ant-s::after{background-image:var(--an-n,none)!important}
 
 /* écriture posée sur la pierre : encre brune le jour, crème la nuit */
