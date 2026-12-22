@@ -19,6 +19,7 @@ def bloc(page):
     vs = [f"--{pf}-{n}=p2/{page}/{n}" for n in noms] + [f"--{pf}-{n}-o=p2/{page}/{n}-o" for n in noms if 'o' in g[n]]
     if '_anneau' in g: vs.append(f"--{pf}-ann=p2/{page}/anneau")
     out.append(f"@VARS {cfg['cont']} | " + ', '.join(vs))
+    opts = {n: o for n, _, _, o in cfg['pieces']}
     for n in noms:
         e = g[n]; sel = f"@M.{ht} .m2-{pf}-{n}"; on = '' if n in cfg.get('tot', []) else '.m2-on'
         if 't' not in e:
@@ -29,7 +30,7 @@ def bloc(page):
         pad = e.get('pad', [t, 40, b, 40])
         out.append(f"{sel}{{min-height:{c(h)}!important;padding:max(14px,{c(pad[0])}) {c(pad[1])} max(14px,{c(pad[2])}) {c(pad[3])}!important}}")
         w = f"{c(t)} {c(20.48)} {c(b)}"
-        out.append(f"{sel}{on}::before{{border-width:{w}!important;border-image:var(--{pf}-{n}) {100 * t / h:.3f}% 2% {100 * b / h:.3f}% 2% fill/{w} stretch round!important}}")
+        out.append(f"{sel}{on}::before{{border-width:{w}!important;border-image:var(--{pf}-{n}) {100 * t / h:.3f}% 2% {100 * b / h:.3f}% 2% fill/{w} stretch {opts[n].get('v', 'round')}!important}}")
         if 'o' in e:
             oy, oh = e['o']
             out.append(f"{sel}>.m2-o{{position:absolute;left:0;right:0;top:50%;height:{c(oh)};margin-top:{c(-(h / 2 - oy))};pointer-events:none}}")

@@ -42,3 +42,53 @@ PAGES = {
         ('postures', 1225, 1536, {'src': P16}),
     ]},
 }
+
+Q = {k: f'{k}_qui-suis-je-{v}' for k, v in (('18', 'ouverture'), ('19', 'metier'), ('20', 'ce-que-je-crois'), ('21', 'sculpteur'), ('22', 'pourquoi-ascension'),
+                                             ('23', 'du-ballon'), ('24', 'forme'), ('25', 'engagements'), ('26', 'citation'))}
+PHILO = '{lots}/l08/03_ELEMENTS_ORIGINAUX/philosophie/%s/{th}.webp'
+PAGES['qsj'] = {'lot': 'l08', 'src': Q['18'], 'pref': 'qsj', 'cont': '#p-coach', 'tot': ['ouv', 'nom'],
+ 'modules': [('onglet', Q['19'], (386, 316, 638, 398))],
+ 'images': [('philo21', PHILO % '01-le-corps-une-oeuvre-vivante'), ('philo22', PHILO % '02-pourquoi-ascension')],
+ 'pieces': [
+   # 18 ouverture : arche et anneau du portrait (mesuré) ; nom ; tablette ; ligne finale et sol
+   ('ouv', 0, 580, {'mesure': [(510, 424)], 'rr': ((136, 150), (114, 128))}),
+   ('nom', 580, 702, {'s': (633, 658), 'i': (165, 603, 694, 80)}),
+   ('intro', 702, 1300, {'s': (800, 1200), 'i': (100, 740, 824, 530)}),
+   ('fin', 1300, 1536, {'s': (1365, 1405), 'i': (104, 1347, 816, 78)}),
+   # 19 histoire : titre ; rangée des onglets (onglets peints effacés, rendus par des boutons) ; panneau de lecture
+   ('t19', 0, 305, {'src': Q['19'], 's': (195, 238), 'i': (145, 150, 734, 130)}),
+   ('ong', 305, 398, {'src': Q['19'], 's': (306, 316), 'K': 4, 'bouche': [((97, 314, 936, 398), [(88, 96), (357, 364), (641, 652), (933, 940)])]}),
+   ('lect', 398, 1536, {'src': Q['19'], 's': (520, 1380), 'i': (100, 449, 824, 985)}),
+   # 20 ce que je crois : titre, accroche, source ; une carte par rangée (cellule élargie, anneaux et séparation effacés) ; base
+   ('t20', 0, 330, {'src': Q['20'], 's': (218, 256), 'i': (185, 180, 654, 121)}),
+   ('acc20', 330, 612, {'src': Q['20'], 's': (400, 560), 'i': (138, 363, 748, 230)}),
+   ('src20', 612, 856, {'src': Q['20'], 's': (680, 800), 'i': (138, 650, 748, 183)}),
+   ('carte', 856, 1100, {'src': Q['20'], 's': (960, 1060), 'i': (130, 895, 770, 180),
+                         'copie': [(474, 856, 536, 1100, -112), (270, 872, 352, 952, 110), (674, 872, 756, 952, -110)]}),
+   ('b20', 1348, 1536, {'src': Q['20']}),
+   # 21 et 22 : titre ; cadre de l'illustration (plus haut sur téléphone) ; tablette de texte
+   ('t21', 0, 226, {'src': Q['21'], 's': (113, 148), 'i': (175, 70, 674, 122)}),
+   ('vue21', 226, 778, {'src': Q['21']}),
+   ('txt21', 778, 1536, {'src': Q['21'], 's': (880, 1300), 'i': (136, 810, 746, 510)}),
+   ('t22', 0, 328, {'src': Q['22'], 's': (222, 255), 'i': (190, 185, 644, 106)}),
+   ('vue22', 328, 800, {'src': Q['22']}),
+   ('txt22', 800, 1536, {'src': Q['22'], 's': (900, 1380), 'i': (114, 833, 798, 608)}),
+   # 23 du ballon : titre ; grand panneau du carrousel (le drap et le ballon restent en bas)
+   ('t23', 0, 252, {'src': Q['23'], 's': (113, 138), 'i': (158, 78, 708, 113)}),
+   ('pano', 252, 1536, {'src': Q['23'], 's': (380, 1250), 'i': (90, 294, 844, 1050)}),
+   # 24 formé : titre ; trois diplômes (anneau rendu à part) ; sous-titre ; expériences (rangée élargie) ; dernière + base
+   ('t24', 0, 219, {'src': Q['24'], 's': (108, 145), 'i': (150, 90, 724, 100)}),
+   ('dip1', 219, 406, {'src': Q['24'], 's': (290, 350), 'i': (270, 248, 650, 130), 'anneaux': [(173, 313)], 'rr': ((66, 78), (55, 66)), 'dx': 300}),
+   ('dip2', 406, 588, {'src': Q['24'], 'modele': 1, 's': (470, 530), 'i': (270, 430, 650, 130), 'anneaux': [(173, 495)], 'rr': ((66, 78), (55, 66)), 'dx': 300}),
+   ('dip3', 588, 776, {'src': Q['24'], 's': (655, 715), 'i': (270, 614, 650, 130), 'anneaux': [(173, 679)], 'rr': ((66, 78), (55, 66)), 'dx': 300}),
+   ('sous24', 776, 862, {'src': Q['24'], 's': (793, 841), 'K': 0, 'v': 'stretch', 'i': (140, 793, 744, 48)}),
+   ('exp', 862, 1042, {'src': Q['24'], 's': (920, 990), 'i': (87, 890, 850, 123), 'copie': [(480, 862, 540, 1042, -112)]}),
+   ('exp5', 1218, 1536, {'src': Q['24'], 's': (1290, 1370), 'i': (240, 1253, 545, 135)}),
+   # 25 engagements : titre aux phares ; une rangée (8 accordéons) ; sous-titre ; base
+   ('t25', 0, 240, {'src': Q['25'], 's': (118, 130), 'K': 4, 'i': (215, 60, 594, 138)}),
+   ('rang', 385, 523, {'src': Q['25'], 's': (430, 480), 'i': (62, 407, 900, 90)}),
+   ('sous25', 806, 938, {'src': Q['25'], 's': (826, 906), 'K': 0, 'v': 'stretch', 'i': (110, 826, 804, 80)}),
+   ('b25', 1490, 1536, {'src': Q['25']}),
+   # 26 citation
+   ('cit', 0, 1024, {'src': Q['26'], 's': (620, 780), 'i': (155, 205, 714, 615)}),
+ ]}

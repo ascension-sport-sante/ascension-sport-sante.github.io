@@ -19,12 +19,13 @@ GEO_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'geo.json')
 geo = json.load(open(GEO_F)) if os.path.exists(GEO_F) else {}
 
 
-def sauve(arr, page, nom, th):
+def sauve(arr, page, nom, th, seul=False):
     d = f'{SITE}/fond/m/{th}/p2/{page}'; os.makedirs(d, exist_ok=True)
     a = np.clip(arr, 0, 255).astype(np.uint8)
     im = Image.fromarray(a, 'RGBA' if a.shape[2] == 4 else 'RGB')
     q = 84 if im.mode == 'RGBA' else 80
     im.save(f'{d}/{nom}.webp', 'WEBP', quality=q, method=6)
+    if seul: return
     im.resize((780, max(1, round(im.height * 780 / im.width))), Image.LANCZOS).save(f'{d}/{nom}-780.webp', 'WEBP', quality=q - 2, method=6)
 
 
@@ -108,6 +109,37 @@ def efface_bords(a, a0, y0, y1, t, b, cx, cy, ro, dx):
         a[r0:r1, x0:x1] = a[r0:r1, x0:x1] * (1 - m[..., None]) + s_ * m[..., None]
 
 
+def copie(a, a0, r):
+    """Rectangle [x0, x1) x [y0, y1) recopié depuis les mêmes lignes décalées de dx (séparation, anneau, interstice),
+    ton recalé ligne par ligne d'après les colonnes voisines à gauche et à droite, bords gauche et droit fondus."""
+    x0, y0, x1, y1, dx = r
+    w = x1 - x0
+    src = a0[y0:y1, x0 + dx:x1 + dx]
+    gl = a0[y0:y1, x0 - 4:x0].mean(1) - a0[y0:y1, x0 - 4 + dx:x0 + dx].mean(1)
+    gr = a0[y0:y1, x1:x1 + 4].mean(1) - a0[y0:y1, x1 + dx:x1 + 4 + dx].mean(1)
+    gl, gr = flou(gl[:, None, :], 3)[:, 0], flou(gr[:, None, :], 3)[:, 0]
+    t = np.linspace(0, 1, w)[None, :, None]
+    fill = src + gl[:, None] * (1 - t) + gr[:, None] * t
+    al = np.clip(np.minimum(np.arange(w) + 1, w - np.arange(w)) / 4, 0, 1)[None, :, None]
+    a[y0:y1, x0:x1] = a[y0:y1, x0:x1] * (1 - al) + fill * al
+
+
+def bouche(a, a0, r, connus, tex):
+    """Rectangle rebouché en pierre : ton de chaque ligne interpolé entre des colonnes de mur connues, grain fin de la pierre du lot."""
+    x0, y0, x1, y1 = r
+    z = flou(a0[y0:y1], 1.2)
+    xs = [(c0 + c1) / 2 for c0, c1 in connus]
+    v = np.stack([np.median(z[:, c0:c1], axis=1) for c0, c1 in connus], 1)
+    X = np.arange(x0, x1)
+    v = cv2.GaussianBlur(v, (0, 0), sigmaX=.1, sigmaY=6)
+    low = np.stack([np.stack([np.interp(X, xs, v[y, :, c]) for c in range(3)], -1) for y in range(y1 - y0)])
+    low = cv2.GaussianBlur(low, (0, 0), sigmaX=6, sigmaY=3)
+    g = tex[y0:y1, x0:x1]
+    fill = low + (g - flou(g, 4)) * 1.1
+    al = rect_doux((y1 - y0, x1 - x0), 0, 0, x1 - x0 - 1, y1 - y0 - 1, 3)[..., None]
+    a[y0:y1, x0:x1] = a[y0:y1, x0:x1] * (1 - al) + fill * al
+
+
 def disque(shape, cx, cy, r, f):
     ys, xs = np.mgrid[0:shape[0], 0:shape[1]]
     return np.clip((r + f - np.hypot(xs - cx, ys - cy)) / f, 0, 1).astype(np.float32)
@@ -119,8 +151,8 @@ def rect_doux(shape, x0, y0, x1, y1, f):
     return np.clip(e / f + 1, 0, 1)
 
 
-def pierre_tex(th, shape):
-    pm = np.asarray(Image.open(f'{LOTS}/l07/03_ELEMENTS_ORIGINAUX/{th}/pierre-milieu.webp').convert('RGB'), dtype=np.float32)
+def pierre_tex(th, shape, lot='l07'):
+    pm = np.asarray(Image.open(f'{LOTS}/{lot}/03_ELEMENTS_ORIGINAUX/{th}/pierre-milieu.webp').convert('RGB'), dtype=np.float32)
     reps = (shape[0] // pm.shape[0] + 1, shape[1] // pm.shape[1] + 1, 1)
     return np.tile(pm, reps)[:shape[0], :shape[1]]
 
@@ -183,6 +215,8 @@ def coupe(page, cfg, th):
             toiles[sn] = (t0, t0.copy())
         a0, a = toiles[sn]
         e = {'h': y1 - y0}
+        for r in o.get('copie', []): copie(a, a0, r)
+        for r, kn in o.get('bouche', []): bouche(a, a0, r, kn, pierre_tex(th, a.shape[:2], cfg['lot']))
         dx = o.get('dx', 230)
         rr = o.get('rr', ((70, 84), (55, 66)))
         for cx, cy in o.get('mesure', []):
@@ -204,7 +238,7 @@ def coupe(page, cfg, th):
             oy0, oy1 = min(ys), max(ys)
             if all(len(r) == 4 for r in o['orn']):  # ancienne méthode (Tarifs) : rectangle entier sur calque, pierre refaite dessous
                 cal = np.zeros((oy1 - oy0, 1024, 4), np.float32)
-                tex = pierre_tex(th, a.shape[:2])
+                tex = pierre_tex(th, a.shape[:2], cfg['lot'])
                 for (x0, ry0, x1, ry1) in o['orn']:
                     m = rect_doux(a.shape[:2], x0, ry0, x1, ry1, 6)
                     al = m[oy0:oy1]
@@ -228,6 +262,14 @@ def coupe(page, cfg, th):
             x, y, w, hh = o['i']; e['pad'] = [y - y0, 1024 - x - w, y1 - (y + hh), x]
         sauve(p, page, nom, th)
         g[nom] = e
+    for nom, sn, (x0, y0, x1, y1) in cfg.get('modules', []):
+        t0 = np.asarray(Image.open(f"{LOTS}/{cfg['lot']}/{TH[th]}/{sn}.png").convert('RGB'), dtype=np.float32)
+        sauve(t0[y0:y1, x0:x1], page, nom, th, seul=True)
+        g['_' + nom] = [x1 - x0, y1 - y0]
+    for nom, chemin in cfg.get('images', []):
+        im = np.asarray(Image.open(chemin.format(lots=LOTS, th=th)).convert('RGB'), dtype=np.float32)
+        sauve(im, page, nom, th)
+        g['_' + nom] = [im.shape[1], im.shape[0]]
     return g
 
 for page in CHOIX:

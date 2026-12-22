@@ -693,6 +693,131 @@
     }
   }
 
+  /* Qui suis-je (lot 08), neuf tableaux. Tout le contenu reste celui de la page :
+     18 arche et anneau (le vrai portrait, la tête dépasse du cadre), nom, présentation, phrase finale ;
+     19 titre, onglets (boutons modulaires, 44 px au moins), panneau de lecture ;
+     20 titre, accroche, source, une carte par conviction (médaillon réel dans l'anneau, fenêtre au toucher), base ;
+     21 et 22 titre, illustration d'origine dans le cadre doré, texte ;
+     23 titre, grand panneau (les quatre estampes en carrousel) ;
+     24 titre, trois diplômes (sceau dans l'anneau), sous-titre, expériences (médaillon réel) ;
+     25 titre aux phares, huit accordéons sur leurs rangées, sous-titre ;
+     26 citation. */
+  var MEDV = { aube: 'envol', bambou: 'temple', cardio: 'coeur', cascade: 'fontaine', coord: 'cerveau', daruma: 'relever', eau: 'genou', enfant: 'plume',
+    force: 'muscles', forme: 'elan', fude: 'protege', fuji: 'objectif', koi: 'protege', lanterne: 'lampe', pagode: 'halteres', pont: 'pont', sakura: 'rameau',
+    sante: 'eveil', zen: 'maison', 'vgm-cible': 'cible', 'vgm-coeur': 'coeur', 'vgm-cordee': 'objectif', 'vgm-main': 'protege', 'vgm-parole': 'lanterne',
+    'vgm-sceau': 'suivi', 'vgm-visite': 'maison', 'vgm-progres': 'progression' };
+  function medDe(x, sur) {
+    var u = x && $('use', x), h = (u && (u.getAttribute('href') || u.getAttribute('xlink:href'))) || '', k = h.replace(/^#(vg-)?/, '');
+    return 'url(/fond/medf/' + ((sur && sur[k]) || MEDV[k] || 'suivi') + '.webp)';
+  }
+  function qsjPage() {
+    var p = $('#p-coach');
+    if (!p || p.m2) return; p.m2 = 1;
+    pieces(p, 'm2-qsj');
+
+    /* 18 : portrait dans l'anneau ; nom ; présentation ; phrase finale */
+    var se = $('#sensei', p), ca = se && $('.ap-carte', se), tx = ca && $('.ap-texte', ca);
+    if (ca && tx) {
+      var ouv = neuf(el('div'), 'm2-qsj-ouv'), fig = $('figure.ap-portrait', ca), h2 = $(':scope > h2', tx), ps = $$(':scope > p', tx);
+      if (fig) ouv.appendChild(fig);
+      var nom = neuf(el('div'), 'm2-qsj-nom m2-cart'); if (h2) nom.appendChild(h2);
+      neuf(tx, 'm2-qsj-intro');
+      var fin = neuf(el('div'), 'm2-qsj-fin'); if (ps[1]) fin.appendChild(ps[1]);
+      [ouv, nom, tx, fin].forEach(function (x) { ca.appendChild(paresseux(x)); });
+    }
+
+    /* 19 : titre ; les onglets (et le lien « Ascension ») sur la rangée ; les deux récits dans le panneau */
+    var hi = $('#histoire', p), sh = hi && $('.sec-head', hi), cl = hi && $('.cha-l', hi);
+    if (sh && cl) {
+      cartouche(sh, 'm2-qsj-t19'); if (!sh.children.length) sh.remove();
+      neuf(cl, 'm2-qsj-ong'); paresseux(cl);
+      var lect = panneau('m2-qsj-lect', $$('.cha-p', hi));
+      cl.parentNode.insertBefore(lect, cl.nextSibling);
+    }
+
+    /* 20 : titre ; accroche ; source ; une carte par conviction (le texte complet s'ouvre dans la fenêtre) ; base */
+    var vi = $('#vision', p), sh2 = vi && $('.sec-head', vi), ul = vi && $('ul.emas', vi);
+    if (sh2 && ul) {
+      var acr = $(':scope > p.ap-accroche', sh2), src = $(':scope > p.ap-accroche-src', sh2), t20 = cartouche(sh2, 'm2-qsj-t20');
+      var a20 = panneau('m2-qsj-acc20', [acr]), s20 = panneau('m2-qsj-src20', [src]);
+      t20.parentNode.insertBefore(a20, t20.nextSibling); a20.parentNode.insertBefore(s20, a20.nextSibling);
+      if (!sh2.children.length) sh2.remove();
+      var bts = [];
+      $$(':scope > li', ul).forEach(function (li) {
+        var b = $('button.ema', li); if (!b) return;
+        neuf(li, 'm2-qsj-carte'); paresseux(li);
+        b.style.setProperty('--m2-med', medDe($('.ema-k', b), { sante: 'vitalite', 'vgm-parole': 'amphore', pagode: 'maison' }));
+        b.insertBefore(el('span', 'm2-tk', { 'aria-hidden': 'true' }), b.firstChild);
+        b.setAttribute('aria-haspopup', 'dialog');
+        bts.push(b);
+      });
+      ul.parentNode.insertBefore(paresseux(decor('m2-qsj-b20')), ul.nextSibling);
+      ul.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('button.ema') : null, i = bts.indexOf(b), t = $('#ema-' + (i + 1), vi);
+        if (i < 0 || !t) return;
+        e.preventDefault(); e.stopPropagation();
+        var corps = d.createDocumentFragment(), m = el('span', 'm2-dlg-med', { 'aria-hidden': 'true' });
+        m.style.setProperty('--m2-med', b.style.getPropertyValue('--m2-med')); corps.appendChild(m);
+        $$(':scope > :not(h3)', t).forEach(function (x) { corps.appendChild(x.cloneNode(true)); });
+        var h3 = $(':scope > h3', t);
+        fenetre(h3 ? h3.textContent : $('.ema-t', b).textContent, '', corps, b);
+      }, true);
+    }
+
+    /* 21 et 22 : titre et phrase ; l'illustration d'origine dans le cadre ; texte */
+    ['#sculpteur', '#pourquoi-ascension'].forEach(function (q, i) {
+      var s = $(q, p), h = s && $('.sec-head', s), v = s && $('.philo-vue', s), t = s && $('.philo-txt', s), n = i ? '22' : '21';
+      if (!h || !v || !t) return;
+      var c = cartouche(h, 'm2-qsj-t' + n), sous = $(':scope > p.philo-sous', h);
+      if (sous) c.appendChild(sous);
+      if (!h.children.length) h.remove();
+      var cadre = paresseux(neuf(el('div'), 'm2-qsj-vue' + n));
+      cadre.appendChild(v); c.parentNode.insertBefore(cadre, c.nextSibling);
+      neuf(t, 'm2-qsj-txt' + n); paresseux(t);
+    });
+
+    /* 23 : titre ; introduction et les quatre estampes, une à une */
+    var sp = $('#sport', p), sh3 = sp && $('.sec-head', sp), ro = sp && $('.rouleau', sp), es = ro && $('ol.estampes', ro);
+    if (sh3 && es) {
+      var t23 = cartouche(sh3, 'm2-qsj-t23'), pano = panneau('m2-qsj-pano', [$(':scope > p.body', sh3), ro]);
+      t23.parentNode.insertBefore(pano, t23.nextSibling);
+      if (!sh3.children.length) sh3.remove();
+      carrousel(es, pano, { sel: ':scope > li', liste: true, prec: 'Étape précédente', suiv: 'Étape suivante' });
+    }
+
+    /* 24 : titre ; un diplôme par rangée, son sceau dans l'anneau ; « Sur le terrain » ; une expérience par cadre */
+    var di = $('#diplomes', p), sh4 = di && $('.sec-head', di), sc = di && $('ul.sceaux', di), ss = di && $('h3.apr-sous', di), te = di && $('ul.apr-terrain', di);
+    if (sh4 && sc) {
+      cartouche(sh4, 'm2-qsj-t24'); if (!sh4.children.length) sh4.remove();
+      $$(':scope > li.sceau', sc).forEach(function (li, i) {
+        neuf(li, 'm2-qsj-dip' + (i % 3 + 1)); paresseux(li);
+        var tk = el('span', 'm2-tk', { 'aria-hidden': 'true' }), sh = $(':scope > .sh', li);
+        if (sh) tk.appendChild(sh);
+        li.insertBefore(tk, li.firstChild);
+      });
+      if (ss) { neuf(ss, 'm2-qsj-sous24'); paresseux(ss); }
+      if (te) $$(':scope > li', te).forEach(function (li, i, tous) {
+        neuf(li, i === tous.length - 1 ? 'm2-qsj-exp5' : 'm2-qsj-exp'); paresseux(li);
+        li.style.setProperty('--m2-med', medDe($('.k', li), { enfant: 'dauphins', pagode: 'relever' }));
+      });
+    }
+
+    /* 25 : titre aux phares ; les huit accordéons, chacun sur sa rangée ; « Vous hésitez ? » sur le bandeau ; base */
+    var fa = $('#facon', p), sh5 = fa && $('.wrap > .sec-head', fa), eng = fa && $('.ap-engs', fa), he = fa && $('#hesitations', fa);
+    if (sh5 && eng) {
+      cartouche(sh5, 'm2-qsj-t25'); if (!sh5.children.length) sh5.remove();
+      $$('details.acc-i', fa).forEach(function (x) { neuf(x, 'm2-qsj-rang'); paresseux(x); });
+      $$('.ap-et', eng).forEach(function (x) { x.style.setProperty('--m2-med', medDe($('.k', x), { aube: 'protege' })); });
+      var sh6 = he && $(':scope > .sec-head', he);
+      if (sh6) { cartouche(sh6, 'm2-qsj-sous25'); if (!sh6.children.length) sh6.remove(); }
+      fa.appendChild(paresseux(decor('m2-qsj-b25')));
+    }
+
+    /* 26 : la citation */
+    var fg = $('section.apr-fin figure.apr-grande', p);
+    if (fg) { neuf(fg, 'm2-qsj-cit'); paresseux(fg); }
+  }
+
   function apres() {
     parcoursFin();
     contact();
@@ -700,7 +825,7 @@
 
   function pret() {
     if (ACCUEIL) { accueil(); cartesLiens(); d.addEventListener('DOMContentLoaded', cartesLiens); addEventListener('load', cartesLiens); insecable($('#p-accueil .hero .to-m'), 'sport-santé'); appelLib(); quizFenetre(); }
-    else { parcours(); tarifsPage(); methodePage(); }
+    else { parcours(); tarifsPage(); methodePage(); qsjPage(); }
     guetteMenu();
     if (d.readyState === 'complete') apres(); else { d.addEventListener('DOMContentLoaded', apres); addEventListener('load', apres); }
   }
