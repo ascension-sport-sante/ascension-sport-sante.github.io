@@ -158,8 +158,11 @@
 @J #p-accueil section.hero.hero-pro h1.eyebrow .to-t>b{color:#594226!important;font-weight:650!important}
 /* mode clair : aucun halo derrière les textes (lueurs héritées du PC + voile localisé retirés), voile global très léger et uniforme sur la peinture */
 @J #p-accueil section.hero.hero-pro .h-txt :is(h1.eyebrow,h1.eyebrow *,p.slogan,p.slogan *,.lede-tel,.lede-tel *,p.h-rass,p.h-rass *){text-shadow:none!important;filter:none!important}
-/* glacis pictural crème chaud (#F3E5CC) derrière tout le texte : 45 % au centre, très progressif, sans bord */
-@J #p-accueil section.hero.hero-pro .h-txt::before{top:-12%!important;height:64%!important;width:640px!important;background:radial-gradient(closest-side,rgba(243,229,204,.45) 0,rgba(243,229,204,.43) 18%,rgba(243,229,204,.37) 36%,rgba(243,229,204,.27) 54%,rgba(243,229,204,.16) 70%,rgba(243,229,204,.07) 85%,rgba(243,229,204,0) 100%)!important}
+/* mode clair : fond = tableau fourni (statue), prolongé en bas par son sol en miroir puis une dalle unie ; aucun voile ni halo */
+@MJ #p-accueil{--a-hs:url(/fond/m/jour/a1/h-sol-780.webp);--a-hd:url(/fond/m/jour/a1/h-dalle-780.webp)}
+@MJH #p-accueil{--a-hs:url(/fond/m/jour/a1/h-sol.webp);--a-hd:url(/fond/m/jour/a1/h-dalle.webp)}
+@J #p-accueil>section.hero.hero-pro{background:var(--a-hh) 50% 0/100% auto no-repeat,var(--a-hs) 50% calc(1536 * var(--u))/100% auto no-repeat,var(--a-hd) 50% calc(2072 * var(--u))/100% auto repeat-y,#EDD2AF!important}
+@J #p-accueil section.hero.hero-pro .h-txt::before{content:none!important;display:none!important}
 /* la colonne hérite de justify-items:start : le bloc de texte se calait à gauche dès 400 px */
 @M #p-accueil section.hero.hero-pro .h-txt{justify-self:stretch!important}
 /* laurier doré du site PC (/accueil/img/laurier.webp), deux rameaux affrontés sous « Chez vous. » */
