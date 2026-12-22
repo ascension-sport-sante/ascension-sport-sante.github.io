@@ -764,16 +764,16 @@
       }, true);
     }
 
-    /* 21 et 22 : titre et phrase ; l'illustration d'origine dans le cadre ; texte */
-    ['#sculpteur', '#pourquoi-ascension'].forEach(function (q, i) {
-      var s = $(q, p), h = s && $('.sec-head', s), v = s && $('.philo-vue', s), t = s && $('.philo-txt', s), n = i ? '22' : '21';
+    /* 21 et 22 : tableau portrait entier (titre dans le haut calme, scène libre, puis sous-titre et texte ;
+       la pierre se prolonge en aplat sous le tableau). Ordre : titre, tableau, sous-titre, paragraphes ; les éléments sont déplacés, jamais copiés. */
+    ['#sculpteur', '#pourquoi-ascension'].forEach(function (q) {
+      var s = $(q, p), h = s && $('.sec-head', s), v = s && $('.philo-vue', s), t = s && $('.philo-txt', s);
       if (!h || !v || !t) return;
-      var c = cartouche(h, 'm2-qsj-t' + n), sous = $(':scope > p.philo-sous', h);
-      if (sous) c.appendChild(sous);
-      if (!h.children.length) h.remove();
-      var cadre = paresseux(neuf(el('div'), 'm2-qsj-vue' + n));
-      cadre.appendChild(v); c.parentNode.insertBefore(cadre, c.nextSibling);
-      neuf(t, 'm2-qsj-txt' + n); paresseux(t);
+      var sous = $(':scope > p.philo-sous', h);
+      s.classList.add('m2-phi');
+      v.parentNode.insertBefore(v, t);
+      if (sous) v.parentNode.insertBefore(sous, t);
+      paresseux(v);
     });
 
     /* 23 : titre ; introduction et les quatre estampes, une à une */
