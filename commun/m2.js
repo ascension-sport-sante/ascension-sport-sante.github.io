@@ -364,58 +364,88 @@
     requestAnimationFrame(function () { attPl = 0; plafonds.forEach(function (f) { f(); }); });
   }
 
-  var PARC = {
-    'p-sante': { k: 'eveil', h1: 'en confiance', qa: 'ou de vous faire mal', z: [.07, .78, .34] },
-    'p-forme': { k: 'elan', h1: 'se sentir bien', qa: 'seul', z: [.2, .78, .32] },
-    'p-envol': { k: 'envol', h1: 'plus haut', qa: 'progressez', z: [.36, .97, .44] },
-    'p-enfants': { k: 'plume', h1: 'bien dans son corps', qa: null, z: [.15, .64, .45] }
-  };
+  /* Parcours : chaque section posée sur les bandes de son tableau (lots 02 à 05) */
+  var PARC = { 'p-sante': 'eveil', 'p-forme': 'elan', 'p-envol': 'envol', 'p-enfants': 'plume' };
+  function neuf(e, cls) { if (e) { e.classList.add('m2-9'); cls.split(' ').forEach(function (c) { e.classList.add(c); }); } return e; }
+  function decor(cls) { return el('div', 'm2-fx ' + cls, { 'aria-hidden': 'true' }); }
+  var FL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>';
+
+  /* Citations en carrousel : glissé (accroche), boutons précédente / suivante, position lue */
+  function carrousel(z, box) {
+    var it = $$(':scope > figure', z);
+    if (it.length < 2 || $('.m2-car', box)) return;
+    z.setAttribute('tabindex', '0'); z.setAttribute('role', 'region'); z.setAttribute('aria-roledescription', 'carrousel'); z.setAttribute('aria-label', 'Citations');
+    it.forEach(function (f, i) { f.setAttribute('role', 'group'); f.setAttribute('aria-roledescription', 'citation'); f.setAttribute('aria-label', (i + 1) + ' sur ' + it.length); });
+    var nav = el('div', 'm2-car');
+    nav.innerHTML = '<button type="button" class="m2-car-b" data-d="-1" aria-label="Citation précédente">' + FL + '</button><span class="m2-car-n" aria-live="polite"></span><button type="button" class="m2-car-b" data-d="1" aria-label="Citation suivante">' + FL.replace('M15 5l-7 7 7 7', 'M9 5l7 7-7 7') + '</button>';
+    box.appendChild(nav);
+    var n = $('.m2-car-n', nav), bs = $$('button', nav), cur = -1, raf = 0;
+    function maj() {
+      raf = 0;
+      var i = Math.max(0, Math.min(it.length - 1, Math.round(z.scrollLeft / Math.max(1, z.clientWidth))));
+      if (i === cur) return; cur = i;
+      n.textContent = (i + 1) + '\u00a0/\u00a0' + it.length;
+      bs[0].setAttribute('aria-disabled', i === 0 ? 'true' : 'false'); bs[1].setAttribute('aria-disabled', i === it.length - 1 ? 'true' : 'false');
+    }
+    z.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(maj); }, { passive: true });
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b || b.getAttribute('aria-disabled') === 'true') return;
+      var j = Math.max(0, Math.min(it.length - 1, cur + (+b.getAttribute('data-d'))));
+      z.scrollTo({ left: j * z.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    maj();
+  }
+
   function parcours() {
     var p = $('#p-sante, #p-forme, #p-envol, #p-enfants');
     if (!p || p.m2) return; p.m2 = 1;
-    var P = PARC[p.id]; H.classList.add('m2-parc', 'm2-' + P.k);
+    H.classList.add('m2-parc', 'm2-' + PARC[p.id]);
+    function larg() { var w = p.clientWidth; if (w) p.style.setProperty('--W', w + 'px'); }
+    larg(); addEventListener('resize', larg, { passive: true });
 
-    /* 01 Présentation : scène carrée, médaillon réel dans l'anneau, puis le texte en flux sur la pierre */
-    var hero = $('section.p-hero', p);
-    if (hero) {
-      var sc = el('div', 'm2-hs', { 'aria-hidden': 'true' });
-      sc.innerHTML = '<span class="m2-hk"></span>';
-      hero.insertBefore(sc, hero.firstChild);
-      var h1 = $('.txt > h2, .txt > h1', hero);
-      accent(h1, P.h1, true);
+    /* 01 Ouverture : haut du tableau + médaillon réel dans l'anneau ; surtitre et titre dans le cartouche ; textes et appel dans le panneau ; socle */
+    var hero = $('section.p-hero', p), tx = hero && $('.txt', hero);
+    if (tx && !$('.m2-oh', hero)) {
+      var haut = decor('m2-oh'); haut.appendChild(el('span', 'm2-om'));
+      hero.insertBefore(haut, $('.wrap', hero));
+      var ti = neuf(el('div'), 'm2-ot'), pa = neuf(el('div'), 'm2-op');
+      var ey = $(':scope > .eyebrow', tx), h1 = $(':scope > h1, :scope > h2', tx);
+      [].slice.call(tx.children).forEach(function (c) {
+        if (c === ey || c === h1) ti.appendChild(c); else if (!c.classList.contains('moonbox')) pa.appendChild(c);
+      });
+      tx.insertBefore(pa, tx.firstChild); tx.insertBefore(ti, pa);
+      hero.appendChild(decor('m2-obas'));
     }
 
-    /* 02 Inquiétudes / réponses : haut du tableau, titre dans la zone calme s'il y tient, paires en flux, socle */
+    /* 02 Ce qui vous retient : cartouche, une carte peinte par inquiétude, lien bilan sur la pierre, décor du bas */
     var aida = $('section.aida', p);
     if (aida) {
-      var wa = $('.wrap', aida), sh = wa && $('.sec-head', wa);
-      if (sh) {
-        var tete = el('div', 'm2-tete');
-        aida.insertBefore(tete, wa);
-        tete.appendChild(bande('m2-ht'));
-        var t2 = $('h2', sh);
-        if (t2) { tete.appendChild(t2); t2.classList.add('m2-ti'); if (P.qa) accent(t2, P.qa, true); }
-        plafond(tete, P.z);
-      }
-      aida.appendChild(el('div', 'm2-socle', { 'aria-hidden': 'true' }));
+      neuf($('.sec-head', aida), 'm2-rt');
+      $$('.peurs-r', aida).forEach(function (r, i) { neuf(r, 'm2-rc m2-rc' + (i < 4 ? i + 1 : 2 + (i % 2))); });
+      var ex = $('.peurs-ex', aida); if (ex) ex.classList.add('m2-rl');
+      aida.appendChild(decor('m2-rb'));
+      paresseux(aida);
     }
 
-    /* 03 OMS (Élan, Plume) : pupitre haut + lecture bas, citations toutes visibles */
+    /* 03 OMS (Élan, Plume) : cartouche, citations en carrousel dans le panneau, décor du bas */
     var fu = $('section.fusion', p);
     if (fu) {
-      var wf = $('.wrap', fu);
-      fu.insertBefore(bande('m2-ht'), wf);
-      fu.appendChild(bande('m2-bs'));
+      neuf($('.sec-head', fu), 'm2-st');
+      var bc = $('.bes-cites', fu);
+      if (bc) { var g = neuf(el('div'), 'm2-sg'); bc.parentNode.insertBefore(g, bc); g.appendChild(bc); carrousel(bc, g); }
+      fu.appendChild(decor('m2-sb'));
+      paresseux(fu);
     }
 
-    /* Comment ça se passe ? (avant la FAQ) puis la FAQ, puis Tarifs */
+    /* Comment ça se passe ? (avant la FAQ), la FAQ, puis Tarifs */
     var faq = $('section[id^="faq-"]', p);
     var et = etapes();
     if (et) { if (faq) p.insertBefore(et, faq); else p.appendChild(et); plafond($('.m2-tete', et), [.09, .91, .42]); }
     if (faq) {
-      var wq = $('.wrap', faq);
-      faq.insertBefore(bande('m2-ht'), wq);
-      faq.appendChild(el('div', 'm2-socle', { 'aria-hidden': 'true' }));
+      neuf($('.sec-head', faq), 'm2-ft');
+      $$('details.acc-i', faq).forEach(function (q, i) { neuf(q, 'm2-fr m2-fr' + (i < 4 ? i + 1 : 2 + (i % 2))); });
+      faq.appendChild(decor('m2-fb'));
+      paresseux(faq);
     }
     var tz = tarifs();
     if (tz) {
@@ -429,14 +459,27 @@
     if ('ResizeObserver' in window) { var ro = new ResizeObserver(majPlafonds); $$('.m2-tete', p).forEach(function (x) { ro.observe(x); }); }
   }
 
-  /* Après les scripts de la page (le formulaire « Je vous rappelle » existe alors) : écritoire autour du formulaire, juste après Tarifs */
+  /* Après les scripts de la page (le formulaire « Je vous rappelle » existe alors) : juste après Tarifs, posé sur l'écritoire */
   function parcoursFin() {
     var p = $('#p-sante, #p-forme, #p-envol, #p-enfants'), f = $('#tel-fin');
-    if (!p || !f || f.m2) return; f.m2 = 1;
-    var tz = $('.m2-tarifs', p);
-    if (tz && tz.nextElementSibling !== f) tz.parentNode.insertBefore(f, tz.nextSibling);
-    var w = $('.wrap', f);
-    if (w) { f.insertBefore(bande('m2-ht'), w); f.appendChild(bande('m2-bs')); }
+    if (!p || !f) return;
+    var w = $('.wrap', f), sh = w && $('.sec-head', w), fo = w && $('form', w);
+    if (!f.m2) {
+      f.m2 = 1;
+      var tz = $('.m2-tarifs', p);
+      if (tz && tz.nextElementSibling !== f) tz.parentNode.insertBefore(f, tz.nextSibling);
+      if (sh) neuf(sh, 'm2-ct');
+      if (fo) { var cf = neuf(el('div'), 'm2-cf'); fo.parentNode.insertBefore(cf, fo); var bd = sh && $('p.body', sh); if (bd) cf.appendChild(bd); cf.appendChild(fo); }
+      f.appendChild(decor('m2-cb'));
+      paresseux(f);
+    }
+    /* appel et mention : dans le second panneau (le formulaire peut les écrire après coup) */
+    var cf2 = $('.m2-cf', f), ap = fo && $('.r-appel', fo), no = w && $(':scope > .tf-note', w), ca = $('.m2-ca', f);
+    if (cf2 && (ap || no)) {
+      if (!ca) { ca = neuf(el('div'), 'm2-ca'); cf2.parentNode.insertBefore(ca, cf2.nextSibling); }
+      if (ap) ca.appendChild(ap);
+      if (no) ca.appendChild(no);
+    }
   }
 
   function apres() {

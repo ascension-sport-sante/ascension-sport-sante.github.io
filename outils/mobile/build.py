@@ -89,10 +89,10 @@ def js():
 
 
 HERO = {'/': 'a1/h-haut',
-        '/activite-physique-adaptee-domicile/': '02-eveil/01-reveiller-son-corps-en-confiance/01-reveiller-son-corps-en-confiance',
-        '/remise-en-forme-domicile/': '03-elan/01-retrouver-la-forme-gagner-en-force-se/01-retrouver-la-forme-gagner-en-force-se',
-        '/preparation-physique-domicile/': '04-envol/01-aller-plus-loin-viser-plus-haut/01-aller-plus-loin-viser-plus-haut',
-        '/coach-sportif-enfants/': '05-plume/01-un-enfant-vif-bien-dans-son-corps/01-un-enfant-vif-bien-dans-son-corps'}
+        '/activite-physique-adaptee-domicile/': 'p1/eveil/o-haut',
+        '/remise-en-forme-domicile/': 'p1/elan/o-haut',
+        '/preparation-physique-domicile/': 'p1/envol/o-haut',
+        '/coach-sportif-enfants/': 'p1/plume/o-haut'}
 
 
 def chargeur(v):
