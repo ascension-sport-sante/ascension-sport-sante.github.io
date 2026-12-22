@@ -112,6 +112,7 @@
   /* Menu : « Accueil » en tête ; vrais médaillons sur les quatre parcours (CSS) */
   function menu() {
     var som = $('#sommaire'), corps = som && $('.sm-corps', som);
+    telMenu(som);
     if (!corps || $('.m2-sm-acc', corps)) return;
     var modele = $('.sm-liste a', corps), a;
     if (modele) {
@@ -127,6 +128,14 @@
     var ul = el('ul', 'sm-liste m2-sm-acc'), li = el('li');
     li.appendChild(a); ul.appendChild(li);
     corps.insertBefore(ul, corps.firstChild);
+  }
+  /* bouton « Appeler » du bas du menu : présent partout (les 4 pages santé ne l'avaient pas) ; numéro repris de la page */
+  function telMenu(som) {
+    var bas = som && $('.sm-bas-l', som), t = $('a[href^="tel:"]');
+    if (!bas || !t || $('.sm-tel', bas)) return;
+    var a = el('a', 'sm-tel m2-tel', { href: t.getAttribute('href'), 'aria-label': 'Appeler le ' + ($('.pied-tel') || t).textContent.trim() });
+    a.innerHTML = '<svg class="ic-tel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l2.7.5 1.3 4.1-2 1.6a12.5 12.5 0 0 0 5.7 5.7l1.6-2 4.1 1.3.5 2.7c.1 1-.6 1.8-1.6 1.9C11.2 19.7 4.3 12.8 4.7 5.1c.1-1 .9-1.7 1.9-1.6z"></path></svg><span>Appeler</span>';
+    bas.insertBefore(a, bas.firstChild);
   }
   function guetteMenu() {
     menu();

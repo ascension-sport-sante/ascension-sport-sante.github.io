@@ -1195,6 +1195,12 @@
 @M a.aller:focus{min-height:44px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important}
 /* sceau des citations la nuit : texte clair sur rouge sombre (contraste ≥ 4,5:1) */
 @N .washi-c .sceau{background:#8E2A22!important;color:#FFF4DF!important;-webkit-text-fill-color:currentColor!important}
+/* bouton « Appeler » ajouté au menu des pages santé : même allure que sur les autres pages */
+@M .som.sm .sm-tel.m2-tel{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:0 18px!important;box-sizing:border-box!important;border:1px solid var(--m-line)!important;border-radius:12px!important;font:600 .98rem/1.2 var(--m-f-b)!important;text-decoration:none!important}
+@M .som.sm .sm-tel.m2-tel svg{width:18px!important;height:18px!important;flex:none!important;fill:none!important;stroke-width:1.8!important;stroke-linejoin:round!important}
+@J .som.sm .sm-tel.m2-tel svg{stroke:#8E1A12!important}
+@N .som.sm .sm-tel.m2-tel svg{stroke:#C9A55C!important}
+@M .som.sm .sm-bas-l:has(.m2-tel){display:flex!important;gap:10px!important}
 /*@/P2:qsj@*/
 /*@P2:pied@*/
 @VARS footer.pied | --pied-ident=p2/pied/ident, --pied-nav1=p2/pied/nav1, --pied-nav2=p2/pied/nav2, --pied-nav3=p2/pied/nav3, --pied-cta=p2/pied/cta, --pied-ment=p2/pied/ment, --pied-socle=p2/pied/socle
