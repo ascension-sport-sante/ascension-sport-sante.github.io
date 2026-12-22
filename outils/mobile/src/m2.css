@@ -1699,3 +1699,7 @@
 @M.m2-sen main#contenu :is(details.m2-sen-q,.m2-sen-cta).m2-9{margin:0!important}
 @M.m2-sen details.m2-sen-q>summary{justify-content:center!important;text-align:center!important;padding:6px 26px!important}
 @M.m2-sen main#contenu section.bes-aidants .acc{display:block!important;gap:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+/* 27 : « C'est pour qui ? » : chaque pastille à sa largeur (la plus longue ne déborde plus) */
+@M.m2-p2 #p-reserver .m2-app-form .r-ici .r-chips.r-chips.r-pour{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;grid-template-columns:none!important}
+@M.m2-p2 #p-reserver .m2-app-form .r-pour label.chip{flex:0 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important}
+@M.m2-p2 #p-reserver .m2-app-form .r-pour label.chip span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
