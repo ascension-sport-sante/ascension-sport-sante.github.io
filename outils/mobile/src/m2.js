@@ -209,6 +209,73 @@
     try { $('.m2-dlg-x', DLG).focus({ preventScroll: true }); } catch (x) {}
   }
 
+  /* « Vous hésitez ? » : le questionnaire s'ouvre dans une fenêtre, comme sur ordinateur (même parchemin, même croix, même progression).
+     Fenêtre native : Échap et le retour d'Android la ferment, le focus reste dedans puis revient au bouton ; toucher hors du panneau ferme aussi. */
+  function quizFenetre() {
+    var b = $('#prestations .quiz-ouvre button'), q = $('#quiz-bloc');
+    if (!b || !q || q.m2) return; q.m2 = 1;
+    var place = q.parentNode, suite = q.nextSibling, D = null;
+    function croix() { return $('.quiz-x', q); }
+    function ouvrir() {
+      if (!D) {
+        D = el('dialog', 'm2-qdlg', { 'aria-labelledby': 'quiz-t' });
+        d.body.appendChild(D);
+        D.addEventListener('click', function (e) { if (e.target === D) D.close(); });
+        D.addEventListener('close', ranger);
+      }
+      q.hidden = false; b.setAttribute('aria-expanded', 'true');
+      if (q.parentNode !== D) D.appendChild(q);
+      var k = croix(); if (k) k.hidden = false;
+      H.classList.add('m2-dlg-on');
+      if (!D.open) { if (D.showModal) D.showModal(); else D.setAttribute('open', ''); }
+      D.scrollTop = 0;
+      var f = $('.q-etape:not([hidden]) button[aria-pressed="true"]', q) || $('.q-etape:not([hidden]) button', q);
+      if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
+    }
+    function ranger() {
+      H.classList.remove('m2-dlg-on');
+      q.hidden = true; b.setAttribute('aria-expanded', 'false');
+      if (q.parentNode !== place) place.insertBefore(q, suite);
+      var k = croix(); if (k) k.hidden = true;
+      try { b.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function fermer() { if (D && D.open) { if (D.close) D.close(); else { D.removeAttribute('open'); ranger(); } } }
+    b.addEventListener('click', function () { if (!q.hidden) ouvrir(); else fermer(); });
+    /* Une question par « page » : la fenêtre passe à la page suivante dès qu'on répond (glissement doux, sans défilement) ;
+       « Retour » revient à la question 1, « Recommencer » repart du début. */
+    var E1 = $('.q-etape[data-e="1"]', q), E2 = $('.q-etape[data-e="2"]', q), R = $('.q-res', q), P = $('.q-prog', q), page = 1;
+    if (E2 && !$('.m2-q-ret', E2)) {
+      var rt = el('button', 'm2-q-ret', { type: 'button' });
+      rt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Retour</span>';
+      E2.appendChild(rt);
+    }
+    function aller(n, sens) {
+      var av = page; page = n;
+      if (D) D.setAttribute('data-page', n);
+      if (P) [].forEach.call(P.children, function (x, i) { x.className = i < (n > 1 ? 2 : 1) ? 'on' : ''; });
+      var cible = n === 3 ? R : n === 2 ? E2 : E1;
+      if (D && D.open && cible && n !== av) {
+        cible.classList.remove('m2-q-av', 'm2-q-ar'); void cible.offsetWidth;
+        cible.classList.add(sens < 0 ? 'm2-q-ar' : 'm2-q-av');
+        D.scrollTop = 0;
+        var f = n === 3 ? $('a.q-voir', R) : ($('button[aria-pressed="true"]', cible) || $('button', cible));
+        if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+      }
+    }
+    q.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('button') : null;
+      if (!t) return;
+      if (t.classList.contains('quiz-x')) fermer();
+      else if (t.classList.contains('m2-q-ret')) aller(1, -1);
+      else if (t.classList.contains('q-re')) aller(1, -1);
+      else if (t.hasAttribute('data-pour')) aller(R && !R.hidden ? 3 : 2, 1);
+      else if (t.hasAttribute('data-p')) aller(3, 1);
+    });
+    var ouvrir0 = ouvrir;
+    ouvrir = function () { ouvrir0(); aller(R && !R.hidden ? 3 : (page === 2 && E2 && !E2.hidden ? 2 : 1), 0); };
+    if (location.hash === '#trouver' || !q.hidden) setTimeout(function () { if (!(D && D.open)) ouvrir(); }, 0);
+  }
+
   /* Tarifs (parcours) : les quatre formules de la page Tarifs sur leurs plaques, détail dans la fenêtre, « Choisir » → formulaire de la page */
   function tarifs() {
     var D = DONNEES[LG];
@@ -378,7 +445,7 @@
   }
 
   function pret() {
-    if (ACCUEIL) { accueil(); cartesLiens(); d.addEventListener('DOMContentLoaded', cartesLiens); addEventListener('load', cartesLiens); insecable($('#p-accueil .hero .to-m'), 'sport-santé'); appelLib(); }
+    if (ACCUEIL) { accueil(); cartesLiens(); d.addEventListener('DOMContentLoaded', cartesLiens); addEventListener('load', cartesLiens); insecable($('#p-accueil .hero .to-m'), 'sport-santé'); appelLib(); quizFenetre(); }
     else parcours();
     guetteMenu();
     if (d.readyState === 'complete') apres(); else { d.addEventListener('DOMContentLoaded', apres); addEventListener('load', apres); }
