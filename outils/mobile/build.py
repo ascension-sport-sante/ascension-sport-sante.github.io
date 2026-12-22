@@ -97,7 +97,7 @@ HERO = {'/': 'a1/h-haut',
 
 def chargeur(v):
     carte = ','.join(f"'{k}':'{p}'" for k, p in HERO.items())
-    return ('<!--m2--><script>(function(){var m=matchMedia("(min-width:1200px)");if(m.matches)return;'
+    return ('<!--m2--><script>(function(){var m=matchMedia("(min-width:1200px)");if(m.matches||Math.min(screen.width,screen.height)>=600)return;'
             'var h=document.documentElement,c=h.classList,r=window.devicePixelRatio||1;c.add("mob2");'
             'var hd=r*Math.min(innerWidth||390,600)>820;if(hd)c.add("m2-hd");'
             f'var H={{{carte}}}[location.pathname.replace(/index\\.html$/,"")],t=c.contains("clair")?"jour":"nuit";'

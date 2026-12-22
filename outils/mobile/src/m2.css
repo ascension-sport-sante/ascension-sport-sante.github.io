@@ -155,6 +155,8 @@
 @M #p-accueil>section.hero.hero-pro{overflow-x:clip!important;--m2-voile:rgba(248,238,218,.42);--m2-halo:rgba(248,238,218,.85)}
 @M #p-accueil section.hero.hero-pro :is(h1.eyebrow,p.slogan,.lede-tel){text-shadow:0 0 10px var(--m2-halo),0 0 3px var(--m2-halo)!important}
 @N #p-accueil>section.hero.hero-pro{--m2-voile:rgba(19,33,58,.46);--m2-halo:rgba(17,30,54,.9)}
+/* ancien fond de montagnes (couche d'avant) : masqué sous les tableaux, donc plus téléchargé */
+@M body::before{background-image:none!important}
 @J #p-accueil section.hero.hero-pro h1.eyebrow .to-t>b{color:#38271D!important;font-weight:700!important}
 /* mode clair : aucun halo derrière les textes (lueurs héritées du PC + voile localisé retirés), voile global très léger et uniforme sur la peinture */
 @J #p-accueil section.hero.hero-pro .h-txt :is(h1.eyebrow,h1.eyebrow *,p.slogan,p.slogan *,.lede-tel,.lede-tel *,p.h-rass,p.h-rass *){text-shadow:none!important;filter:none!important}

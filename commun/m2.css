@@ -137,6 +137,7 @@ html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) section.hero.hero-pro
 html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil>section.hero.hero-pro{overflow-x:clip!important;--m2-voile:rgba(248,238,218,.42);--m2-halo:rgba(248,238,218,.85)}
 html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil section.hero.hero-pro :is(h1.eyebrow,p.slogan,.lede-tel){text-shadow:0 0 10px var(--m2-halo),0 0 3px var(--m2-halo)!important}
 html.mob2:not(.clair):is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil>section.hero.hero-pro{--m2-voile:rgba(19,33,58,.46);--m2-halo:rgba(17,30,54,.9)}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) body::before{background-image:none!important}
 html.mob2.clair:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil section.hero.hero-pro h1.eyebrow .to-t>b{color:#38271D!important;font-weight:700!important}
 html.mob2.clair:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil section.hero.hero-pro .h-txt :is(h1.eyebrow,h1.eyebrow *,p.slogan,p.slogan *,.lede-tel,.lede-tel *,p.h-rass,p.h-rass *){text-shadow:none!important;filter:none!important}
 html.mob2.clair:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil{--a-hs:url(/fond/m/jour/a1/h-sol-780.webp);--a-hd:url(/fond/m/jour/a1/h-dalle-780.webp)}
