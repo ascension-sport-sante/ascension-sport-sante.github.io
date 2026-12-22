@@ -818,14 +818,147 @@
     if (fg) { neuf(fg, 'm2-qsj-cit'); paresseux(fg); }
   }
 
+  /* Être appelé (lot 09, tableau 27) : cloche et colombe ; titre au cartouche ; introduction ; le vrai formulaire et l'explication dans le grand panneau ;
+     les quatre cartes sur les deux rangées ; « Vous préférez téléphoner ? » et le numéro ; répondeur, courriel et mention ; base. */
+  function appelPage() {
+    var p = $('#p-reserver'), w = p && $('section#contact > .wrap', p);
+    if (!w || p.m2) return; p.m2 = 1;
+    pieces(p, 'm2-app');
+    var tx = $(':scope > .txt', w), fo = $(':scope > form.r-ici', w), x = $(':scope > p.r-ici-x', w), ul = $(':scope > ul.o-chips', w),
+      tc = $(':scope > .tel-carte', w), lg = $(':scope > p.r-legal', w);
+    w.insertBefore(decor('m2-app-haut'), w.firstChild);
+    if (tx) { cartouche(tx, 'm2-app-titre'); neuf(tx, 'm2-app-intro'); }
+    if (fo) { var pf = neuf(el('div'), 'm2-app-form'); fo.parentNode.insertBefore(pf, fo); pf.appendChild(fo); if (x) pf.appendChild(x); paresseux(pf); }
+    if (ul) paresseux(neuf(ul, 'm2-app-cartes'));
+    if (tc) {
+      paresseux(neuf(tc, 'm2-app-tel1'));
+      var t2 = neuf(el('div'), 'm2-app-tel2');
+      $$(':scope > .tc-s, :scope > .tc-m', tc).forEach(function (y) { t2.appendChild(y); });
+      if (lg) t2.appendChild(lg);
+      tc.parentNode.insertBefore(paresseux(t2), tc.nextSibling);
+    }
+    w.appendChild(paresseux(decor('m2-app-base')));
+  }
+
+  /* Pied de page commun (lot 09, tableau 40), sur toutes les pages : identité ; les trois accordéons, chacun sur sa rangée ;
+     « Contact » et le numéro sur le bandeau rouge ; écrire, être appelé, lecture confort et mentions dans le grand cadre ; socle. */
+  function faqPage() {
+    var p = $('#p-questions'), w = p && $('section#questions > .wrap', p);
+    if (!w || p.m2) return; p.m2 = 1;
+    pieces(p, 'm2-faq');
+    var sh = $(':scope > .sec-head', w), mk = $(':scope > .makis', w);
+    w.insertBefore(decor('m2-faq-haut'), w.firstChild);
+    if (sh) { cartouche(sh, 'm2-faq-titre'); sh.hidden = true; }
+    if (mk) { paresseux(neuf(mk, 'm2-faq-acc')); $$('details', mk).forEach(function (d) { d.classList.add('m2-qr'); }); }
+    w.appendChild(paresseux(decor('m2-faq-base')));
+  }
+  function legalPage() {
+    var p = $('#p-mentions') || $('#p-confidentialite') || $('#p-cgv'), w = p && $('section.legal-sec > .wrap', p);
+    if (!w || p.m2) return; p.m2 = 1;
+    pieces(p, 'm2-leg');
+    var sh = $(':scope > .sec-head', w), ar = $(':scope > article.legal', w);
+    w.insertBefore(decor('m2-leg-haut'), w.firstChild);
+    if (sh) cartouche(sh, 'm2-leg-titre');
+    if (sh && ar) { neuf(sh, 'm2-leg-lect'); sh.appendChild(ar); }
+    w.appendChild(paresseux(decor('m2-leg-base')));
+  }
+  /* Quatre pages santé (lot 09, tableaux 29 à 38). Ouverture propre à chaque page : anneau et vrai médaillon, titre, introduction,
+     deux plaques-boutons ; puis les tableaux partagés : pour qui (30), déroulé (31), sources (32, ou 37 OMS), questions (28),
+     pour un parent (38, après 60 ans), signature (33). Le fil d'Ariane et le médaillon du haut restent dans la page, masqués. */
+  var SANTE = { fude: ['ordo', 'suivi'], bambou: ['dos', 'temple'], aube: ['rep', 'olivier'], daruma: ['sen', 'maison'] };
+  function santePage() {
+    var m = $('main#contenu'), hero = m && $(':scope > section.bes-hero', m), w = hero && $(':scope > .wrap', hero);
+    var u = w && $('.bes-lune use', w), P = u && SANTE[(u.getAttribute('href') || '').replace('#vg-', '')];
+    if (!P || m.m2) return; m.m2 = 1;
+    var pf = P[0], sen = pf === 'sen';
+    pieces(m, 'm2-sa'); H.classList.add('m2-faq', 'm2-' + pf);
+    var ouv = decor('m2-' + pf + '-ouv'), md = el('div', 'm2-sa-med');
+    md.style.setProperty('--m2-med', 'url(/fond/medf/g/' + P[1] + '.webp)');
+    ouv.appendChild(md); w.insertBefore(ouv, w.firstChild);
+    var t = cartouche(w, 'm2-' + pf + '-titre'); w.insertBefore(t, ouv.nextSibling);
+    var it = neuf(el('div'), 'm2-' + pf + '-intro'), der = it;
+    $$(':scope > .bes-promesse, :scope > .lede', w).forEach(function (x) { it.appendChild(x); });
+    w.insertBefore(it, t.nextSibling);
+    var ac = $(':scope > .bes-actions', w);
+    if (ac) {
+      $$(':scope > a', ac).slice(0, 2).forEach(function (a, i) {
+        var b = paresseux(neuf(el('div'), 'm2-' + pf + '-btn' + (i + 1)));
+        if (i) a.classList.add('m2-pbtn'); b.appendChild(a); w.insertBefore(b, der.nextSibling); der = b;
+      });
+      if (!ac.children.length) ac.hidden = true;
+    }
+    w.appendChild(paresseux(decor('m2-' + pf + '-base')));
+    $$(':scope > section', m).forEach(function (s) {
+      var sw = s !== hero && $(':scope > .wrap', s); if (!sw) return;
+      var sh = $(':scope > .sec-head', sw), x;
+      function titre(cls) { if (sh) { cartouche(sh, cls); sh.hidden = true; } }
+      if ((x = $(':scope > ul.bes-situ', sw))) {
+        titre('m2-sa-t30'); paresseux(neuf(x, 'm2-sa-pq'));
+        if ((x = $(':scope > .bes-medecin', sw))) paresseux(neuf(x, 'm2-sa-pq2'));
+        sw.appendChild(paresseux(decor('m2-sa-b30')));
+      } else if ((x = $(':scope > ol.chemin', sw))) {
+        titre('m2-sa-t31');
+        $$(':scope > li', x).forEach(function (li, i, L) { paresseux(neuf(li, i === L.length - 1 ? 'm2-sa-et4' : 'm2-sa-et')); });
+        sw.appendChild(paresseux(decor('m2-sa-b31')));
+      } else if (s.classList.contains('bes-aidants')) {
+        titre('m2-sen-t38');
+        $$('details', sw).forEach(function (q) { paresseux(neuf(q, 'm2-sen-q m2-qr')); });
+        if ((x = $(':scope > .bes-actions', sw))) { paresseux(neuf(x, 'm2-sen-cta')); $$('a', x).forEach(function (a) { a.classList.add('m2-pbtn'); }); }
+        sw.appendChild(paresseux(decor('m2-sen-b38')));
+      } else if ((x = $(':scope > .bes-cites', sw))) {
+        titre(sen ? 'm2-sen-t37' : 'm2-sa-t32'); paresseux(neuf(x, sen ? 'm2-sen-lect37' : 'm2-sa-lect'));
+        s.m2b = sen ? 'm2-sen-btn37' : 'm2-sa-btn32';
+        if ((x = $(':scope > .bes-science-c', sw))) paresseux(neuf(x, 'm2-sen-suite37'));
+        sw.appendChild(paresseux(decor(sen ? 'm2-sen-b37' : 'm2-sa-b32')));
+      } else if ((x = $(':scope > .acc', sw))) {
+        sw.insertBefore(paresseux(decor('m2-faq-haut')), sw.firstChild);
+        titre('m2-faq-titre');
+        paresseux(neuf(x, 'm2-faq-acc')); $$('details', x).forEach(function (q) { q.classList.add('m2-qr'); });
+        sw.appendChild(paresseux(decor('m2-faq-base')));
+      } else if ((x = $('.bes-coach', sw))) {
+        paresseux(neuf(x, 'm2-sa-sig'));
+      }
+    });
+    citesPlus();
+  }
+  /* « Voir l'autre texte » (créé par le script commun) sur sa plaque ; la plaque part avec le bouton */
+  function citesPlus() {
+    $$('main#contenu .cites-plus').forEach(function (b) {
+      var s = b.closest('section'), cls = s && s.m2b;
+      if (!cls || b.parentNode.classList.contains('m2-9')) return;
+      var p = paresseux(neuf(el('div'), cls));
+      b.parentNode.insertBefore(p, b); p.appendChild(b); b.classList.add('m2-pbtn');
+    });
+  }
+  function piedPage() {
+    var f = $('footer.pied'), g = f && $('.pied-g', f);
+    if (!g || f.m2) return; f.m2 = 1;
+    H.classList.add('m2-pied');
+    function larg() { var w = f.clientWidth; if (w) f.style.setProperty('--W', Math.min(w, 600) + 'px'); }
+    larg(); addEventListener('resize', larg, { passive: true });
+    var a = $(':scope > .pied-a', g), c = $(':scope > .pied-c', g), l = $('.pied-l', f);
+    if (a) paresseux(neuf(a, 'm2-pied-ident'));
+    $$(':scope > nav', g).forEach(function (n, i) { paresseux(neuf(n, 'm2-pied-nav' + (i % 3 + 1))); });
+    if (c) {
+      var m = neuf(el('div'), 'm2-pied-ment');
+      $$(':scope > :not(h3):not(.pied-tel)', c).forEach(function (x) { m.appendChild(x); });
+      if (l) m.appendChild(l);
+      paresseux(neuf(c, 'm2-pied-cta'));
+      c.parentNode.insertBefore(paresseux(m), c.nextSibling);
+    }
+    f.appendChild(paresseux(decor('m2-pied-socle')));
+  }
+
   function apres() {
     parcoursFin();
     contact();
+    citesPlus();
   }
 
   function pret() {
     if (ACCUEIL) { accueil(); cartesLiens(); d.addEventListener('DOMContentLoaded', cartesLiens); addEventListener('load', cartesLiens); insecable($('#p-accueil .hero .to-m'), 'sport-santé'); appelLib(); quizFenetre(); }
-    else { parcours(); tarifsPage(); methodePage(); qsjPage(); }
+    else { parcours(); tarifsPage(); methodePage(); qsjPage(); appelPage(); faqPage(); legalPage(); santePage(); }
+    piedPage();
     guetteMenu();
     if (d.readyState === 'complete') apres(); else { d.addEventListener('DOMContentLoaded', apres); addEventListener('load', apres); }
   }

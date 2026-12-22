@@ -21,7 +21,7 @@ def bloc(page):
     out.append(f"@VARS {cfg['cont']} | " + ', '.join(vs))
     opts = {n: o for n, _, _, o in cfg['pieces']}
     for n in noms:
-        e = g[n]; sel = f"@M.{ht} .m2-{pf}-{n}"; on = '' if n in cfg.get('tot', []) else '.m2-on'
+        e = g[n]; sel = f"@M.{ht} {cfg['sel'] + ' ' if cfg.get('sel') else ''}.m2-{pf}-{n}"; on = '' if n in cfg.get('tot', []) else '.m2-on'
         if 't' not in e:
             out.append(f"{sel}{{display:block!important;aspect-ratio:1024/{e['h']}}}")
             out.append(f"{sel}{on}{{background:var(--{pf}-{n}) 0 0/100% 100% no-repeat!important}}")

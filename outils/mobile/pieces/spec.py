@@ -92,3 +92,103 @@ PAGES['qsj'] = {'lot': 'l08', 'src': Q['18'], 'pref': 'qsj', 'cont': '#p-coach',
    # 26 citation
    ('cit', 0, 1024, {'src': Q['26'], 's': (620, 780), 'i': (155, 205, 714, 615)}),
  ]}
+
+# Lot 09 : pages restantes (Être appelé, FAQ, 4 pages santé, pages légales) et pied de page commun
+PAGES['pied'] = {'lot': 'l09', 'src': '40_pied-de-page', 'pref': 'pied', 'cont': 'footer.pied', 'sel': 'footer.pied', 'tot': [], 'pieces': [
+    # identité (logo, phrase) ; trois rangées de navigation (accordéons) ; bandeau rouge (contact) ; panneau des mentions ; frise et sol
+    ('ident', 0, 338, {'s': (90, 270), 'i': (60, 64, 904, 223)}),
+    ('nav1', 338, 451, {'s': (378, 420), 'i': (70, 369, 884, 60)}),
+    ('nav2', 451, 553, {'s': (488, 532), 'i': (70, 480, 884, 60)}),
+    ('nav3', 553, 658, {'s': (592, 634), 'i': (70, 582, 884, 60)}),
+    ('cta', 658, 782, {'s': (700, 740), 'K': 0, 'v': 'stretch', 'i': (64, 686, 896, 68)}),
+    ('ment', 782, 1360, {'s': (870, 1280), 'i': (60, 835, 904, 475)}),
+    ('socle', 1360, 1536, {}),
+]}
+PAGES['appel'] = {'lot': 'l09', 'src': '27_etre-appele', 'pref': 'app', 'cont': '#p-reserver', 'tot': ['haut', 'titre', 'intro'], 'pieces': [
+    ('haut', 0, 185, {}),
+    ('titre', 185, 347, {'s': (250, 272), 'K': 6, 'i': (120, 215, 784, 100)}),
+    ('intro', 347, 503, {'s': (390, 460), 'i': (52, 378, 920, 100)}),
+    ('form', 503, 812, {'s': (560, 760), 'i': (52, 544, 920, 239)}),
+    # deux rangées de deux tablettes (cartes) ; deux plaques (appel, mention)
+    ('cartes1', 812, 1002, {'s': (870, 950), 'i': (53, 842, 918, 135)}),
+    ('cartes2', 1002, 1197, {'s': (1060, 1140), 'i': (53, 1036, 918, 135)}),
+    ('tel1', 1197, 1335, {'s': (1250, 1300), 'i': (63, 1238, 898, 76)}),
+    ('tel2', 1335, 1473, {'s': (1385, 1430), 'i': (63, 1374, 898, 71)}),
+    ('base', 1473, 1536, {}),
+]}
+PAGES['faq'] = {'lot': 'l09', 'src': '28_questions-frequentes', 'pref': 'faq', 'cont': ':is(#p-questions,main#contenu)', 'tot': ['haut', 'titre'], 'pieces': [
+    ('haut', 0, 192, {}),
+    ('titre', 192, 383, {'s': (258, 318), 'i': (110, 220, 804, 130)}),
+    ('acc', 383, 1408, {'s': (480, 1320), 'i': (65, 443, 894, 940)}),
+    ('base', 1408, 1536, {}),
+]}
+S30, S31, S32 = '30_pour-qui', '31_comment-ca-se-passe-sante', '32_sources'
+PAGES['sante'] = {'lot': 'l09', 'src': S30, 'pref': 'sa', 'cont': 'main#contenu', 'tot': [], 'pieces': [
+    # 30 pour qui : titre ; liste des situations ; encadré du médecin ; sol (sandales)
+    ('t30', 0, 215, {'s': (100, 124), 'K': 6, 'i': (160, 60, 704, 110)}),
+    ('pq', 215, 920, {'s': (300, 840), 'i': (110, 260, 804, 634)}),
+    ('pq2', 920, 1322, {'s': (990, 1095), 'i': (110, 974, 780, 300)}),
+    ('b30', 1322, 1536, {}),
+    # 31 comment ça se passe : titre ; une tablette par étape (la 3e sert aux trois premières, la 4e garde les fougères) ; bassin
+    ('t31', 0, 250, {'src': S31, 's': (118, 160), 'i': (190, 96, 644, 116)}),
+    ('et', 805, 1078, {'src': S31, 's': (870, 1010), 'i': (112, 842, 800, 199)}),
+    ('et4', 1078, 1360, {'src': S31, 's': (1140, 1270), 'i': (112, 1112, 800, 213)}),
+    ('b31', 1360, 1536, {'src': S31}),
+    # 32 sources : titre ; « rédigé par » ; lecture ; plaque du bouton ; sol (balance, livres)
+    ('t32', 0, 214, {'src': S32, 's': (82, 125), 'i': (116, 56, 792, 142)}),
+    ('info', 214, 364, {'src': S32, 's': (275, 325), 'i': (66, 264, 892, 74)}),
+    ('lect', 364, 1227, {'src': S32, 's': (450, 1150), 'i': (63, 411, 898, 771)}),
+    ('btn32', 1227, 1357, {'src': S32, 's': (1262, 1312), 'i': (80, 1253, 855, 67)}),
+    ('b32', 1357, 1536, {'src': S32}),
+    # 33 signature (carré) : anneau mesuré (plume du site dedans) ; le milieu s'allonge sans répéter le vase ni la chaise
+    ('sig', 0, 1024, {'src': '33_signature', 's': (300, 470), 'K': 0, 'v': 'stretch', 'i': (165, 140, 722, 660),
+                      'mesure': [(224, 201)], 'rr': ((60, 72), (52, 64))}),
+]}
+
+
+def ouverture(src, ring, rr, t, intro, b1, b2, fin):
+    """Ouverture d'une page santé : anneau du médaillon (mesuré), titre, intro, deux plaques de boutons, sol."""
+    return [('ouv', 0, t[0], {'src': src, 'mesure': [ring], 'rr': rr}),
+            ('titre', t[0], t[1], {'src': src, 's': t[2], 'i': t[3]}),
+            ('intro', t[1], intro[0], {'src': src, 's': intro[1], 'i': intro[2]}),
+            ('btn1', intro[0], b1[0], {'src': src, 's': b1[1], 'i': b1[2]}),
+            ('btn2', b1[0], b2[0], {'src': src, 's': b2[1], 'i': b2[2]}),
+            ('base', b2[0], fin, {'src': src})]
+
+
+PAGES['ordo'] = {'lot': 'l09', 'src': '29_sport-sur-ordonnance-ouverture', 'pref': 'ordo', 'cont': 'main#contenu', 'tot': ['ouv', 'titre', 'intro'],
+                 'pieces': ouverture('29_sport-sur-ordonnance-ouverture', (512, 349), ((145, 165), (124, 143)),
+                                     (505, 683, (570, 612), (112, 539, 800, 102)), (1117, (760, 1040), (60, 722, 904, 360)),
+                                     (1262, (1180, 1220), (70, 1166, 884, 67)), (1407, (1325, 1365), (70, 1310, 884, 65)), 1536)}
+PAGES['dos'] = {'lot': 'l09', 'src': '34_mal-de-dos-ouverture', 'pref': 'dos', 'cont': 'main#contenu', 'tot': ['ouv', 'titre', 'intro'],
+                'pieces': ouverture('34_mal-de-dos-ouverture', (512, 365), ((136, 156), (117, 138)),
+                                    (517, 705, (595, 650), (112, 555, 800, 130)), (1195, (800, 1120), (60, 762, 904, 400)),
+                                    (1340, (1245, 1290), (70, 1230, 884, 75)), (1488, (1395, 1440), (70, 1379, 884, 78)), 1536)}
+PAGES['rep'] = {'lot': 'l09', 'src': '35_reprise-ouverture', 'pref': 'rep', 'cont': 'main#contenu', 'tot': ['ouv', 'titre', 'intro'],
+                'pieces': ouverture('35_reprise-ouverture', (506, 365), ((134, 155), (111, 131)),
+                                    (512, 700, (572, 622), (134, 547, 750, 110)), (1112, (780, 1040), (83, 731, 858, 342)),
+                                    (1228, (1148, 1190), (90, 1136, 844, 63)), (1350, (1268, 1312), (90, 1257, 844, 64)), 1536)}
+S37, S38 = '37_apres-60-ans-oms', '38_apres-60-ans-parent'
+PAGES['sen'] = {'lot': 'l09', 'src': '36_apres-60-ans-ouverture', 'pref': 'sen', 'cont': 'main#contenu', 'tot': ['ouv', 'titre', 'intro'],
+                'pieces': ouverture('36_apres-60-ans-ouverture', (509, 335), ((135, 155), (111, 132)),
+                                    (483, 667, (552, 596), (135, 515, 754, 112)), (1118, (760, 1060), (97, 709, 834, 370)),
+                                    (1247, (1162, 1205), (115, 1151, 794, 62)), (1358, (1288, 1330), (115, 1278, 794, 60)), 1536) + [
+    # 37 OMS : titre ; intro ; lecture ; plaque du bouton ; suite ; sol
+    ('t37', 0, 232, {'src': S37, 's': (75, 122), 'i': (110, 65, 804, 123)}),
+    ('in37', 232, 397, {'src': S37, 's': (290, 340), 'i': (65, 272, 894, 84)}),
+    ('lect37', 397, 867, {'src': S37, 's': (480, 800), 'i': (65, 445, 894, 375)}),
+    ('btn37', 867, 1005, {'src': S37, 's': (915, 960), 'i': (80, 908, 864, 59)}),
+    ('suite37', 1005, 1370, {'src': S37, 's': (1080, 1300), 'i': (65, 1047, 894, 286)}),
+    ('b37', 1370, 1536, {'src': S37}),
+    # 38 pour un parent (carré) : titre sous l'arche ; une rangée (sert aux 4 questions, s'allonge sans répéter le paysage) ; plaque rouge ; sol
+    ('t38', 0, 262, {'src': S38, 's': (128, 182), 'K': 0, 'v': 'stretch', 'i': (220, 100, 584, 110)}),
+    ('q', 365, 477, {'src': S38, 's': (392, 452), 'K': 0, 'v': 'stretch', 'i': (175, 395, 674, 57)}),
+    ('cta', 703, 870, {'src': S38, 's': (760, 810), 'i': (182, 746, 660, 78)}),
+    ('b38', 870, 1024, {'src': S38}),
+]}
+PAGES['legal'] = {'lot': 'l09', 'src': '39_pages-legales', 'pref': 'leg', 'cont': ':is(#p-mentions,#p-confidentialite,#p-cgv)', 'tot': ['haut', 'titre', 'lect'], 'pieces': [
+    ('haut', 0, 190, {}),
+    ('titre', 190, 375, {'s': (260, 312), 'i': (110, 220, 804, 123)}),
+    ('lect', 375, 1495, {'s': (480, 1400), 'i': (64, 425, 896, 1023)}),
+    ('base', 1495, 1536, {}),
+]}
