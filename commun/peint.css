@@ -317,7 +317,7 @@ html.peint .suite-fleche:hover{filter:drop-shadow(0 6px 10px rgba(0,0,0,.6)) bri
 html.peint .suite-fleche:focus-visible{outline:2px solid var(--or-clair);outline-offset:4px}
 html.peint .fleche-voile{display:none!important}
 html.peint .suite-fleche{transition:opacity .35s ease,filter .25s ease,transform .25s ease!important}
-html.peint body:has(.fleche-voile.on) .suite-fleche{opacity:0!important;pointer-events:none!important}
+html.peint body .suite-fleche.sv.sv{opacity:0!important;pointer-events:none!important}
 /* en-tête un peu plus couvrant : le texte qui passe dessous ne se lit plus au travers */
 html.peint header.top{background:linear-gradient(to bottom,#0D0906,#100B07)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 /* citations : le sceau rouge en haut à droite, le guillemet de bronze posé sur le bord */

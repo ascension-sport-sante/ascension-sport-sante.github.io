@@ -2008,7 +2008,7 @@ html:not(.clair) .ai-boite .ai-plus>summary{color:#E9CF8A}
 /* Accueil, 9 décembre : haut sans prix ni numéro (un seul bouton vers les parcours), formules et « On en parle ? » sur PC, garantie sous le bouton d'appel */
 html:root body #p-accueil :is(.pe-hero,.hero-pro) .h-txt > :is(.tel-hero,.offre-l,.offre-une,.offre-note){display:none!important}
 #p-accueil .pe-hero .actions .h-parcours svg{transform:rotate(90deg)}
-@media (min-width:861px){html:root:root body:has(#p-accueil) header.top .wrap > .nv-tel{display:none!important}}
+@media (min-width:861px){html[data-acc]:root body:not(#_) header.top .wrap > .nv-tel{display:none!important}}
 #p-accueil > section#formules{min-height:0;padding-block:clamp(26px,3vw,44px) clamp(10px,2vw,24px)}
 #p-accueil > section#formules .wrap{max-width:1180px;margin:0 auto;text-align:center}
 #p-accueil > section#formules .lunes-titre{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin:0 0 clamp(14px,2vw,24px)}
@@ -2291,7 +2291,7 @@ html:root body footer.pied small{font-size:max(15px,.8rem)!important}
 html:root body footer.pied a.pied-mail{font-size:max(15px,.86rem)!important}
 html:root body footer.pied .pied-l>span{font-size:max(15px,.86rem)!important}
 html:root body footer.pied .pied-a p{font-size:max(15.5px,.92rem)!important}
-html:root body:not(:has(.ant-s)) :is(nav.fil,nav.fil a,nav.fil span,.bes-ariane,.bes-ariane a,.bes-ariane span){font-size:max(15px,.9rem)!important}
+html[data-sans-ant]:root body :is(nav.fil,nav.fil a,nav.fil span,.bes-ariane,.bes-ariane a,.bes-ariane span){font-size:max(15px,.9rem)!important}
 html:root body footer.pied .pied-l a{font-size:max(15px,.94rem)!important}
 /* Audit final — plancher de lecture hors scènes peintes (téléphone, tablette, pages anglaises et légales) : surtitres, légendes, sources et mentions jamais sous 15 px */
 html:not(.ant) body:not(#_a):not(#_b):not(#_c):not(#_d) main :is(.eyebrow,.cp-tag,.cp-t1,.lune-badge,.lune-d,.lune-p>span,.prix-fin .apr,.ai-cond,.ai-cond .nw,.ai-intro,.ai-r>span,.ai-ex-t,.sap-sceau>span,.sap-sceau b,.cha-q,.bh-who,.bh-n,.bh-ex,.apr-src,.apr-src a,.h-rass,.h-rass .nw,.tf-court,.tf-note,.tp-n,.note-credit,.bes-auteur,.bes-auteur a,.peurs-ex,.peurs-ex a,.r-legal,.r-legal a,.r-sub small,.r-ici-n,.r-ici-n a,.r-ici-n .nw,.chip>span,.voies-source,.voies-source small,.voies-source a,figcaption:not(.signature),figcaption:not(.signature) a,.est-n,.est-s,.est-s a,.pil-src,.pil-src cite,.pil-src .nw,nav.fil a,nav.fil span,.bes-ariane a,.bes-ariane span,.garantie>span,.mc,.ema-l,.ema-p,.st,.st>span,.st>strong,.tx>b,.tx>span,.et-t>small,[id^="bh-t-"]>small,#p-accueil li>a,#diplomes li>span){font-size:max(15px,.94rem)!important}
