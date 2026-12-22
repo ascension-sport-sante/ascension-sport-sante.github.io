@@ -396,6 +396,31 @@
     maj();
   }
 
+  /* Cercle animé de l'anneau : la lune du PC en boucle vidéo légère, chargée après l'affichage,
+     lue seulement quand elle est à l'écran ; image fixe si animations réduites, mode confort ou économie de données */
+  function lune(om, k) {
+    var mq = matchMedia('(prefers-reduced-motion: reduce)'), eco = navigator.connection && navigator.connection.saveData;
+    function calme() { return mq.matches || H.classList.contains('confort'); }
+    if (eco || calme() || !('IntersectionObserver' in window)) return;
+    var v = document.createElement('video'), vu = false;
+    v.className = 'm2-lv'; v.muted = v.defaultMuted = v.loop = v.playsInline = true; v.preload = 'none';
+    ['muted', 'playsinline', 'disablepictureinpicture', 'disableremoteplayback'].forEach(function (a) { v.setAttribute(a, ''); });
+    v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+    v.addEventListener('playing', function () { v.classList.add('m2-lv-on'); });
+    function joue() {
+      if (vu && !document.hidden && !calme()) { var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+      else { v.pause(); if (calme()) v.classList.remove('m2-lv-on'); }
+    }
+    function charge() {
+      v.src = '/fond/m/lune/' + k + '.mp4'; om.appendChild(v);
+      new IntersectionObserver(function (es) { vu = es[es.length - 1].isIntersecting; joue(); }).observe(om);
+      document.addEventListener('visibilitychange', joue);
+      if (mq.addEventListener) mq.addEventListener('change', joue);
+    }
+    function plusTard() { if ('requestIdleCallback' in window) requestIdleCallback(charge, { timeout: 1500 }); else setTimeout(charge, 600); }
+    if (document.readyState === 'complete') plusTard(); else addEventListener('load', plusTard, { once: true });
+  }
+
   function parcours() {
     var p = $('#p-sante, #p-forme, #p-envol, #p-enfants');
     if (!p || p.m2) return; p.m2 = 1;
@@ -406,7 +431,7 @@
     /* 01 Ouverture : haut du tableau + médaillon réel dans l'anneau ; surtitre et titre dans le cartouche ; textes et appel dans le panneau ; socle */
     var hero = $('section.p-hero', p), tx = hero && $('.txt', hero);
     if (tx && !$('.m2-oh', hero)) {
-      var haut = decor('m2-oh'); haut.appendChild(el('span', 'm2-om'));
+      var haut = decor('m2-oh'), om = haut.appendChild(el('span', 'm2-om')); lune(om, PARC[p.id]);
       hero.insertBefore(haut, $('.wrap', hero));
       var ti = neuf(el('div'), 'm2-ot'), pa = neuf(el('div'), 'm2-op');
       var ey = $(':scope > .eyebrow', tx), h1 = $(':scope > h1, :scope > h2', tx);

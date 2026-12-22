@@ -586,14 +586,10 @@
 @M.m2-parc #tel-fin.m2-on .m2-ca::before{border-width:calc(50 * var(--u)) 0 calc(75 * var(--u))!important;border-image:var(--p-ca) 25.641% 0 38.462% 0 fill/calc(50 * var(--u)) 0 calc(75 * var(--u)) stretch!important}
 @M.m2-parc #tel-fin .m2-cb{aspect-ratio:1024/311}
 @M.m2-parc #tel-fin.m2-on .m2-cb{background-image:var(--p-cb)!important}
-@M.m2-eveil .m2-om{left:calc(313.0 * var(--u));top:calc(131.0 * var(--u));width:calc(394 * var(--u));--m2-med:url(/fond/m/med/eveil-384.webp)}
-@M.m2-hd.m2-eveil .m2-om{--m2-med:url(/fond/m/med/eveil-512.webp)}
-@M.m2-elan .m2-om{left:calc(339.0 * var(--u));top:calc(173.0 * var(--u));width:calc(338 * var(--u));--m2-med:url(/fond/m/med/elan-384.webp)}
-@M.m2-hd.m2-elan .m2-om{--m2-med:url(/fond/m/med/elan-512.webp)}
-@M.m2-envol .m2-om{left:calc(336.0 * var(--u));top:calc(282.0 * var(--u));width:calc(344 * var(--u));--m2-med:url(/fond/m/med/envol-384.webp)}
-@M.m2-hd.m2-envol .m2-om{--m2-med:url(/fond/m/med/envol-512.webp)}
-@M.m2-plume .m2-om{left:calc(338.0 * var(--u));top:calc(276.0 * var(--u));width:calc(336 * var(--u));--m2-med:url(/fond/m/med/plume-384.webp)}
-@M.m2-hd.m2-plume .m2-om{--m2-med:url(/fond/m/med/plume-512.webp)}
+@M.m2-eveil .m2-om{left:calc(313.0 * var(--u));top:calc(131.0 * var(--u));width:calc(394 * var(--u));--m2-med:url(/fond/m/lune/eveil.webp)}
+@M.m2-elan .m2-om{left:calc(339.0 * var(--u));top:calc(173.0 * var(--u));width:calc(338 * var(--u));--m2-med:url(/fond/m/lune/elan.webp)}
+@M.m2-envol .m2-om{left:calc(336.0 * var(--u));top:calc(282.0 * var(--u));width:calc(344 * var(--u));--m2-med:url(/fond/m/lune/envol.webp)}
+@M.m2-plume .m2-om{left:calc(338.0 * var(--u));top:calc(276.0 * var(--u));width:calc(336 * var(--u));--m2-med:url(/fond/m/lune/plume.webp)}
 @M.m2-parc .m2-rl{background:var(--p-rl) 50% 50%/100% auto repeat-y!important}
 
 /* 01 Ouverture : haut du tableau et vrai médaillon dans l'anneau ; surtitre et titre dans le cartouche ; textes et appel dans le panneau ; socle */
@@ -603,6 +599,9 @@
 @M.m2-parc section.p-hero :is(.moonbox,.moon){display:none!important}
 @M .m2-oh{position:relative!important}
 @M .m2-om{position:absolute;aspect-ratio:1;border-radius:50%;background:var(--m2-med) 50%/cover no-repeat}
+@M .m2-om{overflow:hidden;isolation:isolate}
+@M .m2-lv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;opacity:0;transition:opacity .45s ease}
+@M .m2-lv.m2-lv-on{opacity:1}
 @M.m2-parc .m2-ot{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
 @M.m2-parc .m2-ot>.eyebrow{display:block!important;margin:0 0 5px!important;font:700 .8125rem/1.3 var(--m-f-b)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--m-acc)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important}
 @M.m2-parc .m2-ot>:is(h1,h2){display:block!important;margin:0!important;padding:0!important;font:700 clamp(1.75rem,7.7vw,2.125rem)/1.1 var(--m-f-t)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important;text-wrap:balance}
