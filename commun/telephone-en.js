@@ -290,6 +290,9 @@
     e.preventDefault(); e.stopPropagation();
     var dp = b.getAttribute("data-pour");
     if (dp !== null && dp !== "") retenir(vu.hidden ? "" : vu.textContent.slice(T.choix.length), +dp, b.getAttribute("data-besoin"));
+    // une formule choisie dans « Tarifs » (parcours) est notée pour la demande, comme sur l'accueil
+    var df = b.getAttribute("data-formule");
+    if (df) { formule = { f: df, p: b.getAttribute("data-prix") || "" }; vf.textContent = A.foChoix + df; vf.hidden = false; }
     versFin();
   }, true);
 
