@@ -599,14 +599,14 @@
     /* 13 : le schéma dans le grand cadre ; titre et introduction dans leurs panneaux */
     var g = $('#grades', p), tr = g && $('.trio', g), tx = tr && $(':scope > .txt', tr), venn = tr && $('.venn.constel', tr);
     if (tr && tx) {
-      g.insertBefore(decor('m2-meth-voute'), $('.wrap', g));
+      /* voûte retirée sur téléphone : le cadre « La méthode » ouvre la page */
       var cadre = neuf(el('div'), 'm2-meth-cadre');
       tr.insertBefore(cadre, tr.firstChild);
       if (venn) cadre.appendChild(venn);
       var ti = neuf(el('div'), 'm2-meth-titre m2-cart');
       ti.appendChild(el('div', 'm2-o', { 'aria-hidden': 'true' }));
       $$(':scope > .eyebrow, :scope > h2', tx).forEach(function (x) { ti.appendChild(x); });
-      tr.insertBefore(ti, cadre.nextSibling);
+      tr.insertBefore(ti, cadre);
       neuf(tx, 'm2-meth-intro'); paresseux(tx);
       g.appendChild(paresseux(decor('m2-meth-relief')));
     }
