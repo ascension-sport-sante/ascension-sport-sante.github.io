@@ -98,10 +98,11 @@
 @M .som.sm .sm-tu{background:var(--m-bg)!important;border:1px solid var(--m-line)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;min-height:76px}
 @M .som.sm .sm-tu .km{width:58px!important;height:58px!important;flex:none;border:0!important;box-shadow:none!important;border-radius:50%!important;background:var(--m2-med) 50% 50%/112% no-repeat!important;overflow:hidden}
 @M .som.sm .sm-tu .km svg{display:none!important}
-@M .som.sm .sm-tu[data-id=sante]{--m2-med:url(/fond/medf/eveil.webp)}
-@M .som.sm .sm-tu[data-id=forme]{--m2-med:url(/fond/medf/elan.webp)}
-@M .som.sm .sm-tu[data-id=envol]{--m2-med:url(/fond/medf/envol.webp)}
-@M .som.sm .sm-tu[data-id=enfants]{--m2-med:url(/fond/medf/plume.webp)}
+/* médaillons du menu : chargés seulement quand le menu va s'ouvrir (m2-som posé au premier geste sur le bouton), pas à chaque page */
+@M.m2-som .som.sm .sm-tu[data-id=sante],@M .som.sm.on .sm-tu[data-id=sante]{--m2-med:url(/fond/medf/eveil.webp)}
+@M.m2-som .som.sm .sm-tu[data-id=forme],@M .som.sm.on .sm-tu[data-id=forme]{--m2-med:url(/fond/medf/elan.webp)}
+@M.m2-som .som.sm .sm-tu[data-id=envol],@M .som.sm.on .sm-tu[data-id=envol]{--m2-med:url(/fond/medf/envol.webp)}
+@M.m2-som .som.sm .sm-tu[data-id=enfants],@M .som.sm.on .sm-tu[data-id=enfants]{--m2-med:url(/fond/medf/plume.webp)}
 @M .som.sm .sm-tu .tx b{font:700 1.375rem/1.1 var(--m-f-t)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important}
 @M .som.sm .sm-tu .tx small{font:400 .9375rem/1.35 var(--m-f-b)!important;color:var(--m-ink2)!important;-webkit-text-fill-color:currentColor!important}
 @M .som.sm :is(.sm-l,.sm-pu){min-height:50px!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;border-color:var(--m-line)!important}
@@ -122,7 +123,8 @@
 /* 6. Pied de page sur pierre, socle en bas */
 @M footer.pied{background:transparent!important;color:var(--m-ink)!important;border:0!important;box-shadow:none!important;padding:28px var(--m-g) 0!important;margin:0!important;position:relative}
 @M footer.pied::before{content:none!important}
-@M footer.pied::after{content:""!important;display:block!important;position:static!important;width:calc(100% + var(--m-g) * 2);margin:24px calc(var(--m-g) * -1) 0;aspect-ratio:780/95;background:var(--m-socle) 50% 0/100% auto no-repeat!important;opacity:1!important;height:auto!important}
+/* l'ancien socle du pied n'est plus affiché (pied peint m2-pied) : pas de téléchargement avant m2.js */
+@M footer.pied::after{content:none!important;display:none!important}
 @M footer.pied :is(p,li,small,span,address){color:var(--m-ink2)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;font-family:var(--m-f-b)!important}
 @M footer.pied :is(h2,h3,h4,b,strong){color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important}
 @M footer.pied a{color:var(--m-link)!important;-webkit-text-fill-color:currentColor!important;min-height:44px;display:inline-flex;align-items:center}
@@ -190,7 +192,7 @@
 @M section.hero.hero-pro h1.eyebrow{display:block!important;width:auto!important;padding:0!important;background:none!important;border:0!important;font:inherit!important;color:var(--m-ink)!important}
 @M section.hero.hero-pro h1.eyebrow :is(.to-t,.to-t>b,.to-m,small)::before,@M section.hero.hero-pro h1.eyebrow :is(.to-t,.to-t>b,.to-m,small)::after{content:none!important;display:none!important}
 @M section.hero.hero-pro h1.eyebrow .to-t{display:block!important;text-align:center!important;background:none!important;padding:0!important;white-space:normal!important}
-@M section.hero.hero-pro h1.eyebrow .to-t>b{display:block!important;margin:0!important;font:600 clamp(1.325rem,6.33vw,1.58rem)/1.15 var(--m-f-t)!important;letter-spacing:.05em!important;text-transform:uppercase!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;background:none!important;white-space:normal!important}
+@M section.hero.hero-pro h1.eyebrow .to-t>b{display:block!important;margin:0!important;font:600 min(clamp(1.325rem,6.33vw,1.58rem),8.4vw)/1.15 var(--m-f-t)!important;letter-spacing:.05em!important;text-transform:uppercase!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;background:none!important;white-space:normal!important}
 @M section.hero.hero-pro h1.eyebrow .to-m{display:inline!important;font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important}
 @M section.hero.hero-pro h1.eyebrow small{display:block!important;position:static!important;text-align:center!important;margin:3px 0 0!important;font:600 .9375rem/1.35 var(--m-f-b)!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--m-red)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
 @M section.hero.hero-pro h1.eyebrow small span{display:inline!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important}
@@ -949,7 +951,7 @@
 @M.m2-meth .constel .c-med svg{display:none!important}
 @M.m2-meth .constel .c-astre:active .c-med{transform:scale(.94)!important}
 @M.m2-meth .constel .c-astre:focus-visible .c-med{outline:3px solid var(--m-acc)!important;outline-offset:3px!important}
-@M.m2-meth .constel .c-astre b{position:absolute!important;top:calc(100% + 5px)!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;display:block!important;margin:0!important;padding:3px 9px 4px!important;border-radius:3px!important;white-space:nowrap!important;font:700 .75rem/1.25 var(--m-f-b)!important;letter-spacing:.08em!important;text-transform:uppercase!important;opacity:1!important;text-shadow:none!important}
+@M.m2-meth .constel .c-astre b{position:absolute!important;top:calc(100% + 5px)!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;display:block!important;margin:0!important;padding:3px 9px 4px!important;border-radius:3px!important;white-space:nowrap!important;font:700 min(.75rem,3.75vw)/1.25 var(--m-f-b)!important;letter-spacing:.08em!important;text-transform:uppercase!important;opacity:1!important;text-shadow:none!important}
 @M.m2-meth .constel .c-astre:is([data-i="2"],[data-i="3"]) b{top:auto!important;bottom:calc(100% + 5px)!important}
 @J.m2-meth .constel .c-astre b{color:#7E1E17!important;-webkit-text-fill-color:currentColor!important;background:linear-gradient(180deg,#FFFBF1,#F1E5CB)!important;box-shadow:inset 0 0 0 1px rgba(126,30,23,.42),0 4px 10px -5px rgba(60,35,10,.5)!important}
 @N.m2-meth .constel .c-astre b{color:#F1D79A!important;-webkit-text-fill-color:currentColor!important;background:linear-gradient(180deg,#3A2817,#24180D)!important;box-shadow:inset 0 0 0 1px rgba(210,169,94,.8),0 4px 10px -5px rgba(0,0,0,.7)!important}
@@ -1183,6 +1185,16 @@
 @M.m2-qsj #p-coach :is(#sculpteur,#pourquoi-ascension)>.wrap>.philo-txt::before,@M.m2-qsj #p-coach :is(#sculpteur,#pourquoi-ascension)>.wrap>.philo-txt::after{content:none!important;display:none!important}
 @M.m2-qsj #p-coach :is(#sculpteur,#pourquoi-ascension)>.wrap>.philo-txt>p{margin:0!important;padding:0!important;max-width:none!important;font:400 1.0625rem/1.6 var(--m-f-b)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important;text-wrap:pretty;text-shadow:none!important;background:none!important;border:0!important}
 @M.m2-qsj #p-coach :is(#sculpteur,#pourquoi-ascension)>.wrap>.philo-txt>p :is(strong,b){font-weight:700!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+/* Téléchargements inutiles évités (téléphone seulement) : images de l'ordinateur appliquées avant que m2.js pose ses classes */
+@J body::after{background-image:none!important}
+@M #p-coach :is(#sculpteur,#pourquoi-ascension) .philo-vue{background-image:none!important}
+@M .legal-sec article.legal{background-image:none!important}
+/* lien d'évitement : caché hors écran jusqu'au clavier (les 4 pages santé n'avaient pas cette règle), cible de 44 px */
+@M a.aller{position:fixed!important;left:max(12px,env(safe-area-inset-left,0px))!important;top:-80px!important;z-index:200!important;padding:14px 20px!important;border-radius:12px!important;background:#C9A55C!important;color:#0C1222!important;font:700 1rem/1 var(--m-f-b)!important;text-decoration:none!important;box-shadow:0 10px 30px #0006!important}
+@M a.aller:focus{top:calc(10px + env(safe-area-inset-top,0px))!important}
+@M a.aller:focus{min-height:44px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important}
+/* sceau des citations la nuit : texte clair sur rouge sombre (contraste ≥ 4,5:1) */
+@N .washi-c .sceau{background:#8E2A22!important;color:#FFF4DF!important;-webkit-text-fill-color:currentColor!important}
 /*@/P2:qsj@*/
 /*@P2:pied@*/
 @VARS footer.pied | --pied-ident=p2/pied/ident, --pied-nav1=p2/pied/nav1, --pied-nav2=p2/pied/nav2, --pied-nav3=p2/pied/nav3, --pied-cta=p2/pied/cta, --pied-ment=p2/pied/ment, --pied-socle=p2/pied/socle

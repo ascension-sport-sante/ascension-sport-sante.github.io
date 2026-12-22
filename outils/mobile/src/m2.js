@@ -131,8 +131,12 @@
   function guetteMenu() {
     menu();
     d.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('.som-btn, .nv-menu-btn')) { setTimeout(menu, 0); setTimeout(menu, 80); setTimeout(menu, 300); }
+      if (e.target.closest && e.target.closest('.som-btn, .nv-menu-btn')) { H.classList.add('m2-som'); setTimeout(menu, 0); setTimeout(menu, 80); setTimeout(menu, 300); }
     }, true);
+    /* médaillons du menu : on les charge dès que le doigt (ou le clavier) approche du bouton, pas avant */
+    ['pointerdown', 'touchstart', 'focusin'].forEach(function (t) {
+      d.addEventListener(t, function (e) { if (e.target.closest && e.target.closest('.som-btn, .nv-menu-btn')) H.classList.add('m2-som'); }, { capture: true, passive: true });
+    });
     if ('MutationObserver' in window) {
       var mo = new MutationObserver(function () { var s = $('#sommaire'); if (s && $('.sm-corps', s)) menu(); });
       mo.observe(d.body, { childList: true });
@@ -160,7 +164,7 @@
     var vus = [], cibles = [$('footer.pied')].concat($$('main form'), $$('#tel-fin')).filter(Boolean);
     function maj() {
       var f = d.activeElement, saisie = f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName);
-      a.classList.toggle('m2-cache', scrollY < innerHeight * 0.6 || vus.length > 0 || !!saisie);
+      a.classList.toggle('m2-cache', f !== a && (scrollY < innerHeight * 0.6 || vus.length > 0 || !!saisie));
     }
     if ('IntersectionObserver' in window) {
       var o = new IntersectionObserver(function (es) {
@@ -380,7 +384,7 @@
     if (!o.liste) {
       z.setAttribute('role', 'region'); z.setAttribute('aria-roledescription', 'carrousel');
       if (!z.getAttribute('aria-label')) z.setAttribute('aria-label', o.nom || 'Citations');
-      it.forEach(function (f, i) { f.setAttribute('role', 'group'); f.setAttribute('aria-roledescription', o.un || 'citation'); f.setAttribute('aria-label', (i + 1) + ' sur ' + it.length); });
+      it.forEach(function (f, i) { if (f.tagName !== 'ARTICLE') f.setAttribute('role', 'group'); f.setAttribute('aria-roledescription', o.un || 'citation'); f.setAttribute('aria-label', (i + 1) + ' sur ' + it.length); });
     }
     var nav = el('div', 'm2-car');
     nav.innerHTML = '<button type="button" class="m2-car-b" data-d="-1">' + FL + '</button><span class="m2-car-n" aria-live="polite"></span><button type="button" class="m2-car-b" data-d="1">' + FL.replace('M15 5l-7 7 7 7', 'M9 5l7 7-7 7') + '</button>';
