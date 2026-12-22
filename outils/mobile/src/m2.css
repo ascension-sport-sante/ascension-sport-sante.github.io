@@ -578,14 +578,14 @@
 @M.m2-elan section.fusion.m2-on .m2-sb{background-image:var(--p-sb)!important}
 @M.m2-plume .m2-sb{aspect-ratio:1024/496}
 @M.m2-plume section.fusion.m2-on .m2-sb{background-image:var(--p-sb)!important}
-@M.m2-parc #tel-fin .m2-ct{min-height:calc(280 * var(--u))!important;padding:calc(120 * var(--u)) calc(180 * var(--u)) calc(44 * var(--u)) calc(180 * var(--u))!important}
-@M.m2-parc #tel-fin.m2-on .m2-ct::before{border-width:calc(151 * var(--u)) 0 calc(74 * var(--u))!important;border-image:var(--p-ct) 53.929% 0 26.429% 0 fill/calc(151 * var(--u)) 0 calc(74 * var(--u)) stretch!important}
-@M.m2-parc #tel-fin .m2-cf{min-height:calc(750 * var(--u))!important;padding:calc(64 * var(--u)) calc(117 * var(--u)) calc(65 * var(--u)) calc(117 * var(--u))!important}
-@M.m2-parc #tel-fin.m2-on .m2-cf::before{border-width:calc(110 * var(--u)) 0 calc(230 * var(--u))!important;border-image:var(--p-cf) 14.667% 0 30.667% 0 fill/calc(110 * var(--u)) 0 calc(230 * var(--u)) stretch!important}
-@M.m2-parc #tel-fin .m2-ca{min-height:calc(195 * var(--u))!important;padding:calc(43 * var(--u)) calc(117 * var(--u)) calc(48 * var(--u)) calc(117 * var(--u))!important}
-@M.m2-parc #tel-fin.m2-on .m2-ca::before{border-width:calc(50 * var(--u)) 0 calc(75 * var(--u))!important;border-image:var(--p-ca) 25.641% 0 38.462% 0 fill/calc(50 * var(--u)) 0 calc(75 * var(--u)) stretch!important}
-@M.m2-parc #tel-fin .m2-cb{aspect-ratio:1024/311}
-@M.m2-parc #tel-fin.m2-on .m2-cb{background-image:var(--p-cb)!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-ct{min-height:calc(280 * var(--u))!important;padding:calc(120 * var(--u)) calc(180 * var(--u)) calc(44 * var(--u)) calc(180 * var(--u))!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin.m2-on .m2-ct::before{border-width:calc(151 * var(--u)) 0 calc(74 * var(--u))!important;border-image:var(--p-ct) 53.929% 0 26.429% 0 fill/calc(151 * var(--u)) 0 calc(74 * var(--u)) stretch!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-cf{min-height:calc(750 * var(--u))!important;padding:calc(64 * var(--u)) calc(117 * var(--u)) calc(65 * var(--u)) calc(117 * var(--u))!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin.m2-on .m2-cf::before{border-width:calc(110 * var(--u)) 0 calc(230 * var(--u))!important;border-image:var(--p-cf) 14.667% 0 30.667% 0 fill/calc(110 * var(--u)) 0 calc(230 * var(--u)) stretch!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-ca{min-height:calc(195 * var(--u))!important;padding:calc(43 * var(--u)) calc(117 * var(--u)) calc(48 * var(--u)) calc(117 * var(--u))!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin.m2-on .m2-ca::before{border-width:calc(50 * var(--u)) 0 calc(75 * var(--u))!important;border-image:var(--p-ca) 25.641% 0 38.462% 0 fill/calc(50 * var(--u)) 0 calc(75 * var(--u)) stretch!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-cb{aspect-ratio:1024/311}
+@M:is(.m2-parc,.m2-meth) #tel-fin.m2-on .m2-cb{background-image:var(--p-cb)!important}
 @M.m2-eveil .m2-om{left:calc(313.0 * var(--u));top:calc(131.0 * var(--u));width:calc(394 * var(--u));--m2-med:url(/fond/m/lune/eveil.webp)}
 @M.m2-elan .m2-om{left:calc(339.0 * var(--u));top:calc(173.0 * var(--u));width:calc(338 * var(--u));--m2-med:url(/fond/m/lune/elan.webp)}
 @M.m2-envol .m2-om{left:calc(336.0 * var(--u));top:calc(282.0 * var(--u));width:calc(344 * var(--u));--m2-med:url(/fond/m/lune/envol.webp)}
@@ -732,7 +732,7 @@
 
 /* Fenêtre commune (détail d'une formule) : thème du site, titre 28, croix 44, défilement interne */
 @M.m2-dlg-on,@M.m2-dlg-on body{overflow:hidden!important}
-@M dialog.m2-dlg{position:fixed!important;inset:0!important;margin:auto!important;box-sizing:border-box;width:min(calc(100vw - 28px),560px)!important;max-width:none!important;height:auto!important;max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;padding:0!important;border:1px solid var(--m-line)!important;border-radius:14px!important;background:var(--m-surf)!important;color:var(--m-ink)!important;box-shadow:0 24px 60px -20px rgba(20,10,5,.6)!important;overflow:hidden!important;display:none!important;flex-direction:column;opacity:1!important;transform:none!important;z-index:2147483000}
+@M dialog.m2-dlg{position:fixed!important;inset:0!important;margin:auto!important;box-sizing:border-box;width:min(calc(100vw - 28px),560px)!important;max-width:none!important;height:fit-content!important;max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;padding:0!important;border:1px solid var(--m-line)!important;border-radius:14px!important;background:var(--m-surf)!important;color:var(--m-ink)!important;box-shadow:0 24px 60px -20px rgba(20,10,5,.6)!important;overflow:hidden!important;display:none!important;flex-direction:column;opacity:1!important;transform:none!important;z-index:2147483000}
 @M dialog.m2-dlg[open]{display:flex!important}
 @M dialog.m2-dlg::backdrop{background:rgba(18,12,6,.58)}
 @M .m2-dlg-h{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 12px 12px 20px;border-bottom:1px solid var(--m-line)}
@@ -794,15 +794,15 @@
 
 
 /* Je vous rappelle : titre dans le cartouche ; introduction et formulaire réel dans le grand panneau ; appel et mention du crédit d'impôt dans le second ; écritoire en bas */
-@M.m2-parc #tel-fin .m2-ct{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important}
-@M.m2-parc #tel-fin .m2-ct>.eyebrow{display:none!important}
-@M.m2-parc #tel-fin .m2-ct>h2{margin:0!important;font:700 clamp(1.625rem,7.4vw,2rem)/1.12 var(--m-f-t)!important;text-align:center!important}
-@M.m2-parc #tel-fin .m2-cf>p.body{margin:0 0 14px!important;font:400 1.0625rem/1.5 var(--m-f-b)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important}
-@M.m2-parc #tel-fin .m2-cf form.tf-form{text-align:left!important}
-@M.m2-parc #tel-fin .m2-cf :is(.tf-lead,.tf-prix,.garantie,.r-ici-n,.tf-choix){text-align:center!important;justify-content:center!important}
-@M.m2-parc #tel-fin .m2-ca{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important}
-@M.m2-parc #tel-fin .m2-ca .r-appel{justify-content:center!important;margin:0!important}
-@M.m2-parc #tel-fin .m2-ca .tf-note{margin:0!important;font:400 .875rem/1.5 var(--m-f-b)!important;color:var(--m-ink2)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-ct{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-ct>.eyebrow{display:none!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-ct>h2{margin:0!important;font:700 clamp(1.625rem,7.4vw,2rem)/1.12 var(--m-f-t)!important;text-align:center!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-cf>p.body{margin:0 0 14px!important;font:400 1.0625rem/1.5 var(--m-f-b)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-cf form.tf-form{text-align:left!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-cf :is(.tf-lead,.tf-prix,.garantie,.r-ici-n,.tf-choix){text-align:center!important;justify-content:center!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-ca{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-ca .r-appel{justify-content:center!important;margin:0!important}
+@M:is(.m2-parc,.m2-meth) #tel-fin .m2-ca .tf-note{margin:0!important;font:400 .875rem/1.5 var(--m-f-b)!important;color:var(--m-ink2)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important}
 
 
 /* Tablettes : colonne centrée, mêmes proportions qu'un grand téléphone */
@@ -810,3 +810,291 @@
 
 @M section.hero.hero-pro .h-txt{min-width:0!important;max-width:100%!important}
 @M section.hero.hero-pro :is(ul.h-conf li,ul.h-conf a,.actions .btn){white-space:normal!important;max-width:100%}
+
+
+/* 9. Pages Tarifs, Méthode, Qui suis-je (lots 06 à 08) : bandes du tableau empilées ; les milieux unis se répètent (jamais étirés),
+   cadres, anneaux, rameaux et décors gardent l'échelle exacte du tableau (--u = largeur / 1024). Pièces générées : outils/mobile/pieces. */
+@M :is(#p-tarifs,#p-methode,#p-coach){--W:min(100vw,600px);--u:calc(var(--W) / 1024)}
+@M.m2-p2 .m2-9{position:relative!important;isolation:isolate!important;box-sizing:border-box!important;display:block!important;width:auto!important;max-width:none!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:center!important}
+@M.m2-p2 .m2-9::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border-style:solid!important;border-color:transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;opacity:1!important;transform:none!important;pointer-events:none!important}
+@M.m2-p2 .m2-9::after{content:none!important;display:none!important}
+@M.m2-p2 .m2-fx{display:block!important;width:100%!important;pointer-events:none}
+@M.m2-p2 :is(#p-tarifs,#p-methode,#p-coach) :is(section,.wrap,.txt,.tf3,.lunes,.lunes-g):not(.m2-9){display:block!important;position:relative!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;grid-template-columns:none!important}
+@M.m2-p2 :is(#p-tarifs,#p-methode,#p-coach) :is(.wrap,.txt,.tf3,.lunes,.lunes-g):not(.m2-9)::before,@M.m2-p2 :is(#p-tarifs,#p-methode,#p-coach) :is(.wrap,.txt,.tf3,.lunes,.lunes-g):not(.m2-9)::after{content:none!important;display:none!important}
+@M.m2-p2 nav.tel-som{display:none!important}
+/* fil d'Ariane : lu par les lecteurs d'écran, visible quand on y arrive au clavier */
+@M.m2-p2 section.p-hero nav.fil{position:absolute!important;top:0;left:0;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+@M.m2-p2 section.p-hero nav.fil:focus-within{top:8px!important;left:12px!important;z-index:5!important;width:auto!important;height:auto!important;margin:0!important;padding:6px 12px!important;overflow:visible!important;clip:auto!important;clip-path:none!important;border-radius:6px!important;background:#F6EBD3!important;box-shadow:0 2px 10px rgba(0,0,0,.25)!important}
+@M.m2-p2 section.p-hero nav.fil:focus-within a{color:#5A2A1E!important}
+/* titres dans les cartouches */
+@M.m2-p2 .m2-cart{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important}
+@M.m2-p2 .m2-cart>.eyebrow{display:block!important;margin:0 0 5px!important;font:700 .8125rem/1.3 var(--m-f-b)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--m-acc)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important}
+@M.m2-p2 .m2-cart>:is(h1,h2){display:block!important;margin:0!important;padding:0!important;font:700 clamp(1.75rem,7.7vw,2.125rem)/1.1 var(--m-f-t)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important;text-wrap:balance}
+@M.m2-p2 .m2-cart>p{margin:8px 0 0!important;font:400 1.0625rem/1.5 var(--m-f-b)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important;text-wrap:pretty}
+@M.m2-p2 .m2-cart>svg{display:none!important}
+/* repli commun (sommaires, conditions) */
+@M.m2-p2 .m2-repli>summary{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px;min-height:48px!important;margin:0!important;padding:4px 30px!important;list-style:none!important;cursor:pointer;background:none!important;border:0!important;font:700 1.0625rem/1.3 var(--m-f-b)!important;color:var(--m-link)!important;-webkit-text-fill-color:currentColor!important;text-decoration:underline 1.5px!important;text-underline-offset:5px;text-align:center!important}
+@M.m2-p2 .m2-repli>summary::-webkit-details-marker{display:none}
+@M.m2-p2 .m2-repli>summary::before{content:none!important;display:none!important}
+@M.m2-p2 .m2-repli>summary::after{content:""!important;display:block!important;position:static!important;flex:none;width:9px!important;height:9px!important;margin:-4px 0 0!important;border:solid currentColor!important;border-width:0 2px 2px 0!important;background:none!important;transform:rotate(45deg)!important;transition:transform .2s ease}
+@M.m2-p2 .m2-repli[open]>summary::after{transform:translateY(4px) rotate(-135deg)!important}
+@media (prefers-reduced-motion:reduce){@M.m2-p2 .m2-repli>summary::after{transition:none!important}}
+
+/* Tarifs : ciel et mer, cartouche aux rameaux, quatre plaques de couleur (anneau du tableau + médaillon réel), panneaux d'informations, socle */
+@M.m2-tar #tarifs{overflow:hidden!important}
+@M.m2-tar .m2-tar-titre>.m2-cart{position:relative;z-index:1}
+@M.m2-tar h2.lunes-titre{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+@M.m2-tar :is(.lunes-aide,.lunes-tabs){display:none!important}
+/* une plaque par formule : texte sur la plaque, couleurs selon la plaque */
+@M.m2-tar article.m2-tr{--tc:#FFF4DF;--tc2:#F1E2C4;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:0!important;height:auto!important;min-width:0!important;cursor:auto!important;text-align:center!important;opacity:1!important;transform:none!important;color:var(--tc)!important}
+@J.m2-tar article.m2-tr:is(.m2-tar-eclat,.m2-tar-zenith){--tc:#281B16;--tc2:#4A3527}
+@M.m2-tar article.m2-tr>:is(img.lune-m,.o-k,.lune-tag,.lune-cadeau,ul){display:none!important}
+@M.m2-tar article.m2-tr>*{position:relative;z-index:1;max-width:100%!important;margin:0!important;text-align:center!important;color:var(--tc)!important;-webkit-text-fill-color:currentColor!important}
+@M.m2-tar article.m2-tr{padding-right:max(22px,calc(52 * var(--u)))!important}
+@M.m2-tar article.m2-tr .m2-tk{position:absolute!important;z-index:0!important;left:calc((124 - var(--kx)) * var(--u))!important;top:50%!important;width:calc(var(--ks) * var(--u))!important;aspect-ratio:1;margin:calc(var(--ky) * var(--u) * -1) 0 0!important;isolation:isolate;pointer-events:none}
+@M.m2-tar article.m2-tr .m2-tk::before{content:"";position:absolute;left:calc((var(--kix) - var(--kri) - 2) * var(--u));top:calc((var(--kiy) - var(--kri) - 2) * var(--u));width:calc((var(--kri) * 2 + 4) * var(--u));aspect-ratio:1;border-radius:50%;background:var(--m2-med) 50% 50%/108% no-repeat}
+@M.m2-tar article.m2-tr.m2-on .m2-tk::after{content:"";position:absolute;inset:0;background:var(--tar-ann) 0 0/100% 100% no-repeat}
+@M.m2-tar .m2-tar-aube{--m2-med:url(/fond/medf/aube.webp)}
+@M.m2-tar .m2-tar-eclat{--m2-med:url(/fond/medf/eclat.webp)}
+@M.m2-tar .m2-tar-zenith{--m2-med:url(/fond/medf/zenith.webp)}
+@M.m2-tar .m2-tar-eclipse{--m2-med:url(/fond/medf/eclipse.webp)}
+@M.m2-tar article.m2-tr .lune-badge{display:inline-block!important;order:-1;margin:0 0 6px!important;padding:3px 12px 4px!important;border-radius:999px!important;background:#8E3028!important;border:1px solid #C99A4E!important;box-shadow:none!important;font:700 .8125rem/1.25 var(--m-f-b)!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#FFF4DF!important;-webkit-text-fill-color:#FFF4DF!important;position:static!important;transform:none!important}
+@M.m2-tar article.m2-tr .lune-badge::before,@M.m2-tar article.m2-tr .lune-badge::after{content:none!important}
+@M.m2-tar article.m2-tr h3{font:700 1.75rem/1.1 var(--m-f-t)!important;color:var(--tc)!important}
+@M.m2-tar article.m2-tr .lune-nom{margin:2px 0 8px!important;font:600 1rem/1.35 var(--m-f-b)!important;color:var(--tc2)!important;-webkit-text-fill-color:currentColor!important}
+@M.m2-tar article.m2-tr .lune-nom sup{font-size:.7em}
+@M.m2-tar article.m2-tr .lune-p{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:baseline!important;gap:0 8px!important;font:400 1rem/1.3 var(--m-f-b)!important;background:none!important;border:0!important;padding:0!important}
+@M.m2-tar article.m2-tr .lune-p b{font:700 2.25rem/1 var(--m-f-t)!important;color:var(--tc)!important;font-variant-numeric:lining-nums}
+@M.m2-tar article.m2-tr .lune-p b small{font-size:.62em!important;margin-left:1px;color:inherit!important;-webkit-text-fill-color:currentColor!important}
+@M.m2-tar article.m2-tr .lune-p span{color:var(--tc2)!important;-webkit-text-fill-color:currentColor!important}
+@M.m2-tar article.m2-tr .lune-v{margin:4px 0 12px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font:400 .9688rem/1.4 var(--m-f-b)!important;color:var(--tc2)!important}
+@M.m2-tar article.m2-tr .lune-v b{font-weight:700!important;color:var(--tc)!important}
+@M.m2-tar article.m2-tr .lune-v::before,@M.m2-tar article.m2-tr .lune-v::after{content:none!important}
+@M.m2-tar .m2-tr-act{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;width:100%!important}
+@M.m2-tar .m2-tr-act a.btn{width:100%!important;max-width:300px!important;box-sizing:border-box!important;min-height:50px!important;padding:6px 14px!important;margin:0!important;text-align:center!important;white-space:normal!important;font-size:1rem!important;line-height:1.25!important}
+@M.m2-tar .m2-tr-act a.btn::before,@M.m2-tar .m2-tr-act a.btn::after{content:none!important}
+@M.m2-tar .m2-tr-act button.lune-voir{display:inline-flex!important;align-items:center;align-self:center;min-height:44px!important;margin:0!important;padding:0 2px!important;background:none!important;border:0!important;box-shadow:none!important;font:700 1rem/1.3 var(--m-f-b)!important;color:var(--tc)!important;-webkit-text-fill-color:currentColor!important;text-decoration:underline 1.5px!important;text-underline-offset:5px;cursor:pointer}
+@M.m2-tar .m2-tr-act button.lune-voir::before,@M.m2-tar .m2-tr-act button.lune-voir::after{content:none!important}
+/* panneaux d'informations : mêmes plaques, texte centré */
+@M.m2-tar .m2-tar-infos{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;text-align:center!important}
+@M.m2-tar .m2-tar-infos>*{max-width:100%!important;margin:0!important;text-align:center!important}
+@M.m2-tar .m2-tar-infos :is(p,li){color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important}
+@M.m2-tar p.tf-court{font:400 .9375rem/1.5 var(--m-f-b)!important;color:var(--m-ink2)!important}
+@M.m2-tar p.sap-sceau{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font:400 .9375rem/1.45 var(--m-f-b)!important}
+@M.m2-tar p.sap-sceau::before,@M.m2-tar p.sap-sceau::after{content:none!important}
+@M.m2-tar p.sap-sceau svg{width:40px!important;height:40px!important;flex:none;color:var(--m-acc)!important}
+@M.m2-tar p.sap-sceau b{display:block;font-weight:700!important}
+@M.m2-tar aside.ai-boite{display:block!important;width:100%!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+@M.m2-tar .m2-tar-infos :is(p,h3){text-align:center!important}
+@M.m2-tar aside.ai-boite *{background-image:none!important;box-shadow:none!important}
+@M.m2-tar aside.ai-boite :is(*)::before,@M.m2-tar aside.ai-boite :is(*)::after{content:none!important}
+@M.m2-tar aside.ai-boite :is(.ai-tete,.ai-ex,.ai-r,.ai-plus,.ai-l){background:none!important;border:0!important;padding:0!important;margin:0!important;border-radius:0!important}
+@M.m2-tar aside.ai-boite h3{margin:0!important;font:700 clamp(1.5rem,6.6vw,1.75rem)/1.15 var(--m-f-t)!important;text-align:center!important;text-wrap:balance}
+@M.m2-tar aside.ai-boite .ai-lead{font:700 1.125rem/1.4 var(--m-f-b)!important;color:var(--m-red)!important;-webkit-text-fill-color:currentColor!important}
+@M.m2-tar aside.ai-boite .ai-intro,@M.m2-tar aside.ai-boite .ai-cond{font:400 1rem/1.5 var(--m-f-b)!important}
+@M.m2-tar aside.ai-boite .ai-cond{font-size:.9375rem!important;color:var(--m-ink2)!important}
+@M.m2-tar aside.ai-boite .ai-ex{display:block!important;width:100%!important;max-width:340px!important;margin:4px auto!important}
+@M.m2-tar aside.ai-boite .ai-ex-t{margin:0 0 4px!important;font:700 .9375rem/1.35 var(--m-f-b)!important;color:var(--m-acc)!important;-webkit-text-fill-color:currentColor!important}
+@M.m2-tar aside.ai-boite .ai-r{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:12px!important;padding:8px 2px!important;border-top:1px solid var(--m-line)!important;text-align:left!important}
+@M.m2-tar aside.ai-boite .ai-r span{font:400 1rem/1.35 var(--m-f-b)!important;color:var(--m-ink)!important;text-align:left!important}
+@M.m2-tar aside.ai-boite .ai-r b{flex:none;font:700 1.25rem/1 var(--m-f-t)!important;color:var(--m-ink)!important;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+@M.m2-tar aside.ai-boite .ai-r3{border-top:1.5px solid var(--m-acc)!important}
+@M.m2-tar aside.ai-boite .ai-r3 :is(span,b){font-weight:700!important;color:var(--m-red)!important}
+@M.m2-tar aside.ai-boite .ai-r3 b{font-size:1.5rem!important}
+@M.m2-tar :is(aside.ai-boite details.ai-plus,details.tf-cond){width:100%!important}
+@M.m2-tar :is(.ai-l,.tf-cond)>*:not(summary){text-align:left!important}
+@M.m2-tar aside.ai-boite .ai-l{list-style:none!important;display:flex!important;flex-direction:column!important;gap:10px!important;padding:6px 0 0!important}
+@M.m2-tar aside.ai-boite .ai-l li{margin:0!important;padding:0!important;font:400 1rem/1.5 var(--m-f-b)!important;text-align:left!important}
+@M.m2-tar aside.ai-boite .ai-pied,@M.m2-tar details.tf-cond p{margin:10px 0 0!important;font:400 .9375rem/1.55 var(--m-f-b)!important;color:var(--m-ink2)!important;text-align:left!important}
+@M.m2-tar details.tf-cond p span{display:block}
+@M.m2-tar p.tf-faq{font:400 1rem/1.45 var(--m-f-b)!important}
+@M.m2-tar p.tf-faq a{display:inline-flex;align-items:center;min-height:44px;font-weight:700!important;color:var(--m-link)!important;-webkit-text-fill-color:currentColor!important;text-decoration:underline 1.5px!important;text-underline-offset:5px}
+/* Méthode (lot 06) : voûte, grand cadre (schéma réel), cartouches aux rameaux, panneaux ; pont et anneau de l'étape ; rangées-liens des quatre parcours ; galerie des vertus ; frises */
+@M.m2-meth #p-methode :is(.trio,.sec-head,.voies,.m-code):not(.m2-9){display:block!important;position:relative!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;grid-template-columns:none!important;opacity:1!important}
+@M.m2-meth #p-methode :is(.trio,.sec-head,.voies,.m-code,.medecin):not(.m2-9)::before,@M.m2-meth #p-methode :is(.trio,.sec-head,.voies,.m-code,.medecin)::after{content:none!important;display:none!important}
+@M.m2-meth #p-methode>section:not(#tel-fin){overflow:hidden!important}
+@M.m2-meth #code .depli{display:none!important}
+/* Je vous rappelle : la même écritoire que sur les pages des parcours */
+@VARS #p-methode | --p-ct=p1/rappel/c-titre, --p-cf=p1/rappel/c-form, --p-ca=p1/rappel/c-appel, --p-cb=p1/rappel/c-bas
+@M.m2-meth #tel-fin{display:block!important;position:relative!important;min-height:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+@M.m2-meth #tel-fin::before,@M.m2-meth #tel-fin::after{content:none!important;display:none!important}
+@M.m2-meth #tel-fin>.wrap{display:block!important;position:static!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;text-align:center!important;grid-template-columns:none!important}
+@M.m2-meth #tel-fin :is(.wrap,form)::before,@M.m2-meth #tel-fin :is(.wrap,.sec-head,form)::after{content:none!important;display:none!important}
+@M.m2-meth #p-methode .rv{opacity:1!important;transform:none!important;filter:none!important}
+@M.m2-meth #p-methode :is(.pst,.pst-tel,.frise-aide,.pil-fen,.meth-indice){display:none!important}
+@M.m2-meth #p-methode .m2-9 :is(p,li,small,h3,h4){text-shadow:none!important}
+/* textes des panneaux : centrés, couleur du thème */
+@M.m2-meth :is(.m2-meth-intro,.m2-meth-galerie,.m2-meth-ordo,.m2-meth-expl,.m2-meth-intro4){display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important}
+@M.m2-meth :is(.m2-meth-intro,.m2-meth-galerie,.m2-meth-intro4)>p.body{max-width:34em!important;margin:0!important;padding:0!important;font:400 1.0625rem/1.55 var(--m-f-b)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important;text-wrap:pretty;background:none!important}
+@M.m2-meth .m2-9 p.body :is(strong,b,.kw,.rp-cle){font-weight:700!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+@M.m2-meth .m2-9 p.body :is(span){background:none!important;font-style:normal!important}
+@M.m2-meth .m2-meth-titre h2 em{display:block!important;font-style:normal!important;color:var(--m-red)!important;-webkit-text-fill-color:currentColor!important}
+@M.m2-meth .m2-cart{position:relative}
+@M.m2-meth .m2-cart>:not(.m2-o){position:relative;z-index:1}
+
+/* 13 : le schéma « Vous » dans le grand cadre, immobile (lisible et facile à toucher), médaillons réels, noms sur leur plaquette */
+@M.m2-meth #grades{padding:0!important}
+@M.m2-meth #grades>.wrap{padding:0!important;margin:0!important;max-width:none!important}
+@M.m2-meth #grades .trio{display:flex!important;flex-direction:column!important}
+@M.m2-meth #grades ol.pillars{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+@M.m2-meth .m2-meth-cadre{display:flex!important;align-items:center!important;justify-content:center!important}
+@M.m2-meth .m2-meth-cadre .venn.constel{--S:min(calc(720 * var(--u)),296px);--R:calc(var(--S) * .34);--M:calc(var(--S) * .27);position:relative!important;width:var(--S)!important;height:var(--S)!important;max-width:none!important;margin:0 auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;opacity:1!important}
+@M.m2-meth .constel :is(.c-rot,.c-droit,.c-flotte){animation:none!important;transform:none!important}
+@M.m2-meth .constel .c-astre{width:var(--M)!important;height:var(--M)!important;margin:calc(var(--M) / -2) 0 0 calc(var(--M) / -2)!important;transform:rotate(var(--a)) translateY(calc(var(--R) * -1)) rotate(calc(var(--a) * -1))!important;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:0!important}
+@M.m2-meth .constel .c-flotte::before{content:none!important;display:none!important}
+@M.m2-meth .constel .c-med{display:block!important;width:100%!important;height:100%!important;border-radius:50%!important;overflow:hidden!important;background:var(--m2-med) 50% 50%/100% no-repeat!important;box-shadow:0 6px 12px -5px rgba(30,14,4,.6)!important;filter:none!important;opacity:1!important;transform:none!important;animation:none!important;transition:transform .15s ease!important}
+@M.m2-meth .constel .c-med svg{display:none!important}
+@M.m2-meth .constel .c-astre:active .c-med{transform:scale(.94)!important}
+@M.m2-meth .constel .c-astre:focus-visible .c-med{outline:3px solid var(--m-acc)!important;outline-offset:3px!important}
+@M.m2-meth .constel .c-astre b{position:absolute!important;top:calc(100% + 5px)!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;display:block!important;margin:0!important;padding:3px 9px 4px!important;border-radius:3px!important;white-space:nowrap!important;font:700 .75rem/1.25 var(--m-f-b)!important;letter-spacing:.08em!important;text-transform:uppercase!important;opacity:1!important;text-shadow:none!important}
+@M.m2-meth .constel .c-astre:is([data-i="2"],[data-i="3"]) b{top:auto!important;bottom:calc(100% + 5px)!important}
+@J.m2-meth .constel .c-astre b{color:#7E1E17!important;-webkit-text-fill-color:currentColor!important;background:linear-gradient(180deg,#FFFBF1,#F1E5CB)!important;box-shadow:inset 0 0 0 1px rgba(126,30,23,.42),0 4px 10px -5px rgba(60,35,10,.5)!important}
+@N.m2-meth .constel .c-astre b{color:#F1D79A!important;-webkit-text-fill-color:currentColor!important;background:linear-gradient(180deg,#3A2817,#24180D)!important;box-shadow:inset 0 0 0 1px rgba(210,169,94,.8),0 4px 10px -5px rgba(0,0,0,.7)!important}
+@M.m2-meth .constel .c-sceau{width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;margin:0!important;padding:.5em .62em .56em!important;font-size:calc(var(--S) * .068)!important;line-height:1!important;white-space:nowrap!important;opacity:1!important}
+@media (prefers-reduced-motion:reduce){@M.m2-meth .constel *{animation:none!important}}
+/* fenêtre d'un médaillon : son image, puis le texte du pilier */
+@M .m2-dlg-b .m2-dlg-med{display:block!important;width:104px;height:104px;margin:0 auto 14px!important;border-radius:50%;background:var(--m2-med) 50% 50%/100% no-repeat!important;box-shadow:0 6px 12px -6px rgba(30,14,4,.6)}
+@M .m2-dlg-b .pil-src{font-size:.9375rem!important;color:var(--m-ink2)!important}
+@M .m2-dlg-b .pil-src cite{font-style:italic!important}
+
+/* 14 : le médaillon de l'étape affichée, dans l'anneau du pont */
+@M.m2-meth .m2-meth-pont{position:relative}
+@J.m2-meth .m2-pm{--px:511.5;--py:113.5;--pr:74.5}
+@N.m2-meth .m2-pm{--px:511.5;--py:109.5;--pr:76.5}
+@M.m2-meth .m2-pm{position:absolute;left:calc((var(--px) - var(--pr)) * var(--u));top:calc((var(--py) - var(--pr)) * var(--u));width:calc(var(--pr) * 2 * var(--u));aspect-ratio:1;border-radius:50%}
+@M.m2-meth .m2-meth-pont.m2-on .m2-pm{background:var(--m2-med) 50% 50%/108% no-repeat}
+@M.m2-meth .m2-pm.m2-pm-ch{animation:m2-pm .32s ease-out}
+@keyframes m2-pm{from{opacity:.25;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){@M.m2-meth .m2-pm.m2-pm-ch{animation:none}}
+/* introduction, puis les cinq étapes une à une (glissé ou boutons) */
+@M.m2-meth .m2-meth-galerie>p.body{margin:0 0 16px!important}
+@M.m2-meth .m2-meth-galerie>p.body .rp-sous{font-weight:700!important}
+@M.m2-meth .m2-car-z{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;list-style:none!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:none!important;mask:none!important;grid-template-columns:none!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;border-radius:4px}
+@M.m2-meth .m2-car-z::-webkit-scrollbar{display:none}
+@M.m2-meth .m2-car-z::before,@M.m2-meth .m2-car-z::after{content:none!important;display:none!important}
+@M.m2-meth .m2-car-z:focus-visible{outline:2px solid var(--m-acc)!important;outline-offset:4px}
+@M.m2-meth .m2-car-z>*{flex:0 0 100%!important;width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:0 8px!important;scroll-snap-align:center;scroll-snap-stop:always;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;opacity:1!important;transform:none!important;filter:none!important;text-align:center!important}
+@M.m2-meth .m2-car-z>*::before,@M.m2-meth .m2-car-z>*::after{content:none!important;display:none!important}
+@M.m2-meth ol.chemin>li.etape{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important}
+@M.m2-meth ol.chemin>li.etape>.k{display:none!important}
+@M.m2-meth ol.chemin .et-t{display:block!important;position:static!important;width:auto!important;max-width:30em!important;margin:0 auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;text-align:center!important}
+@M.m2-meth ol.chemin .et-t small{display:block!important;margin:0 0 4px!important;font:700 .8125rem/1.3 var(--m-f-b)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--m-acc)!important;-webkit-text-fill-color:currentColor!important}
+@M.m2-meth ol.chemin .et-t h3{margin:0 0 6px!important;font:700 1.5rem/1.15 var(--m-f-t)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-wrap:balance}
+@M.m2-meth ol.chemin .et-t p{margin:0!important;font:400 1.0625rem/1.5 var(--m-f-b)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-wrap:pretty}
+@M.m2-meth .m2-meth-galerie .m2-car,@M.m2-meth .m2-meth-galerie4 .m2-car{margin:14px 0 0!important}
+/* ordonnance */
+@M.m2-meth .m2-meth-ordo>.k{display:none!important}
+@M.m2-meth .m2-meth-ordo>p{max-width:32em!important;margin:0!important;font:400 1.0625rem/1.5 var(--m-f-b)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important}
+@M.m2-meth .m2-meth-ordo>p b{display:block!important;margin:0 0 4px!important;font:700 1.25rem/1.25 var(--m-f-t)!important;color:var(--m-ink)!important}
+@M.m2-meth .m2-meth-ordo a.lien-in,@M.m2-meth .m2-meth-expl a.lien-in{display:inline-flex!important;align-items:center!important;min-height:44px!important;margin:2px 0 -10px!important;font-weight:700!important;color:var(--m-link)!important;-webkit-text-fill-color:currentColor!important;text-decoration:underline 1.5px!important;text-underline-offset:4px;background:none!important}
+@M.m2-meth .m2-meth-ordo a.lien-in{display:flex!important;justify-content:center!important}
+@M.m2-meth :is(.m2-meth-ordo,.m2-meth-expl) a.lien-in::before,@M.m2-meth :is(.m2-meth-ordo,.m2-meth-expl) a.lien-in::after{content:none!important}
+
+/* 15 : une rangée = un vrai lien ; médaillon réel sous l'anneau du tableau, texte au centre de la plaque, bouton rond rouge */
+@M.m2-meth #accompagnements .voies{display:flex!important;flex-direction:column!important;gap:0!important}
+@M.m2-meth a.m2-vr{--bt:max(calc(72 * var(--u)),1.55rem);display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:2px!important;width:auto!important;height:auto!important;text-align:center!important;text-decoration:none!important;color:var(--m-ink)!important;opacity:1!important;transform:none!important;filter:none!important;-webkit-tap-highlight-color:transparent}
+@M.m2-meth a.m2-vr>:is(.k,.voie-go,.voie-act){display:none!important}
+@M.m2-meth a.m2-vr:focus-visible{outline:2px solid var(--m-acc)!important;outline-offset:-8px!important}
+@M.m2-meth a.m2-vr h3{margin:0!important;font:700 1.5rem/1.1 var(--m-f-t)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important}
+@M.m2-meth a.m2-vr>p{margin:0!important;font:400 .96875rem/1.42 var(--m-f-b)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important;text-wrap:pretty}
+@M.m2-meth a.m2-vr>p :is(b,strong){font-weight:700!important;color:inherit!important}
+@M.m2-meth a.m2-vr>p .voie-plus{display:inline!important}
+@M.m2-meth a.m2-vr .m2-tk{position:absolute!important;z-index:0!important;left:calc((155 - var(--kx)) * var(--u))!important;top:50%!important;width:calc(var(--ks) * var(--u))!important;aspect-ratio:1;margin:calc(var(--ky) * var(--u) * -1) 0 0!important;isolation:isolate;pointer-events:none}
+@M.m2-meth a.m2-vr .m2-tk::before{content:"";position:absolute;left:calc((var(--kix) - var(--kri) - 2) * var(--u));top:calc((var(--kiy) - var(--kri) - 2) * var(--u));width:calc((var(--kri) * 2 + 4) * var(--u));aspect-ratio:1;border-radius:50%;background:var(--m2-med) 50% 50%/108% no-repeat}
+@M.m2-meth a.m2-vr.m2-on .m2-tk::after{content:"";position:absolute;inset:0;background:var(--meth-ann) 0 0/100% 100% no-repeat}
+@M.m2-meth #accompagnements a.m2-vr .m2-sc{position:absolute;z-index:2;display:block;right:calc(137 * var(--u) - var(--bt) / 2);top:50%;width:var(--bt);height:var(--bt);box-sizing:border-box;transform:translateY(-50%);border-radius:50%;border:max(1.5px,calc(4.5 * var(--u))) solid transparent;background:radial-gradient(circle at 34% 28%,rgba(255,190,170,.38),rgba(255,190,170,0) 42%) padding-box,radial-gradient(circle at 70% 76%,rgba(70,8,6,.32),rgba(70,8,6,0) 46%) padding-box,radial-gradient(circle at 28% 70%,rgba(120,20,16,.22),rgba(120,20,16,0) 30%) padding-box,radial-gradient(circle at 50% 45%,#A8392F,#8C2C24 60%,#73211B) padding-box,conic-gradient(from 200deg,#6E5426,#C9A65E 16%,#F0DA9C 26%,#A9843F 42%,#6E5426 58%,#B8954F 74%,#E3C885 86%,#6E5426) border-box;box-shadow:inset 0 1px 1.5px rgba(255,214,190,.45),inset 0 -1.5px 2.5px rgba(50,8,6,.5),-1px 2px 2.5px rgba(45,25,10,.42),-2px 4px 7px -2px rgba(45,25,10,.32)}
+@M.m2-meth #accompagnements a.m2-vr .m2-sc svg{position:absolute;inset:0;margin:auto;width:50%;height:50%;filter:drop-shadow(0 .5px .5px rgba(60,10,6,.55))}
+@M.m2-meth #accompagnements a.m2-vr:active .m2-sc{transform:translateY(-50%) scale(.94)}
+/* explication commune et source légale */
+@M.m2-meth .m2-meth-expl>p.voies-source{max-width:32em!important;margin:0!important;padding:0!important;background:none!important;border:0!important;font:700 1.0625rem/1.5 var(--m-f-b)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important}
+@M.m2-meth .m2-meth-expl>p.voies-source small{display:block!important;margin:8px 0 0!important;font:400 .9375rem/1.5 var(--m-f-b)!important;color:var(--m-ink2)!important;-webkit-text-fill-color:currentColor!important}
+@M.m2-meth .m2-meth-expl a.lien-in{margin:0 0 -12px!important}
+
+/* 16 : les sept vertus, une à une (médaillon, nom, phrase) */
+@M.m2-meth .m2-meth-galerie4{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important}
+@M.m2-meth .m2-meth-galerie4 .scrolls>article.scroll{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;height:auto!important;min-height:0!important}
+@M.m2-meth article.scroll>.k{display:block!important;position:relative!important;flex:none;width:min(36vw,150px)!important;height:auto!important;aspect-ratio:1;margin:0 0 12px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--m2-med) 50% 50%/100% no-repeat!important;box-shadow:0 7px 14px -6px rgba(30,14,4,.6)!important;transform:none!important}
+@M.m2-meth article.scroll>.k>*{display:none!important}
+@M.m2-meth article.scroll>.k::before,@M.m2-meth article.scroll>.k::after{content:none!important;display:none!important}
+@M.m2-meth article.scroll h3{margin:0 0 6px!important;font:700 1.625rem/1.15 var(--m-f-t)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;writing-mode:horizontal-tb!important;transform:none!important}
+@M.m2-meth article.scroll p{max-width:22em!important;margin:0 auto!important;font:400 1.0625rem/1.5 var(--m-f-b)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-align:center!important;writing-mode:horizontal-tb!important}
+
+/*@P2:tarifs@*/
+@VARS #p-tarifs | --tar-haut=p2/tarifs/haut, --tar-titre=p2/tarifs/titre, --tar-aube=p2/tarifs/aube, --tar-eclat=p2/tarifs/eclat, --tar-zenith=p2/tarifs/zenith, --tar-eclipse=p2/tarifs/eclipse, --tar-infos=p2/tarifs/infos, --tar-socle=p2/tarifs/socle, --tar-titre-o=p2/tarifs/titre-o, --tar-ann=p2/tarifs/anneau
+@M.m2-tar .m2-tar-haut{display:block!important;aspect-ratio:1024/241}
+@M.m2-tar .m2-tar-haut{background:var(--tar-haut) 0 0/100% 100% no-repeat!important}
+@M.m2-tar .m2-tar-titre{min-height:calc(184 * var(--u))!important;padding:max(14px,calc(25 * var(--u))) calc(175 * var(--u)) max(14px,calc(31 * var(--u))) calc(175 * var(--u))!important}
+@M.m2-tar .m2-tar-titre::before{border-width:calc(73 * var(--u)) calc(20.48 * var(--u)) calc(53 * var(--u))!important;border-image:var(--tar-titre) 39.674% 2% 28.804% 2% fill/calc(73 * var(--u)) calc(20.48 * var(--u)) calc(53 * var(--u)) stretch round!important}
+@M.m2-tar .m2-tar-titre>.m2-o{position:absolute;left:0;right:0;top:50%;height:calc(145 * var(--u));margin-top:calc(-75 * var(--u));pointer-events:none}
+@M.m2-tar .m2-tar-titre>.m2-o{background:var(--tar-titre-o) 0 0/100% 100% no-repeat}
+@M.m2-tar .m2-tar-aube{min-height:calc(188 * var(--u))!important;padding:max(14px,calc(18 * var(--u))) calc(52 * var(--u)) max(14px,calc(18 * var(--u))) calc(220 * var(--u))!important}
+@M.m2-tar .m2-tar-aube.m2-on::before{border-width:calc(45 * var(--u)) calc(20.48 * var(--u)) calc(35 * var(--u))!important;border-image:var(--tar-aube) 23.936% 2% 18.617% 2% fill/calc(45 * var(--u)) calc(20.48 * var(--u)) calc(35 * var(--u)) stretch round!important}
+@M.m2-tar .m2-tar-eclat{min-height:calc(184 * var(--u))!important;padding:max(14px,calc(18 * var(--u))) calc(52 * var(--u)) max(14px,calc(18 * var(--u))) calc(220 * var(--u))!important}
+@M.m2-tar .m2-tar-eclat.m2-on::before{border-width:calc(45 * var(--u)) calc(20.48 * var(--u)) calc(35 * var(--u))!important;border-image:var(--tar-eclat) 24.457% 2% 19.022% 2% fill/calc(45 * var(--u)) calc(20.48 * var(--u)) calc(35 * var(--u)) stretch round!important}
+@M.m2-tar .m2-tar-zenith{min-height:calc(184 * var(--u))!important;padding:max(14px,calc(18 * var(--u))) calc(52 * var(--u)) max(14px,calc(18 * var(--u))) calc(220 * var(--u))!important}
+@M.m2-tar .m2-tar-zenith.m2-on::before{border-width:calc(45 * var(--u)) calc(20.48 * var(--u)) calc(35 * var(--u))!important;border-image:var(--tar-zenith) 24.457% 2% 19.022% 2% fill/calc(45 * var(--u)) calc(20.48 * var(--u)) calc(35 * var(--u)) stretch round!important}
+@M.m2-tar .m2-tar-eclipse{min-height:calc(193 * var(--u))!important;padding:max(14px,calc(18 * var(--u))) calc(52 * var(--u)) max(14px,calc(18 * var(--u))) calc(220 * var(--u))!important}
+@M.m2-tar .m2-tar-eclipse.m2-on::before{border-width:calc(45 * var(--u)) calc(20.48 * var(--u)) calc(35 * var(--u))!important;border-image:var(--tar-eclipse) 23.316% 2% 18.135% 2% fill/calc(45 * var(--u)) calc(20.48 * var(--u)) calc(35 * var(--u)) stretch round!important}
+@M.m2-tar .m2-tar-infos{min-height:calc(306 * var(--u))!important;padding:max(14px,calc(31 * var(--u))) calc(70 * var(--u)) max(14px,calc(39 * var(--u))) calc(70 * var(--u))!important}
+@M.m2-tar .m2-tar-infos.m2-on::before{border-width:calc(76 * var(--u)) calc(20.48 * var(--u)) calc(52 * var(--u))!important;border-image:var(--tar-infos) 24.837% 2% 16.993% 2% fill/calc(76 * var(--u)) calc(20.48 * var(--u)) calc(52 * var(--u)) stretch round!important}
+@M.m2-tar .m2-tar-socle{display:block!important;aspect-ratio:1024/56}
+@M.m2-tar .m2-tar-socle.m2-on{background:var(--tar-socle) 0 0/100% 100% no-repeat!important}
+@J.m2-tar .m2-tk{--ks:174;--kx:87.5;--ky:86.5;--kix:88.5;--kiy:89.5;--kri:59.9}
+@N.m2-tar .m2-tk{--ks:172;--kx:86.5;--ky:85.5;--kix:87.5;--kiy:90.5;--kri:65.4}
+/*@/P2:tarifs@*/
+/*@P2:methode@*/
+@VARS #p-methode | --meth-voute=p2/methode/voute, --meth-cadre=p2/methode/cadre, --meth-titre=p2/methode/titre, --meth-intro=p2/methode/intro, --meth-relief=p2/methode/relief, --meth-titre2=p2/methode/titre2, --meth-pont=p2/methode/pont, --meth-galerie=p2/methode/galerie, --meth-ordo=p2/methode/ordo, --meth-socle=p2/methode/socle, --meth-titre3=p2/methode/titre3, --meth-eveil=p2/methode/eveil, --meth-elan=p2/methode/elan, --meth-envol=p2/methode/envol, --meth-plume=p2/methode/plume, --meth-expl=p2/methode/expl, --meth-frise=p2/methode/frise, --meth-titre4=p2/methode/titre4, --meth-intro4=p2/methode/intro4, --meth-galerie4=p2/methode/galerie4, --meth-postures=p2/methode/postures, --meth-titre-o=p2/methode/titre-o, --meth-titre2-o=p2/methode/titre2-o, --meth-titre3-o=p2/methode/titre3-o, --meth-titre4-o=p2/methode/titre4-o, --meth-ann=p2/methode/anneau
+@M.m2-meth .m2-meth-voute{display:block!important;aspect-ratio:1024/220}
+@M.m2-meth .m2-meth-voute{background:var(--meth-voute) 0 0/100% 100% no-repeat!important}
+@M.m2-meth .m2-meth-cadre{min-height:calc(590 * var(--u))!important;padding:max(14px,calc(30 * var(--u))) calc(64 * var(--u)) max(14px,calc(21 * var(--u))) calc(65 * var(--u))!important}
+@M.m2-meth .m2-meth-cadre::before{border-width:calc(80 * var(--u)) calc(20.48 * var(--u)) calc(75 * var(--u))!important;border-image:var(--meth-cadre) 13.559% 2% 12.712% 2% fill/calc(80 * var(--u)) calc(20.48 * var(--u)) calc(75 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-titre{min-height:calc(205 * var(--u))!important;padding:max(14px,calc(60 * var(--u))) calc(175 * var(--u)) max(14px,calc(35 * var(--u))) calc(175 * var(--u))!important}
+@M.m2-meth .m2-meth-titre::before{border-width:calc(90 * var(--u)) calc(20.48 * var(--u)) calc(50 * var(--u))!important;border-image:var(--meth-titre) 43.902% 2% 24.390% 2% fill/calc(90 * var(--u)) calc(20.48 * var(--u)) calc(50 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-titre>.m2-o{position:absolute;left:0;right:0;top:50%;height:calc(168 * var(--u));margin-top:calc(-74.5 * var(--u));pointer-events:none}
+@M.m2-meth .m2-meth-titre>.m2-o{background:var(--meth-titre-o) 0 0/100% 100% no-repeat}
+@M.m2-meth .m2-meth-intro{min-height:calc(350 * var(--u))!important;padding:max(14px,calc(40 * var(--u))) calc(86 * var(--u)) max(14px,calc(42 * var(--u))) calc(86 * var(--u))!important}
+@M.m2-meth .m2-meth-intro.m2-on::before{border-width:calc(75 * var(--u)) calc(20.48 * var(--u)) calc(85 * var(--u))!important;border-image:var(--meth-intro) 21.429% 2% 24.286% 2% fill/calc(75 * var(--u)) calc(20.48 * var(--u)) calc(85 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-relief{display:block!important;aspect-ratio:1024/171}
+@M.m2-meth .m2-meth-relief.m2-on{background:var(--meth-relief) 0 0/100% 100% no-repeat!important}
+@M.m2-meth .m2-meth-titre2{min-height:calc(224 * var(--u))!important;padding:max(14px,calc(78 * var(--u))) calc(155 * var(--u)) max(14px,calc(26 * var(--u))) calc(155 * var(--u))!important}
+@M.m2-meth .m2-meth-titre2.m2-on::before{border-width:calc(98 * var(--u)) calc(20.48 * var(--u)) calc(59 * var(--u))!important;border-image:var(--meth-titre2) 43.750% 2% 26.339% 2% fill/calc(98 * var(--u)) calc(20.48 * var(--u)) calc(59 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-titre2>.m2-o{position:absolute;left:0;right:0;top:50%;height:calc(166 * var(--u));margin-top:calc(-64 * var(--u));pointer-events:none}
+@M.m2-meth .m2-meth-titre2.m2-on>.m2-o{background:var(--meth-titre2-o) 0 0/100% 100% no-repeat}
+@M.m2-meth .m2-meth-pont{display:block!important;aspect-ratio:1024/276}
+@M.m2-meth .m2-meth-pont.m2-on{background:var(--meth-pont) 0 0/100% 100% no-repeat!important}
+@M.m2-meth .m2-meth-galerie{min-height:calc(590 * var(--u))!important;padding:max(14px,calc(55 * var(--u))) calc(75 * var(--u)) max(14px,calc(45 * var(--u))) calc(75 * var(--u))!important}
+@M.m2-meth .m2-meth-galerie.m2-on::before{border-width:calc(115 * var(--u)) calc(20.48 * var(--u)) calc(95 * var(--u))!important;border-image:var(--meth-galerie) 19.492% 2% 16.102% 2% fill/calc(115 * var(--u)) calc(20.48 * var(--u)) calc(95 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-ordo{min-height:calc(300 * var(--u))!important;padding:max(14px,calc(55 * var(--u))) calc(80 * var(--u)) max(14px,calc(49 * var(--u))) calc(80 * var(--u))!important}
+@M.m2-meth .m2-meth-ordo.m2-on::before{border-width:calc(90 * var(--u)) calc(20.48 * var(--u)) calc(90 * var(--u))!important;border-image:var(--meth-ordo) 30.000% 2% 30.000% 2% fill/calc(90 * var(--u)) calc(20.48 * var(--u)) calc(90 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-socle{display:block!important;aspect-ratio:1024/146}
+@M.m2-meth .m2-meth-socle.m2-on{background:var(--meth-socle) 0 0/100% 100% no-repeat!important}
+@M.m2-meth .m2-meth-titre3{min-height:calc(245 * var(--u))!important;padding:max(14px,calc(88 * var(--u))) calc(190 * var(--u)) max(14px,calc(44 * var(--u))) calc(190 * var(--u))!important}
+@M.m2-meth .m2-meth-titre3.m2-on::before{border-width:calc(135 * var(--u)) calc(20.48 * var(--u)) calc(55 * var(--u))!important;border-image:var(--meth-titre3) 55.102% 2% 22.449% 2% fill/calc(135 * var(--u)) calc(20.48 * var(--u)) calc(55 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-titre3>.m2-o{position:absolute;left:0;right:0;top:50%;height:calc(163 * var(--u));margin-top:calc(-46.5 * var(--u));pointer-events:none}
+@M.m2-meth .m2-meth-titre3.m2-on>.m2-o{background:var(--meth-titre3-o) 0 0/100% 100% no-repeat}
+@M.m2-meth .m2-meth-eveil{min-height:calc(192 * var(--u))!important;padding:max(14px,calc(17 * var(--u))) calc(209 * var(--u)) max(14px,calc(22 * var(--u))) calc(252 * var(--u))!important}
+@M.m2-meth .m2-meth-eveil.m2-on::before{border-width:calc(45 * var(--u)) calc(20.48 * var(--u)) calc(40 * var(--u))!important;border-image:var(--meth-eveil) 23.438% 2% 20.833% 2% fill/calc(45 * var(--u)) calc(20.48 * var(--u)) calc(40 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-elan{min-height:calc(187 * var(--u))!important;padding:max(14px,calc(17 * var(--u))) calc(209 * var(--u)) max(14px,calc(20 * var(--u))) calc(252 * var(--u))!important}
+@M.m2-meth .m2-meth-elan.m2-on::before{border-width:calc(45 * var(--u)) calc(20.48 * var(--u)) calc(40 * var(--u))!important;border-image:var(--meth-elan) 24.064% 2% 21.390% 2% fill/calc(45 * var(--u)) calc(20.48 * var(--u)) calc(40 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-envol{min-height:calc(188 * var(--u))!important;padding:max(14px,calc(17 * var(--u))) calc(209 * var(--u)) max(14px,calc(20 * var(--u))) calc(252 * var(--u))!important}
+@M.m2-meth .m2-meth-envol.m2-on::before{border-width:calc(45 * var(--u)) calc(20.48 * var(--u)) calc(40 * var(--u))!important;border-image:var(--meth-envol) 23.936% 2% 21.277% 2% fill/calc(45 * var(--u)) calc(20.48 * var(--u)) calc(40 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-plume{min-height:calc(195 * var(--u))!important;padding:max(14px,calc(17 * var(--u))) calc(209 * var(--u)) max(14px,calc(20 * var(--u))) calc(252 * var(--u))!important}
+@M.m2-meth .m2-meth-plume.m2-on::before{border-width:calc(45 * var(--u)) calc(20.48 * var(--u)) calc(40 * var(--u))!important;border-image:var(--meth-plume) 23.077% 2% 20.513% 2% fill/calc(45 * var(--u)) calc(20.48 * var(--u)) calc(40 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-expl{min-height:calc(293 * var(--u))!important;padding:max(14px,calc(33 * var(--u))) calc(78 * var(--u)) max(14px,calc(25 * var(--u))) calc(78 * var(--u))!important}
+@M.m2-meth .m2-meth-expl.m2-on::before{border-width:calc(73 * var(--u)) calc(20.48 * var(--u)) calc(45 * var(--u))!important;border-image:var(--meth-expl) 24.915% 2% 15.358% 2% fill/calc(73 * var(--u)) calc(20.48 * var(--u)) calc(45 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-frise{display:block!important;aspect-ratio:1024/236}
+@M.m2-meth .m2-meth-frise.m2-on{background:var(--meth-frise) 0 0/100% 100% no-repeat!important}
+@M.m2-meth .m2-meth-titre4{min-height:calc(290 * var(--u))!important;padding:max(14px,calc(115 * var(--u))) calc(175 * var(--u)) max(14px,calc(34 * var(--u))) calc(175 * var(--u))!important}
+@M.m2-meth .m2-meth-titre4.m2-on::before{border-width:calc(150 * var(--u)) calc(20.48 * var(--u)) calc(75 * var(--u))!important;border-image:var(--meth-titre4) 51.724% 2% 25.862% 2% fill/calc(150 * var(--u)) calc(20.48 * var(--u)) calc(75 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-titre4>.m2-o{position:absolute;left:0;right:0;top:50%;height:calc(190 * var(--u));margin-top:calc(-53 * var(--u));pointer-events:none}
+@M.m2-meth .m2-meth-titre4.m2-on>.m2-o{background:var(--meth-titre4-o) 0 0/100% 100% no-repeat}
+@M.m2-meth .m2-meth-intro4{min-height:calc(185 * var(--u))!important;padding:max(14px,calc(30 * var(--u))) calc(110 * var(--u)) max(14px,calc(37 * var(--u))) calc(110 * var(--u))!important}
+@M.m2-meth .m2-meth-intro4.m2-on::before{border-width:calc(54 * var(--u)) calc(20.48 * var(--u)) calc(55 * var(--u))!important;border-image:var(--meth-intro4) 29.189% 2% 29.730% 2% fill/calc(54 * var(--u)) calc(20.48 * var(--u)) calc(55 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-galerie4{min-height:calc(750 * var(--u))!important;padding:max(14px,calc(45 * var(--u))) calc(105 * var(--u)) max(14px,calc(47 * var(--u))) calc(105 * var(--u))!important}
+@M.m2-meth .m2-meth-galerie4.m2-on::before{border-width:calc(95 * var(--u)) calc(20.48 * var(--u)) calc(90 * var(--u))!important;border-image:var(--meth-galerie4) 12.667% 2% 12.000% 2% fill/calc(95 * var(--u)) calc(20.48 * var(--u)) calc(90 * var(--u)) stretch round!important}
+@M.m2-meth .m2-meth-postures{display:block!important;aspect-ratio:1024/311}
+@M.m2-meth .m2-meth-postures.m2-on{background:var(--meth-postures) 0 0/100% 100% no-repeat!important}
+@J.m2-meth .m2-tk{--ks:180;--kx:89.5;--ky:90.5;--kix:88.5;--kiy:93.5;--kri:62.1}
+@N.m2-meth .m2-tk{--ks:172;--kx:86.5;--ky:86.5;--kix:90.5;--kiy:89.5;--kri:63.2}
+/*@/P2:methode@*/
+/*@P2-FIN@*/

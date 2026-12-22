@@ -370,22 +370,30 @@
   function decor(cls) { return el('div', 'm2-fx ' + cls, { 'aria-hidden': 'true' }); }
   var FL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>';
 
-  /* Citations en carrousel : glissé (accroche), boutons précédente / suivante, position lue */
-  function carrousel(z, box) {
-    var it = $$(':scope > figure', z);
+  /* Carrousel (citations, étapes, vertus) : une carte à la fois, glissé (accroche), boutons précédente / suivante, position lue.
+     o.liste : garde la sémantique de liste (ol) ; o.un : nom d'une carte ; o.change(i) : appelé quand la carte affichée change */
+  function carrousel(z, box, o) {
+    o = o || {};
+    var it = $$(o.sel || ':scope > figure', z);
     if (it.length < 2 || $('.m2-car', box)) return;
-    z.setAttribute('tabindex', '0'); z.setAttribute('role', 'region'); z.setAttribute('aria-roledescription', 'carrousel'); z.setAttribute('aria-label', 'Citations');
-    it.forEach(function (f, i) { f.setAttribute('role', 'group'); f.setAttribute('aria-roledescription', 'citation'); f.setAttribute('aria-label', (i + 1) + ' sur ' + it.length); });
+    z.setAttribute('tabindex', '0'); z.classList.add('m2-car-z');
+    if (!o.liste) {
+      z.setAttribute('role', 'region'); z.setAttribute('aria-roledescription', 'carrousel');
+      if (!z.getAttribute('aria-label')) z.setAttribute('aria-label', o.nom || 'Citations');
+      it.forEach(function (f, i) { f.setAttribute('role', 'group'); f.setAttribute('aria-roledescription', o.un || 'citation'); f.setAttribute('aria-label', (i + 1) + ' sur ' + it.length); });
+    }
     var nav = el('div', 'm2-car');
-    nav.innerHTML = '<button type="button" class="m2-car-b" data-d="-1" aria-label="Citation précédente">' + FL + '</button><span class="m2-car-n" aria-live="polite"></span><button type="button" class="m2-car-b" data-d="1" aria-label="Citation suivante">' + FL.replace('M15 5l-7 7 7 7', 'M9 5l7 7-7 7') + '</button>';
-    box.appendChild(nav);
+    nav.innerHTML = '<button type="button" class="m2-car-b" data-d="-1">' + FL + '</button><span class="m2-car-n" aria-live="polite"></span><button type="button" class="m2-car-b" data-d="1">' + FL.replace('M15 5l-7 7 7 7', 'M9 5l7 7-7 7') + '</button>';
     var n = $('.m2-car-n', nav), bs = $$('button', nav), cur = -1, raf = 0;
+    bs[0].setAttribute('aria-label', o.prec || 'Citation précédente'); bs[1].setAttribute('aria-label', o.suiv || 'Citation suivante');
+    box.appendChild(nav);
     function maj() {
       raf = 0;
       var i = Math.max(0, Math.min(it.length - 1, Math.round(z.scrollLeft / Math.max(1, z.clientWidth))));
       if (i === cur) return; cur = i;
       n.textContent = (i + 1) + '\u00a0/\u00a0' + it.length;
       bs[0].setAttribute('aria-disabled', i === 0 ? 'true' : 'false'); bs[1].setAttribute('aria-disabled', i === it.length - 1 ? 'true' : 'false');
+      if (o.change) o.change(i);
     }
     z.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(maj); }, { passive: true });
     nav.addEventListener('click', function (e) {
@@ -486,7 +494,7 @@
 
   /* Après les scripts de la page (le formulaire « Je vous rappelle » existe alors) : juste après Tarifs, posé sur l'écritoire */
   function parcoursFin() {
-    var p = $('#p-sante, #p-forme, #p-envol, #p-enfants'), f = $('#tel-fin');
+    var p = $('#p-sante, #p-forme, #p-envol, #p-enfants, #p-methode'), f = $('#tel-fin');
     if (!p || !f) return;
     var w = $('.wrap', f), sh = w && $('.sec-head', w), fo = w && $('form', w);
     if (!f.m2) {
@@ -507,6 +515,184 @@
     }
   }
 
+  /* Tarifs (lot 07) : ciel et mer ; titre dans le cartouche aux rameaux ; une plaque de couleur par formule (anneau du tableau, médaillon réel) ;
+     informations réparties sur plusieurs panneaux ; socle. Tout le contenu reste celui de la page. */
+  /* Typographie française : espace insécable avant : ; ! ? » et après « (le texte reste celui de la page) */
+  function ponctuation(r) {
+    var w = d.createTreeWalker(r, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName) ? 2 : 1; } }), n, t;
+    while ((n = w.nextNode())) { t = n.nodeValue; if (/ [:;!?\u00bb]|\u00ab /.test(t)) n.nodeValue = t.replace(/ ([:;!?\u00bb])/g, '\u00a0$1').replace(/\u00ab /g, '\u00ab\u00a0'); }
+  }
+  function pieces(p, cls) {
+    H.classList.add('m2-p2', cls);
+    ponctuation(p);
+    function larg() { var w = p.clientWidth; if (w) p.style.setProperty('--W', w + 'px'); }
+    larg(); addEventListener('resize', larg, { passive: true });
+  }
+  function panneau(cls, enfants) {
+    var b = neuf(el('div'), cls);
+    enfants.forEach(function (n) { if (n) b.appendChild(n); });
+    return paresseux(b);
+  }
+  function tarifsPage() {
+    var p = $('#p-tarifs');
+    if (!p || p.m2) return; p.m2 = 1;
+    pieces(p, 'm2-tar');
+    var hero = $('#tarifs', p), tx = hero && $('.txt', hero);
+    if (tx) {
+      hero.insertBefore(decor('m2-tar-haut'), $('.wrap', hero));
+      neuf(tx, 'm2-tar-titre m2-cart');
+      tx.insertBefore(el('div', 'm2-o', { 'aria-hidden': 'true' }), tx.firstChild);
+    }
+    var fo = $('#formules', p), tf = fo && $('.tf3', fo);
+    if (!tf) return;
+    $$('article.lune-c', tf).forEach(function (a) {
+      var h3 = $('h3', a), k = sansAccent(h3 && h3.textContent);
+      neuf(a, 'm2-tr m2-tar-' + k);
+      a.insertBefore(el('span', 'm2-tk', { 'aria-hidden': 'true' }), a.firstChild);
+      var act = el('div', 'm2-tr-act'), choisir = $(':scope > a.btn', a), voir = $(':scope > button.lune-voir', a);
+      if (choisir) act.appendChild(choisir);
+      if (voir) {
+        act.appendChild(voir); voir.hidden = false;
+        voir.addEventListener('click', function () {
+          var corps = d.createDocumentFragment();
+          ['.lune-p', '.lune-v', '.lune-tag', '.lune-cadeau', 'ul'].forEach(function (q) { var x = $(':scope > ' + q, a); if (x) corps.appendChild(x.cloneNode(true)); });
+          if (choisir) {
+            var q = el('p', 'm2-dlg-act'), b = choisir.cloneNode(true);
+            b.className = 'btn';
+            b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); DLG.m2Retour = null; DLG.close(); choisir.click(); });
+            q.appendChild(b); corps.appendChild(q);
+          }
+          var nom = $('.lune-nom', a);
+          fenetre(h3 ? h3.textContent : '', nom ? nom.innerHTML : '', corps, voir);
+        });
+      }
+      a.appendChild(act);
+      paresseux(a);
+    });
+    var court = $(':scope > .tf-court', tf), sceau = $(':scope > .sap-sceau', tf), ai = $('#avance-immediate', tf),
+        cond = $(':scope > details.tf-cond', tf), faq = $(':scope > .tf-faq', tf);
+    if (cond) cond.classList.add('m2-repli');
+    $$('details.ai-plus', tf).forEach(function (x) { x.classList.add('m2-repli'); });
+    [panneau('m2-tar-infos', [court, sceau]), ai && panneau('m2-tar-infos m2-tar-ai', [ai]), panneau('m2-tar-infos', [cond, faq])]
+      .forEach(function (b) { if (b && b.children.length) tf.appendChild(b); });
+    tf.appendChild(paresseux(decor('m2-tar-socle')));
+  }
+
+  /* Méthode (lot 06), quatre tableaux. Tout le contenu reste celui de la page :
+     13 voûte, grand cadre (le vrai schéma « Vous » et ses quatre médaillons, chacun ouvre sa fenêtre), cartouche (titre), panneau (introduction), bas-relief ;
+     14 cartouche, pont et son anneau (médaillon de l'étape affichée), galerie (les 5 étapes en carrousel), ordonnance, socle ;
+     15 cartouche, quatre rangées-liens (anneau du tableau, médaillon réel, bouton rond rouge), explication et source, frise ;
+     16 cartouche, introduction, galerie des sept vertus (carrousel), frise des postures. */
+  var MED_PIL = ['muscles', 'genou', 'coeur', 'cerveau'], MED_VERTUS = ['cible', 'relever', 'protege', 'amphore', 'lanterne', 'suivi', 'pont'];
+  function cartouche(sh, cls) {
+    var c = neuf(el('div'), cls + ' m2-cart');
+    c.appendChild(el('div', 'm2-o', { 'aria-hidden': 'true' }));
+    $$(':scope > .eyebrow, :scope > h1, :scope > h2', sh).forEach(function (x) { c.appendChild(x); });
+    sh.parentNode.insertBefore(c, sh);
+    return paresseux(c);
+  }
+  function methodePage() {
+    var p = $('#p-methode');
+    if (!p || p.m2) return; p.m2 = 1;
+    pieces(p, 'm2-meth');
+
+    /* 13 : le schéma dans le grand cadre ; titre et introduction dans leurs panneaux */
+    var g = $('#grades', p), tr = g && $('.trio', g), tx = tr && $(':scope > .txt', tr), venn = tr && $('.venn.constel', tr);
+    if (tr && tx) {
+      g.insertBefore(decor('m2-meth-voute'), $('.wrap', g));
+      var cadre = neuf(el('div'), 'm2-meth-cadre');
+      tr.insertBefore(cadre, tr.firstChild);
+      if (venn) cadre.appendChild(venn);
+      var ti = neuf(el('div'), 'm2-meth-titre m2-cart');
+      ti.appendChild(el('div', 'm2-o', { 'aria-hidden': 'true' }));
+      $$(':scope > .eyebrow, :scope > h2', tx).forEach(function (x) { ti.appendChild(x); });
+      tr.insertBefore(ti, cadre.nextSibling);
+      neuf(tx, 'm2-meth-intro'); paresseux(tx);
+      g.appendChild(paresseux(decor('m2-meth-relief')));
+    }
+    if (venn && !venn.m2) {
+      venn.m2 = 1;
+      /* les médaillons deviennent de vrais boutons (clavier compris) ; leur fenêtre reprend le texte du pilier correspondant */
+      venn.setAttribute('role', 'group');
+      var rot = $('.c-rot', venn); if (rot) { rot.removeAttribute('aria-hidden'); $$(':scope > svg', rot).forEach(function (x) { x.setAttribute('aria-hidden', 'true'); }); }
+      $$('.c-astre', venn).forEach(function (a) {
+        var i = +a.getAttribute('data-i'), pl = $('.pillar[data-i="' + i + '"]', tr), h4 = pl && $('h4', pl);
+        a.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_PIL[i] || 'muscles') + '.webp)');
+        $$('svg', a).forEach(function (x) { x.setAttribute('aria-hidden', 'true'); });
+        a.setAttribute('role', 'button'); a.setAttribute('tabindex', '0'); a.setAttribute('aria-haspopup', 'dialog');
+        if (h4) a.setAttribute('aria-label', h4.textContent);
+      });
+      var ouvre = function (e) {
+        var a = e.target.closest ? e.target.closest('.c-astre') : null;
+        if (!a || !venn.contains(a)) return;
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault(); e.stopPropagation();
+        var i = +a.getAttribute('data-i'), pl = $('.pillar[data-i="' + i + '"]', tr); if (!pl) return;
+        var corps = d.createDocumentFragment(), m = el('span', 'm2-dlg-med', { 'aria-hidden': 'true' });
+        m.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_PIL[i] || 'muscles') + '.webp)'); corps.appendChild(m);
+        $$(':scope > p', pl).forEach(function (x) { corps.appendChild(x.cloneNode(true)); });
+        fenetre($('h4', pl).textContent, '', corps, a);
+      };
+      venn.addEventListener('click', ouvre, true);
+      venn.addEventListener('keydown', ouvre, true);
+    }
+
+    /* 14 : titre ; anneau du pont = médaillon de l'étape affichée ; introduction et carrousel des étapes ; ordonnance ; socle */
+    var pc = $('#parcours', p), sh = pc && $('.sec-head', pc), ol = pc && $('ol.chemin', pc);
+    if (sh && ol) {
+      var t2 = cartouche(sh, 'm2-meth-titre2');
+      var pont = paresseux(decor('m2-meth-pont')), pm = pont.appendChild(el('span', 'm2-pm'));
+      t2.parentNode.insertBefore(pont, t2.nextSibling);
+      var gal = panneau('m2-meth-galerie', [$(':scope > p.body', sh), ol]);
+      pont.parentNode.insertBefore(gal, pont.nextSibling);
+      if (!sh.children.length) sh.remove();
+      var md = $('.medecin', pc);
+      if (md) { neuf(md, 'm2-meth-ordo'); paresseux(md); gal.parentNode.insertBefore(md, gal.nextSibling); }
+      pc.appendChild(paresseux(decor('m2-meth-socle')));
+      var vu = -1;
+      carrousel(ol, gal, { sel: ':scope > li', liste: true, prec: 'Étape précédente', suiv: 'Étape suivante', change: function (i) {
+        pm.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_ETAPES[i] || 'suivi') + '.webp)');
+        if (vu > -1) { pm.classList.remove('m2-pm-ch'); void pm.offsetWidth; pm.classList.add('m2-pm-ch'); }
+        vu = i;
+      } });
+      /* les autres médaillons, chargés au calme pour un changement sans attente */
+      var pre = function () { MED_ETAPES.forEach(function (k) { new Image().src = '/fond/medf/' + k + '.webp'; }); };
+      if (d.readyState === 'complete') setTimeout(pre, 800); else addEventListener('load', function () { setTimeout(pre, 800); }, { once: true });
+    }
+
+    /* 15 : titre ; chaque rangée est le vrai lien (médaillon dans l'anneau, bouton rond rouge) ; explication et source ; frise */
+    var ac = $('#accompagnements', p), sh3 = ac && $('.sec-head', ac);
+    if (sh3) {
+      cartouche(sh3, 'm2-meth-titre3'); if (!sh3.children.length) sh3.remove();
+      $$('a.voie-c', ac).forEach(function (a) {
+        var h3 = $('h3', a), k = sansAccent(h3 && h3.textContent);
+        if (['eveil', 'elan', 'envol', 'plume'].indexOf(k) < 0) return;
+        neuf(a, 'm2-vr m2-meth-' + k);
+        a.style.setProperty('--m2-med', 'url(/fond/m/med/' + k + '-384.webp)');
+        a.insertBefore(el('span', 'm2-tk', { 'aria-hidden': 'true' }), a.firstChild);
+        var b = el('span', 'm2-sc', { 'aria-hidden': 'true' });
+        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg>';
+        a.appendChild(b);
+        paresseux(a);
+      });
+      var vs = $('p.voies-source', ac);
+      if (vs) { var ex = panneau('m2-meth-expl', [vs]), vo = $('.voies', ac); if (vo) vo.parentNode.insertBefore(ex, vo.nextSibling); }
+      ac.appendChild(paresseux(decor('m2-meth-frise')));
+    }
+
+    /* 16 : titre ; introduction ; les sept vertus en carrousel (médaillon, nom, phrase) ; frise des postures */
+    var lv = $('#la-voie', p), sh4 = lv && $('.sec-head', lv), code = lv && $('#code', lv), sc = code && $('.scrolls', code);
+    if (sh4 && sc) {
+      var t4 = cartouche(sh4, 'm2-meth-titre4'), bd = $(':scope > p.body', sh4);
+      if (bd) t4.parentNode.insertBefore(panneau('m2-meth-intro4', [bd]), t4.nextSibling);
+      if (!sh4.children.length) sh4.remove();
+      $$(':scope > article.scroll', sc).forEach(function (a, i) { a.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_VERTUS[i] || 'suivi') + '.webp)'); });
+      neuf(code, 'm2-meth-galerie4'); paresseux(code);
+      carrousel(sc, code, { sel: ':scope > article', un: 'principe', prec: 'Principe précédent', suiv: 'Principe suivant' });
+      lv.appendChild(paresseux(decor('m2-meth-postures')));
+    }
+  }
+
   function apres() {
     parcoursFin();
     contact();
@@ -514,7 +700,7 @@
 
   function pret() {
     if (ACCUEIL) { accueil(); cartesLiens(); d.addEventListener('DOMContentLoaded', cartesLiens); addEventListener('load', cartesLiens); insecable($('#p-accueil .hero .to-m'), 'sport-santé'); appelLib(); quizFenetre(); }
-    else parcours();
+    else { parcours(); tarifsPage(); methodePage(); }
     guetteMenu();
     if (d.readyState === 'complete') apres(); else { d.addEventListener('DOMContentLoaded', apres); addEventListener('load', apres); }
   }
