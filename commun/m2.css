@@ -33,6 +33,14 @@ html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) main section{position
 html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) main .wrap{max-width:none!important;width:auto!important;margin:0!important;padding:0 var(--m-g)!important;display:block!important}
 html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) main :is(.bw,.ink-w,.encre,[data-ink]){-webkit-mask:none!important;mask:none!important;opacity:1!important;animation:none!important;transition:none!important;clip-path:none!important}
 html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) main :is(.rv,.reveal,.hors-ecran,.ink,.in){opacity:1!important;transform:none!important;animation:none!important;transition:none!important;visibility:visible!important;filter:none!important;clip-path:none!important}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html):not(.m2-ok) main:is(#principal,#contenu):not(:has(#p-accueil)),html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html):not(.m2-ok) footer.pied{opacity:0;animation:m2-montre 0s 4s forwards}
+@keyframes m2-montre{to{opacity:1}}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-ok:not(.m2-tard) main:is(#principal,#contenu):not(:has(#p-accueil)){animation:m2-fondu .22s ease-out}
+@keyframes m2-fondu{from{opacity:0}}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil>#apropos:not(:has(.m2-scene))>.wrap{opacity:0;animation:m2-montre 0s 4s forwards}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html):not(.m2-tard) #p-accueil>#apropos:has(.m2-scene)>.wrap{animation:m2-fondu .22s ease-out}
+@media (prefers-reduced-motion:reduce){html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil>#apropos:has(.m2-scene)>.wrap{animation:none!important}}
+@media (prefers-reduced-motion:reduce){html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-ok main:is(#principal,#contenu){animation:none!important}}
 html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) main :is(h1,h2,h3,h4){font-family:var(--m-f-t)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;letter-spacing:0!important;text-transform:none!important;background:none!important}
 html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) main h2{font-weight:700!important;font-size:clamp(1.75rem,7.6vw,2.05rem)!important;line-height:1.16!important;margin:0 0 14px!important;text-align:left!important}
 html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) main h3{font-weight:700!important;font-size:clamp(1.35rem,6vw,1.5rem)!important;line-height:1.22!important}

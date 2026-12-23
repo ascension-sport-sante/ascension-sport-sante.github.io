@@ -178,7 +178,7 @@
   // puis un exemple de bilan, « Qui vient chez vous », une phrase de prix (les formules complètes sont sur Tarifs) et le formulaire
   if (accueil) {
     var hc = accueil.querySelector(".h-creds-l"), dc = document.querySelector("#apropos .creds");
-    if (hc && dc && dc.children.length) {
+    if (hc && dc && dc.children.length && !hc.querySelector(".h-creds li")) { // la liste est déjà écrite dans la page : rien à recopier, le haut ne grandit plus après l'affichage
       var cl = dc.cloneNode(true);
       cl.className = "creds h-creds";
       hc.appendChild(cl);

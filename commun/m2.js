@@ -50,6 +50,8 @@
     if (qui) {
       var fig = $('figure.photo-res', qui), wq = $('.wrap', qui), ct = $('.col-txt', qui);
       if (fig && wq && !$('.m2-scene', qui)) {
+        /* trop tard : la section est déjà montrée par le secours, pas de second fondu */
+        if (window.performance && performance.now() > 3800) d.documentElement.classList.add('m2-tard');
         var sc = el('div', 'm2-scene');
         wq.insertBefore(sc, wq.firstChild);
         sc.appendChild(fig);
@@ -1035,6 +1037,9 @@
     /* le formulaire « Je vous rappelle » est déjà dans la page : pas de second appel en bas */
     var rp = $('footer.pied .m2-pied-rappel');
     if (rp && !ACCUEIL && $('#tel-fin')) rp.parentNode.removeChild(rp);
+    /* mise en page posée : la page peut s'afficher (voir m2.css, « m2-ok ») ; après le secours de 4 s, pas de second fondu */
+    var cl = d.documentElement.classList;
+    if (!cl.contains('m2-ok')) { if (window.performance && performance.now() > 3800) cl.add('m2-tard'); cl.add('m2-ok'); }
   }
 
   function pret() {

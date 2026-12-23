@@ -104,7 +104,9 @@ def chargeur(v):
             f'document.write(\'<link rel="stylesheet" href="/commun/m2.css?v={v}"><script src="/commun/m2.js?v={v}" defer><\\/script>\''
             '+(H?\'<link rel="preload" as="image" fetchpriority="high" href="/fond/m/\'+t+"/"+H+(hd?"":"-780")+\'.webp">\':"")'
             '+\'<link rel="preload" as="font" type="font/woff2" crossorigin href="/accueil/polices/CormorantGaramond-normal-latin.woff2">'
-            '<link rel="preload" as="font" type="font/woff2" crossorigin href="/accueil/polices/AtkinsonHyperlegibleNext-normal-latin.woff2">\');'
+            '<link rel="preload" as="font" type="font/woff2" crossorigin href="/accueil/polices/AtkinsonHyperlegibleNext-normal-latin.woff2">'
+            '<link rel="preload" as="font" type="font/woff2" crossorigin href="/accueil/polices/Cinzel-normal-latin.woff2">\''
+            '+(/^\\/(en\\/)?((mal-de-dos|reprise-apres-maladie|sport-sur-ordonnance|coach-sportif-senior|back-pain|exercise-after-illness|exercise-on-prescription|fitness-after-60)\\/)?$/.test(location.pathname)?\'<link rel="preload" as="font" type="font/woff2" crossorigin href="/accueil/polices/CormorantGaramond-italic-latin.woff2">\':""));'
             'm.addEventListener&&m.addEventListener("change",function(e){e.matches&&location.reload()})})()</script><!--/m2-->')
 
 
