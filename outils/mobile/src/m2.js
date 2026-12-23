@@ -519,6 +519,9 @@
       var h3 = $('h3', a), k = sansAccent(h3 && h3.textContent);
       neuf(a, 'm2-tr m2-tar-' + k);
       a.insertBefore(el('span', 'm2-tk', { 'aria-hidden': 'true' }), a.firstChild);
+      /* « Vous avez choisi » (Je vous rappelle) reprend l'image de la carte : c'est le médaillon de la plaque, pas l'ancien */
+      var im = $(':scope > img.lune-m', a);
+      if (im) { im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = '/fond/medf/' + k + '.webp'; }
       var act = el('div', 'm2-tr-act'), choisir = $(':scope > a.btn', a), voir = $(':scope > button.lune-voir', a);
       if (choisir) act.appendChild(choisir);
       if (voir) {
