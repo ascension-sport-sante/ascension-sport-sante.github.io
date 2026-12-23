@@ -67,7 +67,7 @@ def css():
 def donnees():
     """Étapes (page Méthode), recopiées telles quelles à chaque fabrication : une seule source, la page officielle."""
     out = {}
-    for lg, tar, meth in (('fr', 'tarifs/index.html', 'methode/index.html'),):
+    for lg, tar, meth in (('fr', 'tarifs/index.html', 'methode/index.html'), ('en', 'en/pricing/index.html', 'en/method/index.html')):
         t = (SITE / tar).read_text()
         bloc = re.search(r'<!--@offre-tarif-->(.*?)<!--/@offre-tarif-->', t, re.S).group(1)
         arts = re.findall(r'<article class="offre lune-c[^"]*" id="(lc-[a-z-]+)">(.*?)</article>', bloc, re.S)
@@ -88,7 +88,7 @@ def js():
     return s.replace('/*@DONNEES@*/{}', json.dumps(donnees(), ensure_ascii=False, separators=(',', ':')))
 
 
-HERO = {'/': 'a1/h-haut',
+HERO = {'/': 'a1/h-haut', '/en/': 'a1/h-haut',
         '/activite-physique-adaptee-domicile/': 'p1/eveil/o-haut',
         '/remise-en-forme-domicile/': 'p1/elan/o-haut',
         '/preparation-physique-domicile/': 'p1/envol/o-haut',
