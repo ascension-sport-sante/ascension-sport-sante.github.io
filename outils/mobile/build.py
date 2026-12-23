@@ -65,7 +65,7 @@ def css():
 
 
 def donnees():
-    """Formules (page Tarifs) et étapes (page Méthode), recopiées telles quelles à chaque fabrication : une seule source, la page officielle."""
+    """Étapes (page Méthode), recopiées telles quelles à chaque fabrication : une seule source, la page officielle."""
     out = {}
     for lg, tar, meth in (('fr', 'tarifs/index.html', 'methode/index.html'),):
         t = (SITE / tar).read_text()
@@ -78,7 +78,7 @@ def donnees():
         ol = re.search(r'<ol class="chemin[^"]*"[^>]*>(.*?)</ol>', m, re.S).group(1)
         et = [list(x) for x in re.findall(r'<div class="et-t"><small>(.*?)</small><h3>(.*?)</h3><p>(.*?)</p></div>', ol, re.S)]
         assert len(et) == 5, len(et)
-        out[lg] = {'formules': arts, 'court': court, 'etapes': et}
+        out[lg] = {'etapes': et}
     return out
 
 

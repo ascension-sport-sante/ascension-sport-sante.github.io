@@ -62,9 +62,15 @@
     }
     if (bil) {
       accent($('.bh-t1', bil), 'on vous les montre', true);
-      /* mention « exemples fictifs » dans le cadre de l'exemple, sous le bouton */
-      var bn = $('.bh-n', bil), bc = $('.bh-pan:not([hidden]) .bh-carte', bil);
-      if (bn && bc) bc.appendChild(bn);
+      /* le bilan en trois étapes (textes de la page Méthode), puis un exemple dans la fenêtre des bilans, puis la mention « exemples fictifs » */
+      var bw = $(':scope > .wrap', bil), DB = DONNEES[LG];
+      if (bw && DB && DB.etapes && !$('.m2-bil', bw)) {
+        var ob = el('ol', 'm2-pas-l m2-bil');
+        [1, 2, 4].forEach(function (i) { if (DB.etapes[i]) ob.appendChild(pas(DB.etapes[i], i, false)); });
+        var vb = el('button', 'm2-btn2 m2-bil-voir', { type: 'button', 'data-bilan': 'odette' }); vb.textContent = 'Voir un exemple de bilan';
+        var bn = $(':scope > .bh-n', bw);
+        bw.insertBefore(paresseux(ob), bn || null); bw.insertBefore(vb, bn || null);
+      }
       paresseux(bil);
     }
     if (pre) {
@@ -134,6 +140,32 @@
     var ul = el('ul', 'sm-liste m2-sm-acc'), li = el('li');
     li.appendChild(a); ul.appendChild(li);
     corps.insertBefore(ul, corps.firstChild);
+    /* ce qui était dans le pied de page : situations particulières, téléphone, liens légaux (le pied ne garde qu'une ligne) */
+    function lien(href, txt) {
+      var x = el('a', 'sm-l', { href: href }); x.innerHTML = '<span class="t"></span><span class="sm-ch" aria-hidden="true">›</span>';
+      $('.t', x).textContent = txt;
+      if (CH === href) { x.setAttribute('aria-current', 'page'); x.classList.add('ici'); var ic = el('span', 'sm-ici', { 'aria-hidden': 'true' }); ic.textContent = 'Vous êtes ici'; x.appendChild(ic); }
+      return x;
+    }
+    var site = $$(':scope > ul.sm-liste', corps).filter(function (u) { return u !== ul; }).pop();
+    if (site && !$('.m2-sm-sit', corps)) {
+      var t = el('p', 'sm-ey m2-sm-sit-t'); t.textContent = 'Situations particulières';
+      var us = el('ul', 'sm-liste m2-sm-sit');
+      [['/sport-sur-ordonnance/', 'Sport sur ordonnance'], ['/mal-de-dos/', 'Mal de dos'], ['/reprise-apres-maladie/', 'Reprendre après une maladie'], ['/coach-sportif-senior/', 'Après 60 ans']]
+        .forEach(function (x) { var l = el('li'); l.appendChild(lien(x[0], x[1])); us.appendChild(l); });
+      site.parentNode.insertBefore(t, site.nextSibling); t.parentNode.insertBefore(us, t.nextSibling);
+    }
+    var aides = $('.sm-aides', corps), mail = aides && $('a.sm-mail:not(.sm-lang)', aides);
+    if (aides && !$('.m2-sm-tel', aides)) {
+      var tel = el('a', 'sm-mail m2-sm-tel', { href: 'tel:+33782348791' }); tel.textContent = '07 82 34 87 91';
+      aides.insertBefore(tel, mail || null);
+    }
+    if (!$('.m2-sm-leg', corps)) {
+      var lg = el('p', 'm2-sm-leg');
+      [['/mentions-legales/', 'Mentions légales'], ['/confidentialite/', 'Confidentialité'], ['/cgv/', 'Conditions de vente']]
+        .forEach(function (x) { var l = el('a', '', { href: x[0] }); l.textContent = x[1]; lg.appendChild(l); });
+      corps.appendChild(lg);
+    }
   }
   function guetteMenu() {
     menu();
@@ -160,10 +192,10 @@
     location.href = '/etre-appele/';
   }, true);
 
-  /* Données officielles (formules de Tarifs, étapes de Méthode) : recopiées à la fabrication depuis ces deux pages, jamais à la main */
+  /* Données officielles (étapes de Méthode) : recopiées à la fabrication depuis ces deux pages, jamais à la main */
   var DONNEES = /*@DONNEES@*/{};
   var LG = /^en/i.test(H.lang || '') ? 'en' : 'fr';
-  var L = { fr: { etapes: 'Comment ça se passe ?', tarifs: 'Tarifs', toutes: 'Voir toutes les formules', lienTarifs: '/tarifs/', fermer: 'Fermer' } }[LG];
+  var L = { fr: { etapes: 'Comment ça se passe ?', lienTarifs: '/tarifs/', fermer: 'Fermer' } }[LG];
   function sansAccent(s) { return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
 
   /* Fenêtre commune (détail d'une formule…) : thème du site, titre, croix 44 px, défilement interne ; Échap, focus gardé puis rendu */
@@ -258,73 +290,28 @@
     if (location.hash === '#trouver' || !q.hidden) setTimeout(function () { if (!(D && D.open)) ouvrir(); }, 0);
   }
 
-  /* Tarifs (parcours) : les quatre formules de la page Tarifs sur leurs plaques, détail dans la fenêtre, « Choisir » → formulaire de la page */
-  function tarifs() {
-    var D = DONNEES[LG];
-    if (!D || !D.formules || !D.formules.length) return null;
-    var s = el('section', 'sec m2-tarifs', { 'aria-labelledby': 'm2-tz-t' });
-    s.innerHTML = '<div class="wrap"><h2 id="m2-tz-t"></h2><div class="m2-tz-l"></div><p class="m2-tz-n"></p><p class="m2-tz-p"><a class="m2-lien"></a></p></div>';
-    $('h2', s).textContent = L.tarifs;
-    $('.m2-tz-n', s).innerHTML = D.court;
-    var lien = $('.m2-tz-p a', s); lien.href = L.lienTarifs; lien.textContent = L.toutes;
-    var liste = $('.m2-tz-l', s);
-    D.formules.forEach(function (f) {
-      var t = d.createElement('template'); t.innerHTML = f[1];
-      var a = el('article', 'm2-tz'), c = t.content;
-      var h3 = $('h3', c), k = sansAccent(h3 && h3.textContent);
-      a.classList.add('m2-tz-' + k);
-      a.setAttribute('aria-labelledby', 'm2-tz-' + k);
-      if (h3) h3.id = 'm2-tz-' + k;
-      a.appendChild(el('span', 'm2-k', { 'aria-hidden': 'true' }));
-      var det = el('div', 'm2-tz-det'); det.hidden = true;
-      var act = el('div', 'm2-tz-act');
-      [].slice.call(c.childNodes).forEach(function (n) {
-        if (n.nodeType !== 1) return;
-        if (n.matches('.lune-tag, .lune-cadeau, ul, .o-k')) det.appendChild(n);
-        else if (n.matches('a.btn, button.lune-voir')) act.appendChild(n);
-        else a.appendChild(n);
-      });
-      a.appendChild(act); a.appendChild(det);
-      var voir = $('button.lune-voir', act), choisir = $('a.btn', act);
-      if (voir) {
-        voir.hidden = false;
-        voir.addEventListener('click', function () {
-          var corps = d.createDocumentFragment();
-          [].forEach.call(a.querySelectorAll(':scope > .lune-p, :scope > .lune-v'), function (x) { corps.appendChild(x.cloneNode(true)); });
-          [].forEach.call(det.children, function (x) { if (!x.matches('.o-k')) corps.appendChild(x.cloneNode(true)); });
-          if (choisir) {
-            var p = el('p', 'm2-dlg-act'), b = choisir.cloneNode(true);
-            b.className = 'btn';
-            b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); DLG.m2Retour = null; DLG.close(); choisir.click(); });
-            p.appendChild(b); corps.appendChild(p);
-          }
-          var nom = $('.lune-nom', a);
-          fenetre(h3 ? h3.textContent : '', nom ? nom.innerHTML : '', corps, voir);
-        });
-      }
-      liste.appendChild(a);
-    });
-    return s;
-  }
 
   /* « Comment ça se passe ? » : les cinq étapes réelles de Méthode, sur plaques (anneau + médaillon), avant la FAQ */
   var MED_ETAPES = ['lampe', 'maison', 'objectif', 'halteres', 'progression'];
+  /* une étape : petit médaillon à gauche, texte à droite, sur une plaque (textes de la page Méthode, inchangés) */
+  function pas(e, i, num) {
+    var li = el('li', 'm2-pas');
+    li.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_ETAPES[i] || 'suivi') + '.webp)');
+    li.innerHTML = '<span class="m2-k" aria-hidden="true"></span><div class="m2-pas-t">' + (num ? '<small></small>' : '') + '<h3></h3><p></p></div>';
+    if (num) $('small', li).innerHTML = e[0];
+    $('h3', li).innerHTML = e[1]; $('p', li).innerHTML = e[2];
+    return li;
+  }
   function etapes() {
     var D = DONNEES[LG];
     if (!D || !D.etapes || !D.etapes.length) return null;
     var s = el('section', 'sec m2-etapes', { 'aria-labelledby': 'm2-et-t' });
-    s.innerHTML = '<div class="m2-tete"></div><div class="wrap"><ol class="m2-et-l"></ol></div>';
-    var h = el('h2', 'm2-ti', { id: 'm2-et-t' }); h.textContent = L.etapes;
-    var tete = $('.m2-tete', s); tete.appendChild(bande('m2-ht')); tete.appendChild(h);
+    s.innerHTML = '<div class="wrap"><div class="m2-9 m2-et-titre"><p class="eyebrow">Le déroulé</p><h2 id="m2-et-t"></h2></div><ol class="m2-pas-l"></ol></div>';
+    $('h2', s).textContent = L.etapes;
+    paresseux($('.m2-et-titre', s));
     var ol = $('ol', s);
-    D.etapes.forEach(function (e, i) {
-      var li = el('li', 'm2-et');
-      li.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_ETAPES[i] || 'suivi') + '.webp)');
-      li.innerHTML = '<span class="m2-k" aria-hidden="true"></span><div class="m2-et-t"><small></small><h3></h3><p></p></div>';
-      $('small', li).innerHTML = e[0]; $('h3', li).innerHTML = e[1]; $('p', li).innerHTML = e[2];
-      ol.appendChild(li);
-    });
-    s.appendChild(el('div', 'm2-socle', { 'aria-hidden': 'true' }));
+    D.etapes.forEach(function (e, i) { ol.appendChild(pas(e, i, true)); });
+    paresseux(ol);
     return s;
   }
 
@@ -455,18 +442,14 @@
     /* Comment ça se passe ? (avant la FAQ), la FAQ, puis Tarifs */
     var faq = $('section[id^="faq-"]', p);
     var et = etapes();
-    if (et) { if (faq) p.insertBefore(et, faq); else p.appendChild(et); plafond($('.m2-tete', et), [.09, .91, .42]); }
+    if (et) { if (faq) p.insertBefore(et, faq); else p.appendChild(et); }
     if (faq) {
       neuf($('.sec-head', faq), 'm2-ft');
       $$('details.acc-i', faq).forEach(function (q, i) { neuf(q, 'm2-fr m2-fr' + (i < 4 ? i + 1 : 2 + (i % 2))); });
       faq.appendChild(decor('m2-fb'));
       paresseux(faq);
     }
-    var tz = tarifs();
-    if (tz) {
-      if (faq && faq.parentNode === p) p.insertBefore(tz, faq.nextSibling); else p.appendChild(tz);
-      tz.appendChild(el('div', 'm2-socle', { 'aria-hidden': 'true' }));
-    }
+    /* Tarifs : plus de grand bloc dans la page ; un lien « Voir les tarifs » sous le prix, dans « Je vous rappelle » (parcoursFin) */
 
     majPlafonds();
     addEventListener('resize', majPlafonds);
@@ -481,8 +464,8 @@
     var w = $('.wrap', f), sh = w && $('.sec-head', w), fo = w && $('form', w);
     if (!f.m2) {
       f.m2 = 1;
-      var tz = $('.m2-tarifs', p);
-      if (tz && tz.nextElementSibling !== f) tz.parentNode.insertBefore(f, tz.nextSibling);
+      var faq = $('section[id^="faq-"]', p);
+      if (faq && faq.parentNode === p && faq.nextElementSibling !== f) p.insertBefore(f, faq.nextSibling);
       if (sh) neuf(sh, 'm2-ct');
       if (fo) { var cf = neuf(el('div'), 'm2-cf'); fo.parentNode.insertBefore(cf, fo); var bd = sh && $('p.body', sh); if (bd) cf.appendChild(bd); cf.appendChild(fo); }
       f.appendChild(decor('m2-cb'));
@@ -490,6 +473,11 @@
     }
     /* appel et mention : dans le second panneau (le formulaire peut les écrire après coup) */
     var cf2 = $('.m2-cf', f), ap = fo && $('.r-appel', fo), no = w && $(':scope > .tf-note', w), ca = $('.m2-ca', f);
+    var px = fo && $('p.tf-prix', fo);
+    if (px && p.id !== 'p-methode' && !$('.m2-vt', fo)) {
+      var vt = el('p', 'm2-vt'), va = el('a', '', { href: L.lienTarifs }); va.textContent = 'Voir les tarifs';
+      vt.appendChild(va); px.parentNode.insertBefore(vt, px.nextSibling);
+    }
     if (cf2 && (ap || no)) {
       if (!ca) { ca = neuf(el('div'), 'm2-ca'); cf2.parentNode.insertBefore(ca, cf2.nextSibling); }
       if (ap) ca.appendChild(ap);
@@ -673,6 +661,9 @@
       carrousel(sc, code, { sel: ':scope > article', un: 'principe', prec: 'Principe précédent', suiv: 'Principe suivant' });
       lv.appendChild(paresseux(decor('m2-meth-postures')));
     }
+
+    /* « Quatre parcours » en fin de page, après « Tomber sept fois… » : on lit la méthode d'un trait, puis on choisit */
+    if (ac && lv && lv.parentNode === ac.parentNode && lv.nextElementSibling !== ac) lv.parentNode.insertBefore(ac, lv.nextSibling);
   }
 
   /* Qui suis-je (lot 08), neuf tableaux. Tout le contenu reste celui de la page :
@@ -756,6 +747,19 @@
       v.parentNode.insertBefore(v, t);
       if (sous) v.parentNode.insertBefore(sous, t);
       paresseux(v);
+      /* le tableau et le premier paragraphe ; la suite au toucher (textes inchangés) */
+      var ps = $$(':scope > p', t);
+      if (ps.length > 1 && !$('.m2-suite', t)) {
+        ps.slice(1).forEach(function (x) { x.hidden = true; x.classList.add('m2-plie'); });
+        var b = el('button', 'm2-suite', { type: 'button', 'aria-expanded': 'false' }); b.textContent = 'Lire la suite';
+        b.addEventListener('click', function () {
+          var r = ps.slice(1);
+          r.forEach(function (x) { x.hidden = false; });
+          b.setAttribute('aria-expanded', 'true'); b.hidden = true;
+          r[0].setAttribute('tabindex', '-1'); r[0].focus({ preventScroll: true });
+        });
+        t.appendChild(b);
+      }
     });
 
     /* 23 : titre ; introduction et les quatre estampes, une à une */
@@ -918,27 +922,29 @@
     H.classList.add('m2-pied');
     function larg() { var w = f.clientWidth; if (w) f.style.setProperty('--W', Math.min(w, 600) + 'px'); }
     larg(); addEventListener('resize', larg, { passive: true });
-    var a = $(':scope > .pied-a', g), c = $(':scope > .pied-c', g), l = $('.pied-l', f);
-    if (a) paresseux(neuf(a, 'm2-pied-ident'));
-    $$(':scope > nav', g).forEach(function (n, i) { paresseux(neuf(n, 'm2-pied-nav' + (i % 3 + 1))); });
-    if (c) {
-      var m = neuf(el('div'), 'm2-pied-ment');
-      $$(':scope > :not(h3):not(.pied-tel)', c).forEach(function (x) { m.appendChild(x); });
-      if (l) m.appendChild(l);
-      paresseux(neuf(c, 'm2-pied-cta'));
-      c.parentNode.insertBefore(paresseux(m), c.nextSibling);
+    /* pied réduit à une ligne : liens légaux et ©. Parcours, situations, téléphone, e-mail sont dans le menu ;
+       le reste du pied reste dans la page (moteurs de recherche) mais n'est plus affiché sur téléphone */
+    var l = $('.pied-l', f);
+    if (l && !$('.m2-pied-fin', f)) {
+      var fin = el('div', 'm2-pied-fin'), ln = el('p', 'm2-pied-liens');
+      ['/mentions-legales/', '/confidentialite/', '/cgv/'].forEach(function (h) { var x = $('a[href="' + h + '"]', l); if (x) ln.appendChild(x); });
+      fin.appendChild(ln);
+      var co = $(':scope > span', l); if (co) { co.classList.add('m2-pied-co'); fin.appendChild(co); }
+      f.appendChild(fin);
     }
     if (!(!ACCUEIL && $('#tel-fin')) && !/^\/etre-appele\//.test(CH)) {
       var r = neuf(el('div'), 'm2-pied-rappel');
       r.innerHTML = '<p>Je vous rappelle <span class="m2-nw">moi-même</span>. L’appel ne vous engage à rien.</p><a class="m2-rappel-btn" href="/etre-appele/">Être appelé<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
       g.insertBefore(paresseux(r), g.firstChild);
     }
-    f.appendChild(paresseux(decor('m2-pied-socle')));
   }
 
   function apres() {
     parcoursFin();
     citesPlus();
+    /* le formulaire « Je vous rappelle » est déjà dans la page : pas de second appel en bas */
+    var rp = $('footer.pied .m2-pied-rappel');
+    if (rp && !ACCUEIL && $('#tel-fin')) rp.parentNode.removeChild(rp);
   }
 
   function pret() {
