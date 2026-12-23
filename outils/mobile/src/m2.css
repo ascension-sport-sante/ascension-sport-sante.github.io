@@ -1725,8 +1725,47 @@
 @M #apropos a.lien[href="/a-propos/"]{display:none!important}
 @M #bilan-accueil :is(.bh-pan,.bh-sel,.bh-sel-l){display:none!important}
 @M #bilan-accueil .m2-bil{order:2!important;max-width:440px!important;margin:16px 0 0!important}
-@M #bilan-accueil .m2-bil-voir{order:3!important;width:100%!important;max-width:440px!important;box-sizing:border-box!important;margin:16px 0 0!important}
-@M #bilan-accueil .bh-n{order:4!important;max-width:440px!important;margin:16px 0 0!important}
+@M #bilan-accueil .m2-bil-voir{order:4!important;width:100%!important;max-width:440px!important;box-sizing:border-box!important;margin:12px 0 0!important}
+@M #bilan-accueil .bh-n{order:5!important;max-width:440px!important;margin:14px 0 0!important}
+/* accueil : exemples de bilan racontés en accéléré (feuilles qui se posent, chiffre qui monte, frise) */
+@M #bilan-accueil .m2-hist{order:3!important;position:relative!important;display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;column-gap:16px!important;row-gap:12px!important;align-items:center!important;width:100%!important;max-width:440px!important;box-sizing:border-box!important;margin:16px 0 0!important;padding:16px 12px 10px 14px!important;border:12px solid transparent!important;border-image:var(--m-plaque) 32 fill/12px stretch!important;text-align:left!important}
+@M #bilan-accueil .m2-hf{position:relative!important;width:112px!important;aspect-ratio:420/594!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@M #bilan-accueil .m2-hp{position:absolute!important;inset:0!important;display:block!important;background-color:#fbf8f1!important;background-position:50% 0!important;background-size:cover!important;background-repeat:no-repeat!important;border-radius:2px!important;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 7px 14px -7px rgba(30,16,4,.7)!important;opacity:0;transform:translate3d(var(--x),calc(var(--y) - 22px),0) rotate(var(--r)) scale(1.05);transition:transform .55s cubic-bezier(.2,.8,.25,1),opacity .3s ease,filter .4s ease}
+@M #bilan-accueil .m2-hp:nth-child(1){--x:-7px;--y:3px;--r:-3.2deg}
+@M #bilan-accueil .m2-hp:nth-child(2){--x:7px;--y:-2px;--r:2.4deg}
+@M #bilan-accueil .m2-hp:nth-child(3){--x:0px;--y:0px;--r:0deg}
+@M #bilan-accueil .m2-hp.pose{opacity:1;transform:translate3d(var(--x),var(--y),0) rotate(var(--r))}
+@M #bilan-accueil .m2-hp.dessous{filter:brightness(.9)}
+@M #bilan-accueil .m2-hp.part{opacity:0;transform:translate3d(calc(var(--x) - 26px),var(--y),0) rotate(var(--r));transition-duration:.38s,.3s,.3s}
+@M #bilan-accueil .m2-hex{position:absolute!important;left:-8px!important;top:-9px!important;z-index:2;padding:3px 7px!important;border-radius:99px!important;background:#fff!important;border:1px solid #8A6630!important;color:#24180a!important;-webkit-text-fill-color:#24180a!important;font:700 .6875rem/1.1 var(--m-f-b)!important;white-space:nowrap!important;box-shadow:0 3px 8px -5px rgba(0,0,0,.6)!important}
+@M #bilan-accueil .m2-ht{min-width:0!important;padding-right:22px!important}
+@M #bilan-accueil .m2-ht p{margin:0!important;padding:0!important;text-align:left!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important}
+@M #bilan-accueil .m2-hw{font:700 .8125rem/1.3 var(--m-f-b)!important;letter-spacing:.02em!important;color:var(--m-acc)!important}
+@M #bilan-accueil .m2-ho{margin-top:3px!important;font:italic 600 1.125rem/1.2 var(--m-f-t)!important;text-wrap:balance}
+@M #bilan-accueil .m2-hc{margin-top:8px!important;font:700 2.125rem/1 var(--m-f-t)!important;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap!important}
+@M #bilan-accueil .m2-hc .m2-hn{color:var(--m-red)!important;-webkit-text-fill-color:currentColor!important}
+@M #bilan-accueil .m2-hc .m2-hfl{margin:0 6px!important;font-size:.7em!important;color:var(--m-acc)!important;-webkit-text-fill-color:currentColor!important}
+@M #bilan-accueil .m2-hc small{font:600 .8125rem/1 var(--m-f-b)!important;color:var(--m-ink2)!important;-webkit-text-fill-color:currentColor!important}
+@M #bilan-accueil .m2-hc :is(.m2-hd,.m2-hfl){display:inline-block;transition:opacity .45s ease}
+@M #bilan-accueil .m2-hist.m2-h0 .m2-hc :is(.m2-hd,.m2-hfl){opacity:0}
+@M #bilan-accueil .m2-hfr{grid-column:1/-1!important;position:relative!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;list-style:none!important;margin:0!important;padding:0!important;--p:0}
+@M #bilan-accueil .m2-hfr::before,@M #bilan-accueil .m2-hfr::after{content:""!important;position:absolute!important;top:5px!important;left:16.67%!important;width:66.67%!important;height:2px!important;background:var(--m-b2-bd)!important;opacity:.35}
+@M #bilan-accueil .m2-hfr::after{opacity:1;background:var(--m-acc)!important;transform:scaleX(var(--p));transform-origin:0 50%;transition:transform .6s ease}
+@M #bilan-accueil .m2-hfr li{position:relative!important;z-index:1;display:flex!important;flex-direction:column!important;align-items:center!important;margin:0!important;padding:0!important;text-align:center!important;color:var(--m-ink2)!important}
+@M #bilan-accueil .m2-hfr li::before,@M #bilan-accueil .m2-hfr li::marker{content:none!important}
+@M #bilan-accueil .m2-hfr b{display:block!important;width:12px!important;height:12px!important;box-sizing:border-box!important;margin:0 0 4px!important;border-radius:50%!important;border:2px solid var(--m-acc)!important;background:var(--m-bg)!important;transition:background-color .35s ease,transform .35s ease}
+@M #bilan-accueil .m2-hfr li.on b{background:var(--m-acc)!important;transform:scale(1.12)}
+@M #bilan-accueil .m2-hfr span{font:700 .78125rem/1.2 var(--m-f-b)!important;color:var(--m-ink)!important;-webkit-text-fill-color:currentColor!important}
+@M #bilan-accueil .m2-hfr small{font:500 .71875rem/1.25 var(--m-f-b)!important;color:var(--m-ink2)!important;-webkit-text-fill-color:currentColor!important}
+@M #bilan-accueil .m2-hfr li:not(.on) :is(span,small){opacity:.62}
+@M #bilan-accueil .m2-hpp{position:absolute!important;right:-6px!important;top:-6px!important;z-index:3;display:flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@M #bilan-accueil .m2-hpp svg{width:30px!important;height:30px!important;padding:7px!important;box-sizing:border-box!important;border-radius:50%!important;background:var(--m-b2)!important;border:1px solid var(--m-b2-bd)!important;box-shadow:var(--m-b2-sh)!important;fill:none;stroke:var(--m-b2-t);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@M #bilan-accueil .m2-hpp .m2-hpp-l{display:none;fill:var(--m-b2-t);stroke-width:1.2}
+@M #bilan-accueil .m2-hist.m2-hpause .m2-hpp .m2-hpp-l{display:inline}
+@M #bilan-accueil .m2-hist.m2-hpause .m2-hpp .m2-hpp-p{display:none}
+@M #bilan-accueil .m2-hpp:focus-visible svg{outline:3px solid var(--m-acc)!important;outline-offset:2px!important}
+@media (prefers-reduced-motion:reduce){@M #bilan-accueil :is(.m2-hp,.m2-hfr::after,.m2-hfr b,.m2-hc .m2-hd,.m2-hc .m2-hfl){transition-duration:.01s!important}}
+@media (max-width:359px){@M #bilan-accueil .m2-hist{grid-template-columns:92px minmax(0,1fr)!important;column-gap:12px!important}@M #bilan-accueil .m2-hf{width:92px!important}@M #bilan-accueil .m2-hc{font-size:1.75rem!important}}
 /* parcours : « Comment ça se passe ? » sous un cartouche (comme les pages santé), sans mur ni table */
 @VARS :is(#p-sante,#p-forme,#p-envol,#p-enfants) | --sa-t31=p2/sante/t31
 @M.m2-parc .m2-etapes{padding:18px 0 22px!important;margin:0!important}

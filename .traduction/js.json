@@ -492,6 +492,26 @@
   [
    "\" : rien n’est souscrit en ligne.</small></span>\"",
    "\": nothing is subscribed online.</small></span>\""
+  ],
+  [
+   "<p class=\"lt-k\">Pas encore envoyée</p>",
+   "<p class=\"lt-k\">Not sent yet</p>"
+  ],
+  [
+   " Envoyez-la en un geste, elle est déjà rédigée.",
+   " Send it in one tap: it’s already written."
+  ],
+  [
+   "Elle reste aussi gardée sur cet appareil et repartira toute seule à votre prochaine visite.",
+   "It’s also kept on this device and will be sent again automatically on your next visit."
+  ],
+  [
+   "Votre demande n’est pas arrivée : le service qui reçoit les demandes a renvoyé une erreur.",
+   "Your request didn’t arrive: the service that receives requests returned an error."
+  ],
+  [
+   "Votre demande n’est pas partie : la connexion n’a pas répondu.",
+   "Your request wasn’t sent: the connection didn’t respond."
   ]
  ],
  "/commun/telephone.js": [

@@ -71,9 +71,9 @@
       if (bw && DB && DB.etapes && !$('.m2-bil', bw)) {
         var ob = el('ol', 'm2-pas-l m2-bil');
         [1, 2, 4].forEach(function (i) { if (DB.etapes[i]) ob.appendChild(pas(DB.etapes[i], i, false)); });
-        var vb = el('button', 'm2-btn2 m2-bil-voir', { type: 'button', 'data-bilan': 'odette' }); vb.textContent = T('Voir un exemple de bilan', 'See a sample assessment');
-        var bn = $(':scope > .bh-n', bw);
-        bw.insertBefore(paresseux(ob), bn || null); bw.insertBefore(vb, bn || null);
+        var vb = el('button', 'm2-btn2 m2-bil-voir', { type: 'button', 'data-bilan': 'odette' }); vb.textContent = T('Voir ses bilans', 'See their assessments');
+        var bn = $(':scope > .bh-n', bw), hi = histoire(bil, vb);
+        bw.insertBefore(paresseux(ob), bn || null); if (hi) bw.insertBefore(hi, bn || null); bw.insertBefore(vb, bn || null);
       }
       paresseux(bil);
     }
@@ -93,6 +93,87 @@
       accent($('h2 .ti', pre), T('vous', 'you'));
       paresseux(pre);
     }
+  }
+
+  /* Accueil : les exemples de bilan racontés en accéléré (une personne après l'autre, sans choix de parcours).
+     Ses 3 bilans se posent l'un sur l'autre, la frise avance, le chiffre monte ; « Voir ses bilans » ouvre ceux de la personne affichée.
+     Léger : 3 images de 420 px par personne, chargées à l'approche ; rien ne tourne hors de l'écran, onglet caché ou fenêtre ouverte.
+     Mouvement réduit : pas de défilement automatique, les 3 bilans sont posés (bouton lecture pour lancer). */
+  function histoire(bil, voir) {
+    var SLUG = { odette: 'eveil-senior', thomas: 'elan-adulte', julien: 'envol-adulte', lina: 'plume-enfant' };
+    var MI = { odette: 5, thomas: 2280, julien: 234, lina: 5 };   /* valeurs lues sur les bilans à 6 semaines */
+    var ET = EN ? [['at the start', 'Sept 7'], ['at 6 weeks', 'Oct 18'], ['at the end', 'Nov 29']]
+                : [['au départ', '7 sept.'], ['à 6 semaines', '18 oct.'], ['à la fin', '29 nov.']];
+    function tx(e) { return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
+    function nb(e) { var v = parseInt(tx(e).replace(/[^\d]/g, ''), 10); return isNaN(v) ? null : v; }
+    var gens = $$('.bh-pan', bil).map(function (p) {
+      var b = $('[data-bilan]', p), nom = b && b.getAttribute('data-bilan'), c = $('.bh-chif', p);
+      if (!nom || !SLUG[nom] || !c) return null;
+      var g = { nom: nom, slug: SLUG[nom], who: tx($('.bh-who', p)), obj: tx($('.bh-obj', p)), d: nb($('.bh-d', c)), f: nb($('.bh-f', c)), u: tx($('small', c)), mi: MI[nom] };
+      return g.d === null || g.f === null ? null : g;
+    }).filter(Boolean);
+    if (gens.length < 2) return null;
+    var ex = tx($('.bh-ex', bil));
+    var h = el('div', 'm2-hist', { role: 'group', 'aria-label': T('Exemples de bilan', 'Sample assessments') });
+    h.innerHTML = '<div class="m2-hf" aria-hidden="true"><i class="m2-hp"></i><i class="m2-hp"></i><i class="m2-hp"></i>' + (ex ? '<span class="m2-hex"></span>' : '') + '</div>'
+      + '<div class="m2-ht"><p class="m2-hw"></p><p class="m2-ho"></p><p class="m2-hc"><span class="vh"></span><span class="m2-hd"></span><span class="m2-hfl" aria-hidden="true">→</span><span class="vh"></span><span class="m2-hn"></span> <small></small></p></div>'
+      + '<ol class="m2-hfr">' + ET.map(function (e) { return '<li><b aria-hidden="true"></b><span>' + e[0] + '</span><small>' + e[1] + '</small></li>'; }).join('') + '</ol>'
+      + '<button type="button" class="m2-hpp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="m2-hpp-p" d="M8 6v12M16 6v12"/><path class="m2-hpp-l" d="M8 5.5v13l11-6.5z"/></svg></button>';
+    if (ex) $('.m2-hex', h).textContent = ex;
+    var fs = $$('.m2-hp', h), fr = $('.m2-hfr', h), lis = $$('li', fr), pp = $('.m2-hpp', h);
+    var W = $('.m2-hw', h), O = $('.m2-ho', h), D = $('.m2-hd', h), N = $('.m2-hn', h), U = $('.m2-hc small', h), V = $$('.m2-hc .vh', h);
+    V[0].textContent = T('De ', 'From '); V[1].textContent = T(' à ', ' to ');
+    var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var P = { main: RM, hors: true, cache: d.hidden }, cur = 0, pas = -1, tm = 0, due = 0, reste = 0, vu = false, cpt = 0;
+    function nuit() { return !H.classList.contains('clair'); }
+    function img(g, k) { return '/sys/bilans/m/' + g.slug + '-' + k + (nuit() ? '-nuit' : '') + '.webp'; }
+    function charger(g) { [1, 2, 3].forEach(function (k) { var i = new Image(); i.decoding = 'async'; i.src = img(g, k); }); }
+    function fonds() { var g = gens[cur]; fs.forEach(function (f, j) { f.style.setProperty('background-image', 'url("' + img(g, j + 1) + '")', 'important'); }); }
+    function compter(a, b) {
+      cancelAnimationFrame(cpt); if (RM || a === b) { N.textContent = b; return; }
+      var t0 = performance.now();
+      (function f(t) { var k = Math.min(1, (t - t0) / 900); N.textContent = Math.round(a + (b - a) * (1 - Math.pow(1 - k, 3))); if (k < 1) cpt = requestAnimationFrame(f); })(t0);
+    }
+    function etape(i) {
+      fr.style.setProperty('--p', i / 2); fr.setAttribute('data-e', i);
+      lis.forEach(function (l, j) { l.classList.toggle('on', j <= i); });
+      fs.forEach(function (f, j) { f.classList.toggle('pose', j <= i); f.classList.toggle('dessous', j < i); f.classList.remove('part'); });
+    }
+    function montrer(i, fin) {
+      var g = gens[cur = i]; fonds(); voir.setAttribute('data-bilan', g.nom);
+      W.textContent = g.who; O.textContent = g.obj; D.textContent = g.d; U.textContent = g.u;
+      h.classList.toggle('m2-h0', !fin); N.textContent = fin ? g.f : g.d; etape(fin ? 2 : 0);
+    }
+    /* 0 : 1er bilan ; 1 : 6 semaines ; 2 : la fin ; 3 : les feuilles s'en vont, personne suivante */
+    var DUREE = [2300, 2300, 3600, 420];
+    function avancer() {
+      tm = 0; pas = (pas + 1) % 4; var g = gens[cur];
+      if (pas === 0) { montrer((cur + (vu ? 1 : 0)) % gens.length, false); vu = true; }
+      else if (pas === 1) { etape(1); compter(g.d, g.mi); }
+      else if (pas === 2) { etape(2); compter(g.mi, g.f); h.classList.remove('m2-h0'); charger(gens[(cur + 1) % gens.length]); }
+      else { fs.forEach(function (f) { f.classList.add('part'); }); }
+      planifier(DUREE[pas]);
+    }
+    function planifier(ms) { reste = ms; if (!arret()) { due = Date.now() + ms; tm = setTimeout(avancer, ms); } }
+    function arret() { return P.main || P.hors || P.cache || H.classList.contains('bilv-on'); }
+    function maj() {
+      if (arret()) { if (tm) { clearTimeout(tm); tm = 0; reste = Math.max(0, due - Date.now()); } }
+      else if (!tm) { if (pas < 0) avancer(); else { due = Date.now() + reste; tm = setTimeout(avancer, reste); } }
+      pp.setAttribute('aria-label', P.main ? T('Lancer le défilement des exemples', 'Play the examples') : T('Mettre en pause le défilement des exemples', 'Pause the examples'));
+      h.classList.toggle('m2-hpause', P.main);
+    }
+    pp.addEventListener('click', function () { P.main = !P.main; maj(); });
+    /* toucher les feuilles = voir ses bilans */
+    $('.m2-hf', h).addEventListener('click', function () { voir.click(); });
+    d.addEventListener('visibilitychange', function () { P.cache = d.hidden; maj(); });
+    new MutationObserver(function (m) { if (pas >= 0 || RM) fonds(); maj(); }).observe(H, { attributes: true, attributeFilter: ['class'] });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      es.forEach(function (e) { P.hors = !e.isIntersecting; if (e.isIntersecting && !h.m2c) { h.m2c = 1; charger(gens[cur]); if (RM) montrer(0, true); } maj(); });
+    }, { threshold: 0.35 }).observe(h); else { P.hors = false; }
+    montrer(0, true);                  /* état posé tant que l'histoire n'a pas commencé (images posées à l'approche seulement) */
+    fs.forEach(function (f) { f.style.removeProperty('background-image'); });
+    maj();
+    return h;
   }
 
   /* Mots à ne jamais couper (balisage seulement, texte inchangé) */

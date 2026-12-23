@@ -123,13 +123,13 @@ function monte(L){
   if(L.__lm)return;L.__lm=1;L.classList.add("lm");prepare();
   var nomEl=L.querySelector(".lt-nom"),nom=(nomEl?nomEl.textContent:"").trim()||"Merci",
       mail=!!L.querySelector(".lt-copie"),carte=L.querySelector(".lt-carte"),
-      red=RM.matches||document.documentElement.classList.contains("confort"),pc=PC.matches,nuit=estNuit();
+      red=RM.matches||document.documentElement.classList.contains("confort")||L.classList.contains("lt-echec"),pc=PC.matches,nuit=estNuit();
   var lim=L.querySelector(".lt-lan");lim&&lim.parentNode.removeChild(lim);
   var x=D.createElement("button");x.type="button";x.className="lm-x";x.setAttribute("aria-label","Fermer");
   x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   x.addEventListener("click",function(){var b=L.querySelector(".lt-x");b&&b.click()});
   carte?L.insertBefore(x,carte):L.appendChild(x);
-  if(red){L.classList.add("lm-red");if(carte&&!carte.querySelector(".lm-sceau-c")){var s=div("lm-sceau-c");s.setAttribute("aria-hidden","true");carte.insertBefore(s,carte.firstChild)}return}
+  if(red){L.classList.add("lm-red");if(carte&&!L.classList.contains("lt-echec")&&!carte.querySelector(".lm-sceau-c")){var s=div("lm-sceau-c");s.setAttribute("aria-hidden","true");carte.insertBefore(s,carte.firstChild)}return}
   var vw=W.innerWidth,vh=W.innerHeight;
   var sw=pc?Math.min(440,vw*.32):Math.min(300,vw*.8),sh=sw*.706;
   var sc=div("lm-sc",null);sc.setAttribute("aria-hidden","true");
