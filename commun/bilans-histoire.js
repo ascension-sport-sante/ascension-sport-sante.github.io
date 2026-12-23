@@ -18,6 +18,11 @@
     + X + '.bh-doc{visibility:hidden!important}'
     + X + '.bh-go:not(.bb2-voir){display:none!important}'
     + X + '.bh-pan:not(.bb-on){pointer-events:none!important}'
+    /* espace resserré : la ligne « Choisissez… » est masquée, on remonte les prénoms et on rapproche le titre */
+    + X + '.sec-head{transform:translateY(24px)!important}'
+    + X + '.bh-sel{transform:translateY(-24px)!important}'
+    + X + '.bh-par{transform:translateY(-14px)!important}'
+    + X + '.bh-n{transform:translateY(-6px)!important}'
     + X + '.bh-pan:not(.bb-on) :is(.bh-par,.bh-txt){opacity:0!important;visibility:hidden!important;transition:opacity .7s ease,visibility 0s linear .7s!important}'
     + X + '.bh-pan.bb-on :is(.bh-par,.bh-txt){opacity:1!important;visibility:visible!important;transition:opacity .9s ease!important}'
     + X + '.bh-pan .bh-chif :is(.bh-d,.bh-fl){transition:opacity .6s ease,max-width .6s ease}'

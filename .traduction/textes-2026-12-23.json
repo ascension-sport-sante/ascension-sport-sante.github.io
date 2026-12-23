@@ -127,5 +127,7 @@
  "<span1></span1><span2>Les personnes qui ont des <span3>facteurs de risque</span3>, comme l’hypertension ou le surpoids.</span2>": "<span1></span1><span2>People with <span3>risk factors</span3>, such as high blood pressure or excess weight.</span2>",
  "<span1></span1><span2>Les personnes en <span3>perte d’autonomie</span3>.</span2>": "<span1></span1><span2>People <span3>losing their independence</span3>.</span2>",
  "Comment ça se passe ?": "How does it work?",
- "Source : <a1>Code de la santé publique, art. D. 1172-2 (décret n° 2023-234)</a1>": "Source: <a1>French Public Health Code, art. D. 1172-2 (decree no. 2023-234)</a1> (our translation)"
+ "Source : <a1>Code de la santé publique, art. D. 1172-2 (décret n° 2023-234)</a1>": "Source: <a1>French Public Health Code, art. D. 1172-2 (decree no. 2023-234)</a1> (our translation)",
+ "On n’avance pas à l’aveugle : on refait les mêmes tests et on compare.": "We don’t work blind: we redo the same tests and compare.",
+ "Le bilan se fait chez vous.": "The assessment takes place at your home."
 }
