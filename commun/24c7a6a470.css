@@ -2311,3 +2311,19 @@ html.confort:not(.ant) body:not(#_a):not(#_b) main .lune-p>span{margin-top:7px!i
 html:is(#_a #_b #_c,html) header.top .nv-tel{display:none!important}
 /* Audit final : le bouton « Être appelé » / « Request a call » reste toujours visible dans la barre (même règle que les pages peintes), sur toutes les pages dès que la barre complète s'affiche */
 @media (min-width:861px){html:is(#_a #_b #_c,html) header.top a.btn.nv-cta{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}}
+
+/* Visionneuse des bilans, ordinateur en mode jour : mêmes couleurs claires que sur l'accueil (le mode jour du PC est .peint-jour, pas .clair) */
+@media (min-width:1200px){
+html.ant.peint-jour:is(#_a #_b,html) .bilv-fond{background:rgba(24,16,6,.58)!important;-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important}
+html.ant.peint-jour:is(#_a #_b,html) .bilv-b{background:linear-gradient(170deg,#fbf6ec,#f1e6d1)!important;color:#2f2214!important;border:1px solid #8a6630!important;box-shadow:inset 0 0 0 3px rgba(255,250,238,.7),inset 0 0 0 4px rgba(150,112,52,.35),0 30px 80px -20px rgba(20,12,2,.7)!important}
+html.ant.peint-jour:is(#_a #_b,html) .bilv-h h3{color:inherit!important}
+html.ant.peint-jour:is(#_a #_b,html) .bilv-x{border:1px solid #8a6630!important;background:rgba(255,250,240,.7)!important;color:#2f2214!important}
+html.ant.peint-jour:is(#_a #_b,html) .bilv-tabs button{background:linear-gradient(160deg,#fffcf4,#efe3cc)!important;border:1px solid #8a6630!important;color:#2f2214!important;box-shadow:inset 0 0 0 2px rgba(255,250,238,.55)!important}
+html.ant.peint-jour:is(#_a #_b,html) .bilv-tabs button[aria-selected=true]{background:linear-gradient(165deg,#e9cf8f,#c9a056 50%,#a97c33)!important;border-color:#6b4a1c!important;color:#24180a!important}
+html.ant.peint-jour:is(#_a #_b,html) .bilv-p{background:#e7dac1!important;border-top:1px solid rgba(138,102,48,.35)!important;border-bottom:1px solid rgba(138,102,48,.35)!important}
+html.ant.peint-jour:is(#_a #_b,html) .bilv-zb{background:rgba(251,246,236,.94)!important;border:1px solid #8a6630!important;color:#2f2214!important;box-shadow:0 6px 16px -8px rgba(40,24,4,.5)!important}
+html.ant.peint-jour:is(#_a #_b,html) .bilv-zb button{background:transparent!important;color:#2f2214!important}
+html.ant.peint-jour:is(#_a #_b,html) .bilv-zv{color:inherit!important}
+html.ant.peint-jour:is(#_a #_b,html) .bilv-dl{background:transparent!important;border:1px solid #8a6630!important;color:#2f2214!important;box-shadow:none!important}
+html.ant.peint-jour:is(#_a #_b,html) :is(.bilv-x,.bilv-tabs button,.bilv-zb button,.bilv-dl,.bilv-p):focus-visible{outline:3px solid #4f3209!important;outline-offset:2px!important}
+}
