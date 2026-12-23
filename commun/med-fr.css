@@ -19,3 +19,7 @@ html.peint svg[data-sym="vg-bambou"]{--med:url(/fond/medf/temple.webp)}
 html.peint svg[data-sym="vg-sakura"]{--med:url(/fond/medf/rameau.webp)}
 html.peint svg[data-sym="vg-cascade"]{--med:url(/fond/medf/fontaine.webp)}
 html.peint svg[data-sym="vg-pont"]{--med:url(/fond/medf/pont.webp)}
+html.peint .r-formule img[src*="formule-aube"]{background:url(/fond/medf/aube.webp) center/contain no-repeat!important;object-position:-99999px 0!important}
+html.peint .r-formule img[src*="formule-eclat"]{background:url(/fond/medf/eclat.webp) center/contain no-repeat!important;object-position:-99999px 0!important}
+html.peint .r-formule img[src*="formule-zenith"]{background:url(/fond/medf/zenith.webp) center/contain no-repeat!important;object-position:-99999px 0!important}
+html.peint .r-formule img[src*="formule-eclipse"]{background:url(/fond/medf/eclipse.webp) center/contain no-repeat!important;object-position:-99999px 0!important}

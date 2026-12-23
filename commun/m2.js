@@ -5,7 +5,11 @@
   var d = document, H = d.documentElement;
   if (!H.classList.contains('mob2')) return;
   var CH = location.pathname.replace(/index\.html$/, '');
-  var ACCUEIL = CH === '/';
+  var ACCUEIL = CH === '/' || CH === '/en/';
+  /* version anglaise (/en/) : mêmes pièces, libellés et adresses anglais */
+  var EN = /^en/i.test(H.lang || ''), U = window.ASC_URL || {};
+  function T(fr, en) { return EN ? en : fr; }
+  function url(k, fr) { return U[k] || fr; }
   function $(s, c) { return (c || d).querySelector(s); }
   function $$(s, c) { return [].slice.call((c || d).querySelectorAll(s)); }
   function el(t, cls, at) { var e = d.createElement(t); if (cls) e.className = cls; if (at) for (var k in at) e.setAttribute(k, at[k]); return e; }
@@ -61,13 +65,13 @@
       paresseux(qui);
     }
     if (bil) {
-      accent($('.bh-t1', bil), 'on vous les montre', true);
+      accent($('.bh-t1', bil), T('on vous les montre', 'we show it to you'), true);
       /* le bilan en trois étapes (textes de la page Méthode), puis un exemple dans la fenêtre des bilans, puis la mention « exemples fictifs » */
       var bw = $(':scope > .wrap', bil), DB = DONNEES[LG];
       if (bw && DB && DB.etapes && !$('.m2-bil', bw)) {
         var ob = el('ol', 'm2-pas-l m2-bil');
         [1, 2, 4].forEach(function (i) { if (DB.etapes[i]) ob.appendChild(pas(DB.etapes[i], i, false)); });
-        var vb = el('button', 'm2-btn2 m2-bil-voir', { type: 'button', 'data-bilan': 'odette' }); vb.textContent = 'Voir un exemple de bilan';
+        var vb = el('button', 'm2-btn2 m2-bil-voir', { type: 'button', 'data-bilan': 'odette' }); vb.textContent = T('Voir un exemple de bilan', 'See a sample assessment');
         var bn = $(':scope > .bh-n', bw);
         bw.insertBefore(paresseux(ob), bn || null); bw.insertBefore(vb, bn || null);
       }
@@ -85,8 +89,8 @@
         }
       });
       var qo = $('p.quiz-ouvre', pre);
-      if (qo && !$('.m2-q1', qo)) { var q1 = accent($('button', qo), 'Vous hésitez\u00a0?') || accent($('button', qo), 'Vous hésitez ?'); if (q1) q1.className = 'm2-q1'; }
-      accent($('h2 .ti', pre), 'vous');
+      if (qo && !$('.m2-q1', qo)) { var q1 = accent($('button', qo), T('Vous hésitez\u00a0?', 'Not sure?')) || accent($('button', qo), T('Vous hésitez ?', 'Not sure?')); if (q1) q1.className = 'm2-q1'; }
+      accent($('h2 .ti', pre), T('vous', 'you'));
       paresseux(pre);
     }
   }
@@ -132,10 +136,10 @@
       ['data-id', 'aria-current', 'id'].forEach(function (k) { a.removeAttribute(k); });
       a.classList.remove('sm-ici', 'ici', 'on');
       var t = $('.t', a) || $('span', a);
-      if (t) t.textContent = 'Accueil'; else a.textContent = 'Accueil';
+      if (t) t.textContent = T('Accueil', 'Home'); else a.textContent = T('Accueil', 'Home');
       $$('.sm-ici', a).forEach(function (x) { x.remove(); });
-    } else { a = el('a', 'sm-l'); a.textContent = 'Accueil'; }
-    a.setAttribute('href', '/');
+    } else { a = el('a', 'sm-l'); a.textContent = T('Accueil', 'Home'); }
+    a.setAttribute('href', url('accueil', '/'));
     if (ACCUEIL) a.setAttribute('aria-current', 'page');
     var ul = el('ul', 'sm-liste m2-sm-acc'), li = el('li');
     li.appendChild(a); ul.appendChild(li);
@@ -144,25 +148,26 @@
     function lien(href, txt) {
       var x = el('a', 'sm-l', { href: href }); x.innerHTML = '<span class="t"></span><span class="sm-ch" aria-hidden="true">›</span>';
       $('.t', x).textContent = txt;
-      if (CH === href) { x.setAttribute('aria-current', 'page'); x.classList.add('ici'); var ic = el('span', 'sm-ici', { 'aria-hidden': 'true' }); ic.textContent = 'Vous êtes ici'; x.appendChild(ic); }
+      if (CH === href) { x.setAttribute('aria-current', 'page'); x.classList.add('ici'); var ic = el('span', 'sm-ici', { 'aria-hidden': 'true' }); ic.textContent = T('Vous êtes ici', 'You are here'); x.appendChild(ic); }
       return x;
     }
     var site = $$(':scope > ul.sm-liste', corps).filter(function (u) { return u !== ul; }).pop();
     if (site && !$('.m2-sm-sit', corps)) {
-      var t = el('p', 'sm-ey m2-sm-sit-t'); t.textContent = 'Situations particulières';
+      var t = el('p', 'sm-ey m2-sm-sit-t'); t.textContent = T('Situations particulières', 'Specific situations');
       var us = el('ul', 'sm-liste m2-sm-sit');
-      [['/sport-sur-ordonnance/', 'Sport sur ordonnance'], ['/mal-de-dos/', 'Mal de dos'], ['/reprise-apres-maladie/', 'Reprendre après une maladie'], ['/coach-sportif-senior/', 'Après 60 ans']]
+      (EN ? [['/en/exercise-on-prescription/', 'Exercise on prescription'], ['/en/back-pain/', 'Back pain'], ['/en/exercise-after-illness/', 'Exercising again after an illness'], ['/en/fitness-after-60/', 'After 60']]
+        : [['/sport-sur-ordonnance/', 'Sport sur ordonnance'], ['/mal-de-dos/', 'Mal de dos'], ['/reprise-apres-maladie/', 'Reprendre après une maladie'], ['/coach-sportif-senior/', 'Après 60 ans']])
         .forEach(function (x) { var l = el('li'); l.appendChild(lien(x[0], x[1])); us.appendChild(l); });
       site.parentNode.insertBefore(t, site.nextSibling); t.parentNode.insertBefore(us, t.nextSibling);
     }
     var aides = $('.sm-aides', corps), mail = aides && $('a.sm-mail:not(.sm-lang)', aides);
     if (aides && !$('.m2-sm-tel', aides)) {
-      var tel = el('a', 'sm-mail m2-sm-tel', { href: 'tel:+33782348791' }); tel.textContent = '07 82 34 87 91';
+      var tel = el('a', 'sm-mail m2-sm-tel', { href: 'tel:+33782348791' }); tel.textContent = T('07 82 34 87 91', '+33 7 82 34 87 91');
       aides.insertBefore(tel, mail || null);
     }
     if (!$('.m2-sm-leg', corps)) {
       var lg = el('p', 'm2-sm-leg');
-      [['/mentions-legales/', 'Mentions légales'], ['/confidentialite/', 'Confidentialité'], ['/cgv/', 'Conditions de vente']]
+      [[url('mentions', '/mentions-legales/'), T('Mentions légales', 'Legal notice (in French)')], [url('confidentialite', '/confidentialite/'), T('Confidentialité', 'Privacy')], [url('cgv', '/cgv/'), T('Conditions de vente', 'Terms of sale (in French)')]]
         .forEach(function (x) { var l = el('a', '', { href: x[0] }); l.textContent = x[1]; lg.appendChild(l); });
       corps.appendChild(lg);
     }
@@ -189,13 +194,13 @@
     var b = e.target.closest('.som .sm-cta');
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    location.href = '/etre-appele/';
+    location.href = url('reserver', '/etre-appele/');
   }, true);
 
   /* Données officielles (étapes de Méthode) : recopiées à la fabrication depuis ces deux pages, jamais à la main */
-  var DONNEES = {"fr":{"etapes":[["Étape 1","On s’appelle","Vous me dites ce qui vous amène, et on fixe une heure chez vous."],["Étape 2","Le bilan initial, chez vous","Votre santé, vos habitudes, puis des tests simples qui donnent votre point de départ."],["Étape 3","Vos objectifs, ensemble","Des objectifs concrets, qui comptent pour vous."],["Étape 4","Des séances sur mesure","Adaptées à votre forme du jour, chez vous, avec le matériel que j’apporte."],["Étape 5","Vos progrès, en chiffres","On refait les tests régulièrement : vous voyez clairement ce qui a changé."]]}};
+  var DONNEES = {"fr":{"etapes":[["Étape 1","On s’appelle","Vous me dites ce qui vous amène, et on fixe une heure chez vous."],["Étape 2","Le bilan initial, chez vous","Votre santé, vos habitudes, puis des tests simples qui donnent votre point de départ."],["Étape 3","Vos objectifs, ensemble","Des objectifs concrets, qui comptent pour vous."],["Étape 4","Des séances sur mesure","Adaptées à votre forme du jour, chez vous, avec le matériel que j’apporte."],["Étape 5","Vos progrès, en chiffres","On refait les tests régulièrement : vous voyez clairement ce qui a changé."]]},"en":{"etapes":[["Step 1","We talk on the phone","You tell me what brings you, and we set a time at your home."],["Step 2","The initial assessment, at your home","Your health, your habits, then simple tests that give your starting point."],["Step 3","Your goals, together","Concrete goals that matter to you."],["Step 4","Tailor-made sessions","Adapted to how you feel that day, at your home, with the equipment I bring."],["Step 5","Your progress, in figures","We repeat the tests regularly: you see clearly what has changed."]]}};
   var LG = /^en/i.test(H.lang || '') ? 'en' : 'fr';
-  var L = { fr: { etapes: 'Comment ça se passe ?', lienTarifs: '/tarifs/', fermer: 'Fermer' } }[LG];
+  var L = { fr: { etapes: 'Comment ça se passe ?', lienTarifs: '/tarifs/', fermer: 'Fermer' }, en: { etapes: 'How does it work?', lienTarifs: url('tarifs', '/en/pricing/'), fermer: 'Close' } }[LG];
   function sansAccent(s) { return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
 
   /* Fenêtre commune (détail d'une formule…) : thème du site, titre, croix 44 px, défilement interne ; Échap, focus gardé puis rendu */
@@ -260,7 +265,7 @@
     var E1 = $('.q-etape[data-e="1"]', q), E2 = $('.q-etape[data-e="2"]', q), R = $('.q-res', q), P = $('.q-prog', q), page = 1;
     if (E2 && !$('.m2-q-ret', E2)) {
       var rt = el('button', 'm2-q-ret', { type: 'button' });
-      rt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Retour</span>';
+      rt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + T('Retour', 'Back') + '</span>';
       E2.appendChild(rt);
     }
     function aller(n, sens) {
@@ -306,7 +311,7 @@
     var D = DONNEES[LG];
     if (!D || !D.etapes || !D.etapes.length) return null;
     var s = el('section', 'sec m2-etapes', { 'aria-labelledby': 'm2-et-t' });
-    s.innerHTML = '<div class="wrap"><div class="m2-9 m2-et-titre"><p class="eyebrow">Le déroulé</p><h2 id="m2-et-t"></h2></div><ol class="m2-pas-l"></ol></div>';
+    s.innerHTML = '<div class="wrap"><div class="m2-9 m2-et-titre"><p class="eyebrow">' + T('Le déroulé', 'The process') + '</p><h2 id="m2-et-t"></h2></div><ol class="m2-pas-l"></ol></div>';
     $('h2', s).textContent = L.etapes;
     paresseux($('.m2-et-titre', s));
     var ol = $('ol', s);
@@ -348,13 +353,13 @@
     z.setAttribute('tabindex', '0'); z.classList.add('m2-car-z');
     if (!o.liste) {
       z.setAttribute('role', 'region'); z.setAttribute('aria-roledescription', 'carrousel');
-      if (!z.getAttribute('aria-label')) z.setAttribute('aria-label', o.nom || 'Citations');
+      if (!z.getAttribute('aria-label')) z.setAttribute('aria-label', o.nom || T('Citations', 'Quotes'));
       it.forEach(function (f, i) { if (f.tagName !== 'ARTICLE') f.setAttribute('role', 'group'); f.setAttribute('aria-roledescription', o.un || 'citation'); f.setAttribute('aria-label', (i + 1) + ' sur ' + it.length); });
     }
     var nav = el('div', 'm2-car');
     nav.innerHTML = '<button type="button" class="m2-car-b" data-d="-1">' + FL + '</button><span class="m2-car-n" aria-live="polite"></span><button type="button" class="m2-car-b" data-d="1">' + FL.replace('M15 5l-7 7 7 7', 'M9 5l7 7-7 7') + '</button>';
     var n = $('.m2-car-n', nav), bs = $$('button', nav), cur = -1, raf = 0;
-    bs[0].setAttribute('aria-label', o.prec || 'Citation précédente'); bs[1].setAttribute('aria-label', o.suiv || 'Citation suivante');
+    bs[0].setAttribute('aria-label', o.prec || T('Citation précédente', 'Previous quote')); bs[1].setAttribute('aria-label', o.suiv || T('Citation suivante', 'Next quote'));
     box.appendChild(nav);
     function maj() {
       raf = 0;
@@ -475,7 +480,7 @@
     var cf2 = $('.m2-cf', f), ap = fo && $('.r-appel', fo), no = w && $(':scope > .tf-note', w), ca = $('.m2-ca', f);
     var px = fo && $('p.tf-prix', fo);
     if (px && p.id !== 'p-methode' && !$('.m2-vt', fo)) {
-      var vt = el('p', 'm2-vt'), va = el('a', '', { href: L.lienTarifs }); va.textContent = 'Voir les tarifs';
+      var vt = el('p', 'm2-vt'), va = el('a', '', { href: L.lienTarifs }); va.textContent = T('Voir les tarifs', 'See pricing');
       vt.appendChild(va); px.parentNode.insertBefore(vt, px.nextSibling);
     }
     if (cf2 && (ap || no)) {
@@ -489,6 +494,7 @@
      informations réparties sur plusieurs panneaux ; socle. Tout le contenu reste celui de la page. */
   /* Typographie française : espace insécable avant : ; ! ? » et après « (le texte reste celui de la page) */
   function ponctuation(r) {
+    if (EN) return;
     var w = d.createTreeWalker(r, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName) ? 2 : 1; } }), n, t;
     while ((n = w.nextNode())) { t = n.nodeValue; if (/ [:;!?\u00bb]|\u00ab /.test(t)) n.nodeValue = t.replace(/ ([:;!?\u00bb])/g, '\u00a0$1').replace(/\u00ab /g, '\u00ab\u00a0'); }
   }
@@ -623,7 +629,7 @@
       if (md) { neuf(md, 'm2-meth-ordo'); paresseux(md); gal.parentNode.insertBefore(md, gal.nextSibling); }
       pc.appendChild(paresseux(decor('m2-meth-socle')));
       var vu = -1;
-      carrousel(ol, gal, { sel: ':scope > li', liste: true, prec: 'Étape précédente', suiv: 'Étape suivante', change: function (i) {
+      carrousel(ol, gal, { sel: ':scope > li', liste: true, prec: T('Étape précédente', 'Previous step'), suiv: T('Étape suivante', 'Next step'), change: function (i) {
         pm.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_ETAPES[i] || 'suivi') + '.webp)');
         if (vu > -1) { pm.classList.remove('m2-pm-ch'); void pm.offsetWidth; pm.classList.add('m2-pm-ch'); }
         vu = i;
@@ -661,7 +667,7 @@
       if (!sh4.children.length) sh4.remove();
       $$(':scope > article.scroll', sc).forEach(function (a, i) { a.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_VERTUS[i] || 'suivi') + '.webp)'); });
       neuf(code, 'm2-meth-galerie4'); paresseux(code);
-      carrousel(sc, code, { sel: ':scope > article', un: 'principe', prec: 'Principe précédent', suiv: 'Principe suivant' });
+      carrousel(sc, code, { sel: ':scope > article', un: 'principe', prec: T('Principe précédent', 'Previous principle'), suiv: T('Principe suivant', 'Next principle') });
       lv.appendChild(paresseux(decor('m2-meth-postures')));
     }
 
@@ -754,7 +760,7 @@
       var ps = $$(':scope > p', t);
       if (ps.length > 1 && !$('.m2-suite', t)) {
         ps.slice(1).forEach(function (x) { x.hidden = true; x.classList.add('m2-plie'); });
-        var b = el('button', 'm2-suite', { type: 'button', 'aria-expanded': 'false' }); b.textContent = 'Lire la suite';
+        var b = el('button', 'm2-suite', { type: 'button', 'aria-expanded': 'false' }); b.textContent = T('Lire la suite', 'Read more');
         b.addEventListener('click', function () {
           var r = ps.slice(1);
           r.forEach(function (x) { x.hidden = false; });
@@ -771,7 +777,7 @@
       var t23 = cartouche(sh3, 'm2-qsj-t23'), pano = panneau('m2-qsj-pano', [$(':scope > p.body', sh3), ro]);
       t23.parentNode.insertBefore(pano, t23.nextSibling);
       if (!sh3.children.length) sh3.remove();
-      carrousel(es, pano, { sel: ':scope > li', liste: true, prec: 'Étape précédente', suiv: 'Étape suivante' });
+      carrousel(es, pano, { sel: ':scope > li', liste: true, prec: T('Étape précédente', 'Previous step'), suiv: T('Étape suivante', 'Next step') });
     }
 
     /* 24 : titre ; un diplôme par rangée, son sceau dans l'anneau ; « Sur le terrain » ; une expérience par cadre */
@@ -930,14 +936,14 @@
     var l = $('.pied-l', f);
     if (l && !$('.m2-pied-fin', f)) {
       var fin = el('div', 'm2-pied-fin'), ln = el('p', 'm2-pied-liens');
-      ['/mentions-legales/', '/confidentialite/', '/cgv/'].forEach(function (h) { var x = $('a[href="' + h + '"]', l); if (x) ln.appendChild(x); });
+      [url('mentions', '/mentions-legales/'), url('confidentialite', '/confidentialite/'), url('cgv', '/cgv/')].forEach(function (h) { var x = $('a[href="' + h + '"]', l); if (x) ln.appendChild(x); });
       fin.appendChild(ln);
       var co = $(':scope > span', l); if (co) { co.classList.add('m2-pied-co'); fin.appendChild(co); }
       f.appendChild(fin);
     }
-    if (!(!ACCUEIL && $('#tel-fin')) && !/^\/etre-appele\//.test(CH)) {
+    if (!(!ACCUEIL && $('#tel-fin')) && !/^\/(etre-appele|en\/call-back)\//.test(CH)) {
       var r = neuf(el('div'), 'm2-pied-rappel');
-      r.innerHTML = '<p>Je vous rappelle <span class="m2-nw">moi-même</span>. L’appel ne vous engage à rien.</p><a class="m2-rappel-btn" href="/etre-appele/">Être appelé<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
+      r.innerHTML = T('<p>Je vous rappelle <span class="m2-nw">moi-même</span>. L’appel ne vous engage à rien.</p>', '<p>I call you back <span class="m2-nw">myself</span>. The call commits you to nothing.</p>') + '<a class="m2-rappel-btn" href="' + url('reserver', '/etre-appele/') + '">' + T('Être appelé', 'Request a call') + '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
       g.insertBefore(paresseux(r), g.firstChild);
     }
   }

@@ -92,7 +92,7 @@ if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.fo
 });
 })();
 ;(function(){/* À propos, « Mon histoire » : le chemin en 3 étapes, un onglet par étape */
-var L=document.querySelector(".cha-l");if(!L)return;var T=[].slice.call(L.querySelectorAll(".cha"));
+var L=document.querySelector(".cha-l");if(!L)return;var T=[].slice.call(L.querySelectorAll(".cha[role=tab]"));
 function ouvrir(t,focus){T.forEach(function(x){var on=x===t,p=document.getElementById(x.getAttribute("aria-controls"));x.setAttribute("aria-selected",on?"true":"false");x.tabIndex=on?0:-1;if(p){p.hidden=!on;if(on)p.classList.add("in")}});focus&&t.focus()}
 T.forEach(function(t,k){t.addEventListener("click",function(){ouvrir(t)});t.addEventListener("keydown",function(e){var n=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(n){e.preventDefault();ouvrir(T[(k+n+T.length)%T.length],true)}})});
 })();
