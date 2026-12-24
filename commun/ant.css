@@ -72,10 +72,10 @@ html.ant:is(#_a #_b,html) .ant-s .bes-lune svg.vg{clip-path:circle(50% at 50% 50
 html.ant:is(#_a #_b,html) .ant-s .moonbox .moon>.tag.vgt{display:none!important}
 
 /* médaillons dont le dessin a été recopié dans la page (effet de relief) : même image Renaissance que le symbole d’origine */
-html.peint svg[data-sym="vg-sante"]{--med:url(/fond/med/eveil.webp)}
-html.peint svg[data-sym="vg-forme"]{--med:url(/fond/med/elan.webp)}
-html.peint svg[data-sym="vg-aube"]{--med:url(/fond/med/envol.webp)}
-html.peint svg[data-sym="vg-enfant"]{--med:url(/fond/med/plume.webp)}
+html.peint svg[data-sym="vg-sante"]{--med:url(/fond/parcours/eveil-256.webp)}
+html.peint svg[data-sym="vg-forme"]{--med:url(/fond/parcours/elan-256.webp)}
+html.peint svg[data-sym="vg-aube"]{--med:url(/fond/parcours/envol-256.webp)}
+html.peint svg[data-sym="vg-enfant"]{--med:url(/fond/parcours/plume-256.webp)}
 html.peint svg[data-sym="vg-force"]{--med:url(/fond/med/muscles.webp)}
 html.peint svg[data-sym="vg-cardio"]{--med:url(/fond/med/coeur.webp)}
 html.peint svg[data-sym="vg-coord"]{--med:url(/fond/med/cerveau.webp)}

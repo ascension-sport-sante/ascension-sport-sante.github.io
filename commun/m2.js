@@ -730,7 +730,7 @@
         var h3 = $('h3', a), k = sansAccent(h3 && h3.textContent);
         if (['eveil', 'elan', 'envol', 'plume'].indexOf(k) < 0) return;
         neuf(a, 'm2-vr m2-meth-' + k);
-        a.style.setProperty('--m2-med', 'url(/fond/m/med/' + k + '-384.webp)');
+        a.style.setProperty('--m2-med', 'url(/fond/parcours/' + k + '-384.webp)');
         a.insertBefore(el('span', 'm2-tk', { 'aria-hidden': 'true' }), a.firstChild);
         var b = el('span', 'm2-sc', { 'aria-hidden': 'true' });
         b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg>';
@@ -773,7 +773,9 @@
     'vgm-sceau': 'suivi', 'vgm-visite': 'maison', 'vgm-progres': 'progression' };
   function medDe(x, sur) {
     var u = x && $('use', x), h = (u && (u.getAttribute('href') || u.getAttribute('xlink:href'))) || '', k = h.replace(/^#(vg-)?/, '');
-    return 'url(/fond/medf/' + ((sur && sur[k]) || MEDV[k] || 'suivi') + '.webp)';
+    var n = (sur && sur[k]) || MEDV[k] || 'suivi';
+    /* Les quatre parcours ont leurs médaillons à personnages (fond/parcours) */
+    return ['eveil', 'elan', 'envol', 'plume'].indexOf(n) < 0 ? 'url(/fond/medf/' + n + '.webp)' : 'url(/fond/parcours/' + n + '-256.webp)';
   }
   function qsjPage() {
     var p = $('#p-coach');
