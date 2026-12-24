@@ -156,10 +156,10 @@ html.peint :is(.vgx,.c-med,.bes-lune .vgx){box-shadow:none!important;background:
 html.peint .c-med{filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
 html.peint .vgx{filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
 /* d'après le dessin remplacé */
-html.peint :is(svg.vg,svg):has(use[href^="#vg-sante"]){--med:url(/fond/med/eveil.webp)}
-html.peint :is(svg.vg,svg):has(use[href^="#vg-forme"]){--med:url(/fond/med/elan.webp)}
-html.peint :is(svg.vg,svg):has(use[href^="#vg-aube"]){--med:url(/fond/med/envol.webp)}
-html.peint :is(svg.vg,svg):has(use[href^="#vg-enfant"]){--med:url(/fond/med/plume.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-sante"]){--med:url(/fond/parcours/eveil-256.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-forme"]){--med:url(/fond/parcours/elan-256.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-aube"]){--med:url(/fond/parcours/envol-256.webp)}
+html.peint :is(svg.vg,svg):has(use[href^="#vg-enfant"]){--med:url(/fond/parcours/plume-256.webp)}
 html.peint :is(svg.vg,svg):has(use[href^="#vg-force"]){--med:url(/fond/med/muscles.webp)}
 html.peint :is(svg.vg,svg):has(use[href^="#vg-cardio"]){--med:url(/fond/med/coeur.webp)}
 html.peint :is(svg.vg,svg):has(use[href^="#vg-coord"]){--med:url(/fond/med/cerveau.webp)}
@@ -218,10 +218,10 @@ html.peint .bes-hero .bes-lune svg.vg:has(use[href^="#vg-fude"]){--med:url(/fond
 
 /* parcours et « Qui suis-je ? » : comme l'ancien site, la silhouette animée en grand (dessinée par le script),
    l'emblème du parcours en petit, posé sur le bord */
-html.peint .moon[data-moon="2"]{--emb:url(/fond/med/g/eveil.webp)}
-html.peint .moon[data-moon="1"]{--emb:url(/fond/med/g/elan.webp)}
-html.peint .moon[data-moon="8"]{--emb:url(/fond/med/g/envol.webp)}
-html.peint .moon[data-moon="0"]{--emb:url(/fond/med/g/plume.webp)}
+html.peint .moon[data-moon="2"]{--emb:url(/fond/parcours/eveil-640.webp)}
+html.peint .moon[data-moon="1"]{--emb:url(/fond/parcours/elan-640.webp)}
+html.peint .moon[data-moon="8"]{--emb:url(/fond/parcours/envol-640.webp)}
+html.peint .moon[data-moon="0"]{--emb:url(/fond/parcours/plume-640.webp)}
 html.peint .moon[data-moon="3"]{--emb:url(/fond/med/g/lampe.webp)}
 html.peint .moon[data-moon] .tag.vgt{background:var(--emb,none) center/contain no-repeat!important;box-shadow:none!important;border:0!important;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
 html.peint .moon[data-moon] .tag.vgt svg{display:none}
