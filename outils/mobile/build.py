@@ -64,6 +64,10 @@ def css():
     return s
 
 
+BILAN_ACCUEIL = {"fr": [[1, ["Étape 2", "Le bilan, chez vous", "Votre santé, vos habitudes, puis des tests simples qui donnent votre point de départ."]], [2, ["Étape 3", "Vos objectifs, ensemble", "Des objectifs concrets, qui comptent pour vous."]], [4, ["Étape 5", "Vos progrès, en chiffres", "On refait les tests régulièrement : vous voyez clairement ce qui a changé."]]], "en": [[1, ["Step 2", "The assessment, at your home", "Your health, your habits, then simple tests that give your starting point."]], [2, ["Step 3", "Your goals, together", "Concrete goals that matter to you."]], [4, ["Step 5", "Your progress, in figures", "We repeat the tests regularly: you see clearly what has changed."]]]}
+"""Les trois plaques du bilan de l'accueil (téléphone) : figées, elles ne suivent pas le déroulé de Méthode (aucune formule dans le bilan de l'accueil)."""
+
+
 def donnees():
     """Étapes (page Méthode), recopiées telles quelles à chaque fabrication : une seule source, la page officielle."""
     out = {}
@@ -78,7 +82,7 @@ def donnees():
         ol = re.search(r'<ol class="chemin[^"]*"[^>]*>(.*?)</ol>', m, re.S).group(1)
         et = [list(x) for x in re.findall(r'<div class="et-t"><small>(.*?)</small><h3>(.*?)</h3><p>(.*?)</p></div>', ol, re.S)]
         assert len(et) == 5, len(et)
-        out[lg] = {'etapes': et}
+        out[lg] = {'etapes': et, 'bilan': BILAN_ACCUEIL[lg]}
     return out
 
 

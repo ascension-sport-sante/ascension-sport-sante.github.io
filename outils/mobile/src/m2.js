@@ -68,11 +68,11 @@
     }
     if (bil) {
       accent($('.bh-t1', bil), T('on vous les montre', 'we show it to you'), true);
-      /* le bilan en trois étapes (textes de la page Méthode), puis un exemple dans la fenêtre des bilans, puis la mention « exemples fictifs » */
+      /* le bilan en trois plaques (textes figés dans build.py, indépendants du déroulé de Méthode), puis un exemple dans la fenêtre des bilans, puis la mention « exemples fictifs » */
       var bw = $(':scope > .wrap', bil), DB = DONNEES[LG];
       if (bw && DB && DB.etapes && !$('.m2-bil', bw)) {
         var ob = el('ol', 'm2-pas-l m2-bil');
-        [1, 2, 4].forEach(function (i) { if (DB.etapes[i]) ob.appendChild(pas(DB.etapes[i], i, false)); });
+        (DB.bilan || [1, 2, 4].map(function (i) { return [i, DB.etapes[i]]; })).forEach(function (b) { if (b[1]) ob.appendChild(pas(b[1], b[0], false)); });
         var vb = el('button', 'm2-btn2 m2-bil-voir', { type: 'button', 'data-bilan': 'odette' }); vb.textContent = T('Voir ses bilans', 'See their assessments');
         var bn = $(':scope > .bh-n', bw), hi = histoire(bil, vb);
         bw.insertBefore(paresseux(ob), bn || null); if (hi) bw.insertBefore(hi, bn || null); bw.insertBefore(vb, bn || null);
