@@ -1289,7 +1289,7 @@ tout();addEventListener("resize",function(){[].forEach.call(D.querySelectorAll("
 if(D.fonts&&D.fonts.ready)D.fonts.ready.then(plus_tard);
 if(window.ResizeObserver){var ro=new ResizeObserver(plus_tard);[].forEach.call(D.querySelectorAll("main .ant-s[data-an]"),function(S){var t=T[S.getAttribute("data-an")];if(t&&t[3]){var e=S.querySelector(t[3].s);if(e)ro.observe(e)}})}})();
 
-/* Fenêtres (ordinateur) : arrière-plan inerte tant qu'une fenêtre est ouverte, focus rendu au déclencheur à la fermeture. Vérifié seulement après un clic ou une touche : aucun coût au défilement. */
+/* Fenêtres (ordinateur) : arrière-plan inerte tant qu'une fenêtre est ouverte, focus rendu au déclencheur à la fermeture. Vérifié après un clic, une touche, ou quand une fenêtre se montre ou se cache (attribut hidden, par exemple fermée par « Précédent ») : aucun coût au défilement. */
 (function(){var D=document,H=D.documentElement;if(!H.classList.contains("ant")||!matchMedia("(min-width:1200px)").matches)return;
 var last=null,on=null,set=[];
 function cur(){var l=D.querySelectorAll('[aria-modal="true"]:not([hidden]):not(.som),dialog[open]');for(var i=0;i<l.length;i++){var m=l[i];if(m.tagName==="DIALOG"&&m.matches(":modal"))continue;if(m.getClientRects().length&&getComputedStyle(m).visibility!=="hidden")return m}return null}
@@ -1298,6 +1298,7 @@ if(m){for(var n=m;n&&n!==D.body;n=n.parentElement)[].forEach.call(n.parentElemen
 else if(last&&last.isConnected&&(!D.activeElement||D.activeElement===D.body)){try{last.focus({preventScroll:true})}catch(e){}}
 on=m}
 function plan(){setTimeout(maj,40);setTimeout(maj,400);setTimeout(maj,900)}
+new MutationObserver(function(){setTimeout(maj,30)}).observe(D.body,{subtree:true,attributes:true,attributeFilter:["hidden"]});
 new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)if(ms[i].removedNodes.length||ms[i].addedNodes.length){setTimeout(maj,30);return}}).observe(D.body,{childList:true});
 D.addEventListener("focusin",function(e){if(!on&&!e.target.closest('[aria-modal="true"],dialog'))last=e.target},true);
 D.addEventListener("click",plan,true);D.addEventListener("keydown",function(e){if(/^(Escape|Enter| )$/.test(e.key))plan()},true)})();
@@ -1418,6 +1419,18 @@ if(m.hidden){if(e.target===b&&(k==="ArrowDown"||k==="ArrowUp")){e.preventDefault
 var i=L.indexOf(document.activeElement);e.preventDefault();
 if(k==="Home")i=0;else if(k==="End")i=L.length-1;else if(k==="ArrowDown")i=i<0?0:(i+1)%L.length;else i=i<0?L.length-1:(i-1+L.length)%L.length;L[i].focus()})})();
 
+/* Seuil de fin de page (ordinateur seulement) : « On en parle ? » juste avant le pied de page des pages intérieures.
+   Textes repris mot pour mot du site (accueil FR / EN, fenêtre de rappel) ; le bouton ouvre la même fenêtre de rappel que le haut de page.
+   Rien sur téléphone, tablette ou écran tactile : aucun élément créé hors ordinateur à souris. */
+(function(){var D=document,H=D.documentElement;if(!H.classList.contains("ant")||H.classList.contains("mob2")||!matchMedia("(min-width:1200px)").matches||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+var P=location.pathname,F=D.querySelector("footer.pied");if(!F||D.querySelector(".pp-seuil")||/^\/(en\/)?$|^\/(etre-appele|a-propos)\/|^\/en\/(call-back|about)\//.test(P))return;
+var EN=(H.lang||"").indexOf("en")===0,T=EN?{t:"Shall we talk?",x:"Leave your first name and number: I call you back myself. The call commits you to nothing.",b:"Request a call",o:"or call me:",n:"+33 7 82 34 87 91",f:"See the plans",u:"/en/pricing/",r:"/en/call-back/"}:{t:"On en parle ?",x:"Laissez votre prénom et votre numéro : je vous rappelle moi-même. L’appel ne vous engage à rien.",b:"Être appelé",o:"ou appelez‑moi :",n:"07 82 34 87 91",f:"Voir les formules",u:"/tarifs/",r:"/etre-appele/"};
+var HB=D.querySelector('main a.btn[href="#contact"]'),HC=HB||D.querySelector('header a.nv-cta'),M=D.querySelector(".r-modal"),L=HB?HB.textContent.replace(/[→\s]+$/,"").trim():"";if(L.indexOf(T.b)!==0)L=T.b;
+var C=D.createElement("style");C.id="pp-seuil-css";C.textContent='.pp-seuil{display:none}@media (min-width:1200px) and (hover:hover) and (pointer:fine){html.ant .pp-seuil{display:block;background:rgb(18,12,7);color:rgb(230,214,184);padding:64px 24px 8px;text-align:center;position:relative}html.ant .pp-seuil-in{max-width:760px;margin:0 auto}html.ant .pp-seuil h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:42px;line-height:1.1;color:#F6EAD0;margin:0 0 14px;letter-spacing:0;text-transform:none}html.ant .pp-seuil p{font-size:19px;line-height:1.55;text-wrap:balance;margin:0 auto 22px;max-width:40em;color:rgb(234,220,192)}html.ant .pp-act{display:flex;flex-wrap:wrap;gap:14px 18px;justify-content:center;align-items:center;margin:0 0 18px}html.ant .pp-seuil .pp-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:7px;background:linear-gradient(rgb(162,55,42),rgb(132,42,29) 55%,rgb(118,37,26));font:700 18px/1.2 "Atkinson Hyperlegible Next","Source Sans 3",system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 16px rgba(0,0,0,.35)}html.ant .pp-seuil .pp-btn:hover{filter:brightness(1.08)}html.ant .pp-seuil .pp-tel{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:1px solid rgba(210,169,94,.7);border-radius:7px;text-decoration:none;font:600 18px/1.2 "Atkinson Hyperlegible Next",system-ui,sans-serif}html.ant .pp-seuil .pp-tel b{letter-spacing:.04em}html.ant .pp-seuil .pp-lien{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px}html.ant .pp-seuil :is(a,button):focus-visible{outline:3px solid #F2D58E;outline-offset:3px}html.ant:is(#_a #_b #_c #_d,html) .pp-seuil .pp-btn,html.ant:is(#_a #_b #_c #_d,html) .pp-seuil .pp-btn:visited{color:rgb(251,238,219)!important;-webkit-text-fill-color:rgb(251,238,219)!important}html.ant:is(#_a #_b #_c #_d,html) .pp-seuil .pp-tel,html.ant:is(#_a #_b #_c #_d,html) .pp-seuil .pp-tel:visited{color:#F6EAD0!important;-webkit-text-fill-color:#F6EAD0!important}html.ant:is(#_a #_b #_c #_d,html) .pp-seuil .pp-lien,html.ant:is(#_a #_b #_c #_d,html) .pp-seuil .pp-lien:visited{color:rgb(226,192,122)!important;-webkit-text-fill-color:rgb(226,192,122)!important}}';D.head.appendChild(C);
+var S=D.createElement("section");S.className="pp-seuil";S.setAttribute("aria-labelledby","pp-seuil-t");
+S.innerHTML='<div class="pp-seuil-in"><h2 id="pp-seuil-t">'+T.t+'</h2><p>'+T.x+'</p><div class="pp-act"><a class="pp-btn" href="'+(M&&HC?"#contact":T.r)+'">'+L+'</a><a class="pp-tel" href="tel:+33782348791"><span>'+T.o+'</span> <b>'+T.n+'</b></a>'+(/\/(tarifs|pricing)\//.test(P)?"":'<a class="pp-lien" href="'+T.u+'">'+T.f+'</a>')+'</div></div>';
+F.parentNode.insertBefore(S,F);
+var B=S.querySelector(".pp-btn");if(M&&HC)B.addEventListener("click",function(e){if(!M.hidden)return;setTimeout(function(){if(M.hidden){e.preventDefault();HC.click()}},0)})})();
 </script>
 </body>
 </html>

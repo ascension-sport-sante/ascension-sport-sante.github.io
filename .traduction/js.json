@@ -512,6 +512,10 @@
   [
    "Votre demande n’est pas partie : la connexion n’a pas répondu.",
    "Your request wasn’t sent: the connection didn’t respond."
+  ],
+  [
+   "Une séance découverte de ma méthode",
+   "A discovery session of my method"
   ]
  ],
  "/commun/telephone.js": [
