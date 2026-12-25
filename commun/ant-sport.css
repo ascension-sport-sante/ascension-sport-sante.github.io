@@ -1,8 +1,7 @@
 /* Interventions peintes posées dans les tableaux (kit, reliefs, planches) — ordinateur seulement (fichier chargé à partir de 1200 px, règles limitées à html.ant).
    Chaque calque est ajouté au tableau de sa section (même boîte, même échelle) : il suit le tableau à toutes les tailles,
    ne capte aucun clic, ne recouvre aucun texte. Jour et nuit ont chacun leur fichier (un seul est téléchargé). Pour tout retirer : enlever le lien vers ce fichier. */
-/* Accueil, haut de page : kit de coaching au sol (remplace le petit sac) */
-html.ant:is(#_a #_b,html) .ant-s[data-an="01-accueil_01-accueil"]::after{background-image:url(/fond/sport/accueil-kit-jour.webp),var(--an-j,none)!important;background-position:25.737% 100.934%,center!important;background-size:23.657% 22.69%,100% 100%!important;background-repeat:no-repeat!important}
+/* Accueil, haut de page : kit de coaching au sol (remplace le petit sac), la nuit seulement : en jour, le kit est peint dans le tableau (-v2). */
 html.ant:is(#_a #_b,html):not(.peint-jour) .ant-s[data-an="01-accueil_01-accueil"]::after{background-image:url(/fond/sport/accueil-kit-nuit.webp),var(--an-n,none)!important;background-position:25.772% 101.536%,center!important;background-size:24.008% 23.428%,100% 100%!important;background-repeat:no-repeat!important}
 /* Après 60 ans, haut de page : relief « se lever d’une chaise » au-dessus du fauteuil */
 html.ant:is(#_a #_b,html) .ant-s[data-an="14-apres-60-ans_01-fort-stable-autonome"]::after{background-image:url(/fond/sport/senior-relief-jour.webp),var(--an-j,none)!important;background-position:7.42% 39.747%,center!important;background-size:15.759% 18.672%,100% 100%!important;background-repeat:no-repeat!important}
