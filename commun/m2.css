@@ -1682,3 +1682,15 @@ html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil #bilan-acc
 html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil #bilan-accueil .m2-bil>.m2-pas>.m2-k{width:46px!important}
 html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil #bilan-accueil .m2-bil .m2-pas-t h3{font-size:1.125rem!important;margin-bottom:1px!important}
 html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil #bilan-accueil .m2-bil .m2-pas-t p{font-size:.9375rem!important;line-height:1.4!important}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .m2-meth-cadre::before{border-width:calc(75 * var(--u)) calc(20.48 * var(--u)) calc(85 * var(--u))!important;border-image:var(--meth-intro) 21.429% 2% 24.286% 2% fill/calc(75 * var(--u)) calc(20.48 * var(--u)) calc(85 * var(--u)) stretch round!important}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .m2-meth-cadre .venn.constel{width:100%!important;height:auto!important;--M:min(124px,31vw)!important}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .constel .c-rot{position:static!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px 6px!important;width:100%!important;height:auto!important;transform:none!important;padding:4px 0 2px!important}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .constel .c-rot>svg,html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .constel .c-coeur{display:none!important}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .constel .c-astre{position:relative!important;left:auto!important;top:auto!important;transform:none!important;margin:0 auto!important;width:var(--M)!important;height:auto!important}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .constel .c-astre[data-i="3"]{order:1}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .constel .c-astre[data-i="2"]{order:2}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .constel .c-astre[data-i="0"]{order:3}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .constel .c-astre[data-i="1"]{order:4}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .constel :is(.c-droit,.c-flotte){width:var(--M)!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .constel .c-med{width:var(--M)!important;height:var(--M)!important;box-shadow:0 0 0 3px #C9A15A,0 0 0 4.5px rgba(90,55,15,.5),0 9px 18px -7px rgba(30,14,4,.7)!important}
+html.mob2:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html).m2-meth #grades .constel .c-astre b{position:static!important;transform:none!important;top:auto!important;bottom:auto!important;left:auto!important;margin:11px 0 0!important}
