@@ -645,7 +645,7 @@
      14 cartouche, pont et son anneau (médaillon de l'étape affichée), galerie (les 5 étapes en carrousel), ordonnance, socle ;
      15 cartouche, quatre rangées-liens (anneau du tableau, médaillon réel, bouton rond rouge), explication et source, frise ;
      16 cartouche, introduction, galerie des sept vertus (carrousel), frise des postures. */
-  var MED_PIL = ['muscles', 'genou', 'coeur', 'cerveau'], MED_VERTUS = ['cible', 'relever', 'protege', 'amphore', 'lanterne', 'suivi', 'pont'];
+  var MED_PIL = ['muscles-v2', 'genou-v2', 'coeur-v2', 'cerveau-v2'], MED_VERTUS = ['cible', 'relever', 'protege', 'amphore', 'lanterne', 'suivi', 'pont'];
   function cartouche(sh, cls) {
     var c = neuf(el('div'), cls + ' m2-cart');
     c.appendChild(el('div', 'm2-o', { 'aria-hidden': 'true' }));
@@ -679,7 +679,7 @@
       var rot = $('.c-rot', venn); if (rot) { rot.removeAttribute('aria-hidden'); $$(':scope > svg', rot).forEach(function (x) { x.setAttribute('aria-hidden', 'true'); }); }
       $$('.c-astre', venn).forEach(function (a) {
         var i = +a.getAttribute('data-i'), pl = $('.pillar[data-i="' + i + '"]', tr), h4 = pl && $('h4', pl);
-        a.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_PIL[i] || 'muscles') + '.webp)');
+        a.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_PIL[i] || 'muscles-v2') + '.webp)');
         $$('svg', a).forEach(function (x) { x.setAttribute('aria-hidden', 'true'); });
         a.setAttribute('role', 'button'); a.setAttribute('tabindex', '0'); a.setAttribute('aria-haspopup', 'dialog');
         if (h4) a.setAttribute('aria-label', h4.textContent);
@@ -691,7 +691,7 @@
         e.preventDefault(); e.stopPropagation();
         var i = +a.getAttribute('data-i'), pl = $('.pillar[data-i="' + i + '"]', tr); if (!pl) return;
         var corps = d.createDocumentFragment(), m = el('span', 'm2-dlg-med', { 'aria-hidden': 'true' });
-        m.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_PIL[i] || 'muscles') + '.webp)'); corps.appendChild(m);
+        m.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_PIL[i] || 'muscles-v2') + '.webp)'); corps.appendChild(m);
         $$(':scope > p', pl).forEach(function (x) { corps.appendChild(x.cloneNode(true)); });
         fenetre($('h4', pl).textContent, '', corps, a);
       };
