@@ -42,3 +42,30 @@ html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-go{height:48px!
 html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-nav{margin-top:8px!important}
 html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-garantie{margin-top:8px!important}
 }
+
+/* Fenêtres de lecture découpées en pages (commun/fenetres-pc.js) : jamais de défilement */
+@media (min-width:1200px) and (hover:hover) and (pointer:fine){
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .fpg{overflow:hidden!important}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .fpg-cache{display:none!important}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .fpg-nav{position:absolute;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--fe-line,rgba(107,69,17,.22));z-index:2}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .fpg-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:120px;padding:0 20px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;line-height:1;cursor:pointer;text-shadow:none;box-shadow:none;transition:filter .15s ease}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .fpg-nav button[hidden]{display:inline-flex;visibility:hidden}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .fpg-nav .fpg-re{background:transparent;border:1px solid var(--fe-bd,#C9A55C);color:var(--fe-ink,#30251C)}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .fpg-nav .fpg-su{background:var(--fe-acc,#6B4511);border:1px solid var(--fe-acc,#6B4511);color:var(--fe-bg,#FBF4E4)}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .fpg-nav button:hover{filter:brightness(1.08)}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .fpg-nav button:focus-visible{outline:3px solid var(--fe-acc,#6B4511);outline-offset:3px}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .fpg-nav .fpg-n{font-size:15px;color:var(--fe-mute,#4A3A28);font-variant-numeric:tabular-nums}
+
+  /* Méthode (Cœur, Cerveau…) et fenêtres de lecture des pages : un peu plus larges, pour que le texte tienne d'un coup */
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .pil-fen{width:min(820px,calc(100vw - 64px))!important;max-width:none!important}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .nc-fen{width:min(780px,calc(100vw - 64px))!important;max-width:none!important}
+
+  /* une fenêtre de lecture trop longue s'agrandit d'abord (largeur et hauteur de l'écran), puis se découpe en pages */
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) dialog.ema-dlg.fpg-grand{width:min(900px,calc(100vw - 64px))!important;max-width:none!important;margin:16px auto!important;max-height:calc(100dvh - 32px)!important}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) dialog.ema-dlg.fpg-grand .ema-dlg-h{padding-top:20px!important;padding-bottom:12px!important}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) :is(.pil-fen,.nc-fen).fpg-grand{max-height:calc(100dvh - 32px)!important}
+
+  /* Visionneuse des bilans : à 100 %, la page tient exactement dans la zone (plus de 6 à 23 px qui défilent) */
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .bilv-p:not(.bilv-zm) .bilv-z{height:100%;box-sizing:border-box}
+  html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .bilv-p:not(.bilv-zm) .bilv-z img{height:100%!important;width:auto!important;max-width:100%!important;object-fit:contain}
+}
