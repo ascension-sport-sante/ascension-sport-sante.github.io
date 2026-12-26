@@ -1,0 +1,48 @@
+/* Accueil (ordinateur ≥ 1200 px, mode jour) : statue en boucle, médaillons animés, clic vers un parcours.
+   La page reste celle du site ; ces règles ne font qu'ajouter les animations. */
+
+/* le tableau du haut montre la statue au marteau (première image de la boucle) dès le premier affichage */
+@media (min-width:1200px){
+  html.peint-jour:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j,html) #p-accueil > section.hero::after{background-image:url(../vivant/img/statue.webp)!important}
+}
+/* la boucle, posée exactement sur le tableau, sous les textes ; visible seulement une fois lancée */
+html.an:is(#_a #_b #_c #_d #_e #_f #_g #_h,html) #p-accueil > section.hero > video.an-statue{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;display:block;
+  margin:0;padding:0;border:0;max-width:none;pointer-events:none;opacity:0;transition:opacity .2s linear}
+html.an:is(#_a #_b #_c #_d #_e #_f #_g #_h,html) #p-accueil > section.hero > video.an-statue.an-on{opacity:1}
+
+/* survol d'un parcours : le médaillon s'anime dans son cercle d'or (et suit le léger soulèvement du site) */
+html.an:is(#_a #_b #_c #_d #_e #_f #_g #_h,html) #prestations .vgx > .an-med{position:absolute;left:50%;top:50%;width:var(--an-d,98%);height:var(--an-d,98%);transform:translate(-50%,-50%);
+  border-radius:50%;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .15s linear;z-index:1}
+html.an:is(#_a #_b #_c #_d #_e #_f #_g #_h,html) #prestations .vgx > .an-med.an-on{opacity:1}
+/* la vidéo du survol est un carré de 704 px autour d'un médaillon de rayon 344 px : 352 / 344 / 0,925 = 110,6 % du cercle animé */
+html.an:is(#_a #_b #_c #_d #_e #_f #_g #_h,html) #prestations .an-med video{position:absolute;left:-5.31%;top:-5.31%;width:110.62%;height:110.62%;max-width:none;object-fit:cover;opacity:0}
+html.an:is(#_a #_b #_c #_d #_e #_f #_g #_h,html) #prestations .an-med video.an-on{opacity:1}
+
+/* clic sur un parcours : la vidéo apparaît en fondu sur le tableau des parcours, puis glisse vers le haut de la page du parcours (sous l'en-tête) */
+#vv-clic{position:fixed;inset:0;z-index:29;overflow:hidden;pointer-events:none;visibility:hidden}
+#vv-clic.vv-on{visibility:visible;pointer-events:auto}
+#vv-clic .vv-clic-fond{position:absolute;inset:-60px;background:#c0a888 center/cover no-repeat;filter:blur(28px) saturate(.9);opacity:0}
+#vv-clic .vv-boite{position:absolute;opacity:0;will-change:transform,opacity;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),transparent),linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),transparent),linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-composite:intersect}
+/* pendant l'animation, les textes des parcours s'effacent en fondu (et reviennent en fondu au retour) : rien ne transparaît aux bords adoucis */
+html.an:is(#_a #_b #_c #_d #_e #_f #_g #_h,html) #prestations > .wrap{transition:opacity .4s ease}
+html.an.an-clic:is(#_a #_b #_c #_d #_e #_f #_g #_h,html) #prestations > .wrap{opacity:0!important}
+#vv-clic img,#vv-clic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#vv-clic video{opacity:0}
+#vv-clic video.vv-on{opacity:1}
+/* retour depuis un parcours : avant même les scripts, la page montre l'image où l'animation s'était arrêtée (flou des côtés + haut de la page du parcours) */
+html.vv-retour:not(.vv-retour-pret):is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j #_k,html) body::before{content:""!important;display:block!important;position:fixed!important;inset:-60px!important;width:auto!important;height:auto!important;z-index:28!important;background:var(--vv-retour-img) center/cover no-repeat var(--vv-retour-c,#c0a888)!important;filter:blur(28px) saturate(.9)!important;opacity:1!important;pointer-events:none!important}
+html.vv-retour:not(.vv-retour-pret):is(#_a #_b #_c #_d #_e #_f #_g #_h #_i #_j #_k,html) body::after{content:""!important;display:block!important;position:fixed!important;left:var(--vv-rl,0)!important;top:var(--vv-rt,0)!important;right:auto!important;bottom:auto!important;width:var(--vv-rw2,100vw)!important;height:var(--vv-rh2,100vh)!important;z-index:29!important;background:var(--vv-retour-img) center/cover no-repeat var(--vv-retour-c,#c0a888)!important;filter:none!important;opacity:1!important;transform:none!important;pointer-events:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  html.an:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i,html) video.an-statue,html.an:is(#_a #_b #_c #_d #_e #_f #_g #_h #_i,html) .an-med{display:none!important}
+}
+/* le sceau rouge s'efface aussi pendant l'animation : il n'existe pas en haut des pages des parcours */
+html.an.an-clic:is(#_a #_b #_c #_d #_e #_f #_g #_h,html) .suite-fleche{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .3s ease,visibility 0s linear .3s!important}
+/* la page du parcours, préparée dans un cadre invisible par-dessus l'accueil ; elle apparaît en fondu à la fin du clic.
+   Pleine largeur de la fenêtre (barre de défilement comprise) : elle a ainsi exactement la largeur de mise en page de l'accueil. */
+iframe.vv-page{position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;margin:0;padding:0;display:block;z-index:2147483000;opacity:0;pointer-events:none;background:transparent;transition:opacity .3s ease}
+iframe.vv-page.vv-vue{opacity:1;pointer-events:auto}
+/* pendant que la page du parcours est ouverte, l'accueil (dessous) ne défile pas : une seule barre de défilement */
+html.vv-cache{overflow:hidden!important}
+/* au retour, l'image de fin se pose d'abord par-dessus la page du parcours, sous son en-tête */
+#vv-clic.vv-haut{z-index:2147483001;clip-path:inset(var(--vv-ht,58px) 0 0 0)}
