@@ -125,7 +125,7 @@
     var fs = $$('.m2-hp', h), fr = $('.m2-hfr', h), lis = $$('li', fr), pp = $('.m2-hpp', h);
     var W = $('.m2-hw', h), O = $('.m2-ho', h), D = $('.m2-hd', h), N = $('.m2-hn', h), U = $('.m2-hc small', h), V = $$('.m2-hc .vh', h);
     V[0].textContent = T('De ', 'From '); V[1].textContent = T(' à ', ' to ');
-    var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var RM = true;   /* téléphone sobre : les 3 bilans restent posés, rien ne défile */
     var P = { main: RM, hors: true, cache: d.hidden }, cur = 0, pas = -1, tm = 0, due = 0, reste = 0, vu = false, cpt = 0;
     function nuit() { return !H.classList.contains('clair'); }
     function img(g, k) { return '/sys/bilans/m/' + g.slug + '-' + k + (nuit() ? '-nuit' : '') + '.webp'; }
@@ -456,7 +456,7 @@
     nav.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button') : null; if (!b || b.getAttribute('aria-disabled') === 'true') return;
       var j = Math.max(0, Math.min(it.length - 1, cur + (+b.getAttribute('data-d'))));
-      z.scrollTo({ left: j * z.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      z.scrollTo({ left: j * z.clientWidth, behavior: 'auto' });
     });
     maj();
   }
@@ -1049,7 +1049,8 @@
     else { parcours(); tarifsPage(); methodePage(); qsjPage(); appelPage(); faqPage(); legalPage(); santePage(); }
     piedPage();
     guetteMenu();
-    if (d.readyState === 'complete') apres(); else { d.addEventListener('DOMContentLoaded', apres); addEventListener('load', apres); }
+    apres();   /* texte montré dès que la page est lue, sans attendre les images */
+    if (d.readyState !== 'complete') addEventListener('load', apres);   /* repassé au chargement complet : le formulaire peut écrire après coup */
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', pret); else pret();
 })();
