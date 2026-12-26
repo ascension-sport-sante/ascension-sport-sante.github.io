@@ -75,7 +75,10 @@
         (DB.bilan || [1, 2, 4].map(function (i) { return [i, DB.etapes[i]]; })).forEach(function (b) { if (b[1]) ob.appendChild(pas(b[1], b[0], false)); });
         var vb = el('button', 'm2-btn2 m2-bil-voir', { type: 'button', 'data-bilan': 'odette' }); vb.textContent = T('Voir ses bilans', 'See their assessments');
         var bn = $(':scope > .bh-n', bw), hi = histoire(bil, vb);
-        bw.insertBefore(paresseux(ob), bn || null); if (hi) bw.insertBefore(hi, bn || null); bw.insertBefore(vb, bn || null);
+        /* sous l'exemple : ce que couvre la première séance (texte repris de la page, une seule source) */
+        var dc = $('.bh-decouv', bil), dp = null;
+        if (dc) { dp = el('p', 'm2-decouv'); dp.textContent = dc.textContent.replace(/\s+/g, ' ').trim(); }
+        bw.insertBefore(paresseux(ob), bn || null); if (hi) bw.insertBefore(hi, bn || null); if (dp) bw.insertBefore(dp, bn || null); bw.insertBefore(vb, bn || null);
       }
       paresseux(bil);
     }
