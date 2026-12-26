@@ -13,12 +13,13 @@
   var ACCUEIL = location.href.split('#')[0], BASE = new URL('vivant/', ACCUEIL).href, M = BASE + 'media/', IPS = 24;
   // même chose pour les images que l'accueil charge plus tard (bilans…) : leur base reste l'accueil pendant que la page d'un parcours est posée dessus
   if (!D.querySelector('base[href]') && D.head) { var bz = D.createElement('base'); bz.href = ACCUEIL; D.head.insertBefore(bz, D.head.firstChild); }
-  // Médaillons : centre dans le tableau des parcours (fractions de sa largeur / hauteur), images de la boucle du survol
+  // Médaillons : centre dans le tableau des parcours (fractions de sa largeur / hauteur), images de la boucle du survol,
+  // nombre d'images de sa vidéo (la boucle + 6 images de marge : un retard du navigateur ne la fait jamais buter sur la fin)
   var MED = {
-    eveil: { x: 229.4 / 1280, y: 330.5 / 720, b: [23, 62] },
-    elan: { x: 502.7 / 1280, y: 330.7 / 720, b: [68, 136] },
-    envol: { x: 775.5 / 1280, y: 330.5 / 720, b: [90, 139] },
-    plume: { x: 1047.0 / 1280, y: 330.7 / 720, b: [69, 165] }
+    eveil: { x: 229.4 / 1280, y: 330.5 / 720, b: [54, 126], n: 133 },   // jambe pliée → tendue (tenue) → pliée
+    elan: { x: 502.7 / 1280, y: 330.7 / 720, b: [68, 136], n: 143 },
+    envol: { x: 775.5 / 1280, y: 330.5 / 720, b: [90, 139], n: 146 },
+    plume: { x: 1047.0 / 1280, y: 330.7 / 720, b: [69, 165], n: 172 }
   };
   var R_MED = 96 / 1280, R_MED_INT = 0.925;       // rayon extérieur du médaillon (part de la largeur du tableau) ; part animée (dans l'or)
   var LIENS = {
@@ -85,24 +86,35 @@
     Array.prototype.forEach.call(parc.querySelectorAll('a.card-p'), function (a) {
       var nom = LIENS[a.getAttribute('href')], vgx = a.querySelector('.vgx'); if (!nom || !vgx || !MED[nom]) return;
       if (getComputedStyle(vgx).position === 'static') vgx.style.position = 'relative';
-      var e = el('span', 'an-med', vgx), fwd = video(M + 'survol-' + nom + '.mp4'), ret = video(M + 'survol-' + nom + '-retour.mp4');
+      var e = el('span', 'an-med', vgx), fwd = video(M + 'survol-' + nom + '-v2.mp4'), ret = video(M + 'survol-' + nom + '-retour-v2.mp4');
       e.appendChild(fwd); e.appendChild(ret);
-      var b = MED[nom].b, Dr = (b[1] + 1) / IPS, etat = 'repos', suivi = 0;
+      var b = MED[nom].b, Dr = MED[nom].n / IPS, fin = (b[1] + 1) / IPS, etat = 'repos', suivi = 0, jeton = 0;
+      // l'image qui suit la boucle est sa première : on y revient en gardant l'avance prise (pas d'à-coup même si l'image a été vue en retard)
       function boucler() {
         suivi = 0; if (etat !== 'avance') return;
-        if (fwd.currentTime >= (b[1] + 0.5) / IPS) fwd.currentTime = tempsImage(b[0]);
+        var t = fwd.currentTime;
+        if (t >= fin && !fwd.seeking) fwd.currentTime = (b[0] + Math.max(0.5, Math.min((t - fin) * IPS, 5))) / IPS;
+        else if (fwd.paused && !fwd.seeking && fwd.readyState >= 2) jouer(fwd);
         suivi = W.requestAnimationFrame(boucler);
       }
+      fwd.addEventListener('ended', function () { if (etat === 'avance') { fwd.currentTime = tempsImage(b[0]); jouer(fwd); } });
       function entrer() {
         if (!actif || reduit()) return;
-        charger(fwd); charger(ret); preparer(nom);   // le clic suit souvent le survol : sa vidéo (en mémoire) et sa page se préparent déjà
-        if (etat === 'retour') { var t = Math.max(0, Dr - ret.currentTime); ret.pause(); fwd.currentTime = t; }
-        else if (etat === 'repos') { try { fwd.currentTime = 0; } catch (x) {} }
+        charger(fwd); charger(ret); preparer(nom);   // le clic suit souvent le survol : sa vidéo (en mémoire) et sa page se préparent, une fois la souris posée
+        if (etat === 'avance') return;
+        var j = ++jeton, va = false;
+        // la vidéo ne se montre qu'une fois sur la bonne image : jamais celle où un survol précédent l'avait laissée
+        var montrer = function () { if (j !== jeton || etat !== 'avance') return; fwd.classList.add('an-on'); ret.classList.remove('an-on'); e.classList.add('an-on'); };
+        if (etat === 'retour') { var t = Math.max(0, Dr - ret.currentTime); ret.pause(); fwd.currentTime = t; va = true; }
+        else if (fwd.currentTime > 0.6 / IPS) { fwd.currentTime = 0; va = true; }
         etat = 'avance'; fwd.playbackRate = 1; jouer(fwd);
-        fwd.classList.add('an-on'); ret.classList.remove('an-on'); e.classList.add('an-on');
+        if (va && fwd.readyState >= 1) { fwd.addEventListener('seeked', montrer, { once: true }); setTimeout(montrer, 300); }
+        else if (fwd.readyState >= 2) montrer();
+        else fwd.addEventListener('loadeddata', montrer, { once: true });
         if (!suivi) suivi = W.requestAnimationFrame(boucler);
       }
       function sortir() {
+        oublierPrep(nom);
         if (etat !== 'avance') return;
         etat = 'retour'; var t = fwd.currentTime; fwd.pause();
         if (ret.readyState < 1) { e.classList.remove('an-on'); etat = 'repos'; return; }
@@ -110,7 +122,7 @@
         ret.addEventListener('seeked', go, { once: true }); ret.currentTime = Math.max(0, Dr - t - 0.5 / IPS);
       }
       ret.addEventListener('ended', function () { if (etat === 'retour') { etat = 'repos'; e.classList.remove('an-on'); } });
-      meds[nom] = { el: e, vgx: vgx, fwd: fwd, ret: ret };
+      meds[nom] = { el: e, vgx: vgx, fwd: fwd, ret: ret, a: a };
       ecouter(a, 'mouseenter', entrer); ecouter(a, 'mouseleave', sortir);
       ecouter(a, 'focus', entrer); ecouter(a, 'blur', sortir);
     });
@@ -233,14 +245,28 @@
     if (sansAncre(u) === accueilUrl && u.indexOf('#') < 0) { history.back(); return; }
     location.href = u;
   }
-  // survol ou focus d'un parcours : sa vidéo en mémoire, et sa page après un court instant (pas pour un simple passage de la souris)
-  var tPrep = 0, sansPrep = false;
+  // survol ou focus d'un parcours : sa vidéo en mémoire et sa page, une fois la souris posée sur la carte (pas pour un simple passage).
+  // Pendant un défilement, les cartes passent sous la souris immobile : rien ne se prépare tant que la page bouge,
+  // car la page préparée en arrière-plan ferait saccader le défilement.
+  var tPrep = 0, nomPrep = null, sansPrep = false, defile = -1e9;
+  function surDefile() { defile = performance.now(); }
   function preparer(nom, tout) {
     if (sansPrep) return;
-    enMemoire(clicV2(nom)); garderImage(nom);
-    clearTimeout(tPrep);
-    if (tout) preparerPage(nom); else tPrep = setTimeout(function () { if (actif) preparerPage(nom); }, 220);
+    clearTimeout(tPrep); nomPrep = null;
+    if (tout) { enMemoire(clicV2(nom)); garderImage(nom); preparerPage(nom); return; }
+    nomPrep = nom;
+    (function attendre(ms) {
+      tPrep = setTimeout(function () {
+        if (!actif || nomPrep !== nom) return;
+        var calme = performance.now() - defile;
+        if (calme < 300) { attendre(320 - calme); return; }
+        var m = meds[nom]; nomPrep = null;
+        if (!m || !(m.a.matches(':hover') || D.activeElement === m.a)) return;
+        enMemoire(clicV2(nom)); garderImage(nom); preparerPage(nom);
+      }, ms);
+    })(220);
   }
+  function oublierPrep(nom) { if (nomPrep === nom) { clearTimeout(tPrep); nomPrep = null; } }
 
   function calqueClic() {
     if (voile) return voile;
@@ -544,6 +570,7 @@
     actif = true; H.classList.add('an');
     statue(); survols();
     ecouter(W, 'resize', surRedim, { passive: true });
+    ecouter(W, 'scroll', surDefile, { passive: true });
     ecouter(W, 'load', taillerMeds, { once: true });
     ecouter(W, 'click', surClic, true);
     ecouter(W, 'popstate', surHistoire);
