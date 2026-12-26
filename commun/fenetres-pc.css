@@ -1,0 +1,44 @@
+/* Fenêtres (ordinateur seulement) : chaque fenêtre tient entière dans l'écran, sans défilement,
+   même sur un portable 1366 × 768 ou un écran réglé à 125 %. Le téléphone n'est jamais touché. */
+@media (min-width:1200px) and (hover:hover) and (pointer:fine){
+/* « Je vous rappelle » : plus large, en-tête posé dans le coin, questions et réponses sur une même ligne */
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-sheet{width:min(820px,calc(100vw - 48px))!important;max-height:calc(100dvh - 32px)!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-head{position:absolute!important;top:0!important;right:0!important;left:auto!important;height:auto!important;min-height:0!important;padding:10px 10px 0 0!important;z-index:4!important;background:none!important;border:0!important;box-shadow:none!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-scroll{padding:24px 44px 18px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-aide{margin-top:-6px!important;margin-bottom:2px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-formule{padding:8px 14px!important;margin:10px 0!important;align-items:center!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-formule img{width:40px!important;height:40px!important;flex:none!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-formule>span{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;column-gap:.45em!important;row-gap:1px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-formule>span>small:not(.r-fo-n),
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-formule>span>b{display:inline!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-formule>span>b+small:not(.r-fo-n)::before{content:"· "}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-formule>span>.r-fo-n{display:block!important;flex-basis:100%!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-appel{padding-bottom:8px!important;margin-bottom:6px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-field input{height:46px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-step:has(>.r-chips){display:grid!important;grid-template-columns:auto 1fr!important;column-gap:18px!important;align-items:center!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-step:has(>.r-chips)>*{grid-column:1/-1}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-step:has(>.r-chips)>.r-sub{grid-column:1!important;margin:0!important;line-height:1.2!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-step:has(>.r-chips)>.r-sub small{display:block!important;margin:2px 0 0!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-step:has(>.r-chips)>.r-chips{grid-column:2!important;margin:5px 0!important;flex-wrap:wrap!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-chips .chip,
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-chips .chip span{height:40px!important;min-height:0!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-chips .chip span{padding:6px 13px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-nav{margin-top:10px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-garantie{margin-top:10px!important}
+}
+/* Écrans bas (portable, zoom 125 %) : un cran plus serré, sans descendre sous 16 px pour le texte courant */
+@media (min-width:1200px) and (max-height:760px) and (hover:hover) and (pointer:fine){
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-sheet{max-height:calc(100dvh - 20px)!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-scroll{padding:18px 44px 12px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-q{font-size:30px!important;line-height:1.08!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-aide{font-size:16.5px!important;line-height:1.45!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-formule{margin:8px 0!important;padding:6px 12px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-appel{padding-bottom:6px!important;margin-bottom:4px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-field input{height:42px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-chips .chip,
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-chips .chip span{height:38px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-step:has(>.r-chips)>.r-chips{margin:4px 0!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-go{height:48px!important;min-height:0!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-nav{margin-top:8px!important}
+html.ant:not(.mob2):is(#_a #_b #_c #_d #_e #_f,html) .r-modal .r-garantie{margin-top:8px!important}
+}
