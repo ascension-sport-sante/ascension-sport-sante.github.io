@@ -401,7 +401,8 @@
     var fr = d.createDocumentFragment(), o = el('ol', 'm2-ps1');
     hs.forEach(function (h) { var li = el('li'); li.textContent = h.textContent.trim(); o.appendChild(li); });
     fr.appendChild(o);
-    var fa = $$('.ps1-f > li', b).map(function (x, i) { var t = x.textContent.trim(); return i ? t.charAt(0).toLowerCase() + t.slice(1) : t; });
+    var cs = $$('.ps1-f > li[data-court]', b); if (!cs.length) cs = $$('.ps1-f > li', b);
+    var fa = cs.map(function (x, i) { var t = x.textContent.trim(); return i ? t.charAt(0).toLowerCase() + t.slice(1) : t; });
     if (fa.length) { var f = el('p', 'm2-ps1-f'); f.textContent = fa.join(' · '); fr.appendChild(f); }
     return fr;
   }
@@ -547,7 +548,7 @@
     var et = etapes();
     if (et) { if (faq) p.insertBefore(et, faq); else p.appendChild(et); }
     var pc = et && premiereCourte(), e2 = et && $$('.m2-pas', et)[1];
-    if (pc && e2) { $('.m2-pas-t', e2).appendChild(pc); e2.classList.add('m2-pas-ps1'); }
+    if (pc && e2) { var w = el('div', 'm2-ps1-w'); w.appendChild(pc); e2.appendChild(w); e2.classList.add('m2-pas-ps1'); }
     if (faq) {
       neuf($('.sec-head', faq), 'm2-ft');
       $$('details.acc-i', faq).forEach(function (q, i) { neuf(q, 'm2-fr m2-fr' + (i < 4 ? i + 1 : 2 + (i % 2))); });

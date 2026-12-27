@@ -100,6 +100,7 @@ html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1{
   --ps-fond:#F1E2C3 url(/sys/pierre-jour.webp) repeat;
   --ps-t:#2A1C0F; --ps-x:#3B2A19; --ps-or:#6B4511; --ps-filet:rgba(143,104,40,.5); --ps-ombre:rgba(70,42,12,.28);
   --ps-pastille:rgba(253,246,230,.82); --ps-num:#7A2A20; --ps-ok:#2F6B3A;
+  --ps-rond:linear-gradient(160deg,#94652A,#5C3A0D); --ps-rond-t:#FFF6E2;
   position:relative;z-index:5;display:block!important;margin:0;
   padding:calc(50px * var(--ps-k)) 24px calc(42px * var(--ps-k));
   background:var(--ps-fond);color:var(--ps-x);text-align:center;
@@ -109,6 +110,7 @@ html.ant:not(.mob2):not(.peint-jour):is(#_a #_b #_c,html) .ps1{
   --ps-fond:#17243A url(/sys/pierre-nuit.webp) repeat;
   --ps-t:#FFF4DC; --ps-x:#E9DFC9; --ps-or:#FFD35C; --ps-filet:rgba(233,197,125,.42); --ps-ombre:rgba(0,0,0,.45);
   --ps-pastille:rgba(16,25,44,.78); --ps-num:#FFD35C; --ps-ok:#9FD9A8;
+  --ps-rond:linear-gradient(160deg,#FFE28E,#DDA944); --ps-rond-t:#142036;
 }
 html.ant.confort:not(.mob2):is(#_a #_b #_c,html) .ps1{--ps-k:1.1}
 html.ant:not(.mob2) .ps1::before{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:var(--ps-filet);opacity:.55;pointer-events:none}
@@ -126,14 +128,14 @@ html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-l{
   counter-reset:ps;position:relative;
 }
 /* le fil qui relie les quatre temps */
-html.ant:not(.mob2) .ps1 .ps1-l::before{content:"";position:absolute;top:calc(23px * var(--ps-k));left:12.5%;right:12.5%;height:1px;background:var(--ps-filet);pointer-events:none}
+html.ant:not(.mob2) .ps1 .ps1-l::before{content:"";position:absolute;top:calc(27px * var(--ps-k));left:12.5%;right:12.5%;height:1px;background:var(--ps-filet);pointer-events:none}
 html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-l>li{counter-increment:ps;position:relative;display:flex;flex-direction:column;align-items:center;margin:0;padding:0}
 html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-l>li::before{
   content:counter(ps);position:relative;z-index:1;box-sizing:border-box;
-  width:calc(46px * var(--ps-k));height:calc(46px * var(--ps-k));margin:0 0 calc(14px * var(--ps-k));border-radius:50%;
-  display:grid;place-items:center;font:700 calc(19px * var(--ps-k))/1 Cinzel,Georgia,serif;
-  color:var(--ps-num);background:var(--ps-pastille);border:1.5px solid var(--ps-or);
-  box-shadow:0 0 0 4px var(--ps-pastille),0 4px 10px -6px rgba(40,20,8,.55);
+  width:calc(54px * var(--ps-k));height:calc(54px * var(--ps-k));margin:0 0 calc(14px * var(--ps-k));border-radius:50%;
+  display:grid;place-items:center;font:700 calc(25px * var(--ps-k))/1 Cinzel,Georgia,serif;
+  color:var(--ps-rond-t);-webkit-text-fill-color:currentColor;background:var(--ps-rond);border:0;
+  box-shadow:0 0 0 4px var(--ps-pastille),0 0 0 5px var(--ps-filet),0 5px 12px -5px rgba(40,20,8,.6);
 }
 html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-l h3{
   margin:0 0 calc(6px * var(--ps-k));font:700 calc(22px * var(--ps-k))/1.18 "Cormorant Garamond",Georgia,serif;
