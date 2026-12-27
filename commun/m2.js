@@ -393,6 +393,18 @@
     $('h3', li).innerHTML = e[1]; $('p', li).innerHTML = e[2];
     return li;
   }
+  /* Votre première séance (parcours + Tarifs) : le bloc écrit dans la page est la seule source.
+     Version courte : les quatre temps (titres) puis l'essentiel sur une ligne. */
+  function premiereCourte() {
+    var b = $('main .ps1'); if (!b) return null;
+    var hs = $$('.ps1-l > li > h3', b); if (!hs.length) return null;
+    var fr = d.createDocumentFragment(), o = el('ol', 'm2-ps1');
+    hs.forEach(function (h) { var li = el('li'); li.textContent = h.textContent.trim(); o.appendChild(li); });
+    fr.appendChild(o);
+    var fa = $$('.ps1-f > li', b).map(function (x, i) { var t = x.textContent.trim(); return i ? t.charAt(0).toLowerCase() + t.slice(1) : t; });
+    if (fa.length) { var f = el('p', 'm2-ps1-f'); f.textContent = fa.join(' · '); fr.appendChild(f); }
+    return fr;
+  }
   function etapes() {
     var D = DONNEES[LG];
     if (!D || !D.etapes || !D.etapes.length) return null;
@@ -534,6 +546,8 @@
     var faq = $('section[id^="faq-"]', p);
     var et = etapes();
     if (et) { if (faq) p.insertBefore(et, faq); else p.appendChild(et); }
+    var pc = et && premiereCourte(), e2 = et && $$('.m2-pas', et)[1];
+    if (pc && e2) { $('.m2-pas-t', e2).appendChild(pc); e2.classList.add('m2-pas-ps1'); }
     if (faq) {
       neuf($('.sec-head', faq), 'm2-ft');
       $$('details.acc-i', faq).forEach(function (q, i) { neuf(q, 'm2-fr m2-fr' + (i < 4 ? i + 1 : 2 + (i % 2))); });
@@ -638,7 +652,8 @@
         cond = $(':scope > details.tf-cond', tf), faq = $(':scope > .tf-faq', tf);
     if (cond) cond.classList.add('m2-repli');
     $$('details.ai-plus', tf).forEach(function (x) { x.classList.add('m2-repli'); });
-    [panneau('m2-tar-infos', [court, sceau]), ai && panneau('m2-tar-infos m2-tar-ai', [ai]), panneau('m2-tar-infos', [cond, faq])]
+    var ps = $('main .ps1');
+    [panneau('m2-tar-infos', [court, sceau]), ps && panneau('m2-tar-infos m2-tar-ps1', [ps]), ai && panneau('m2-tar-infos m2-tar-ai', [ai]), panneau('m2-tar-infos', [cond, faq])]
       .forEach(function (b) { if (b && b.children.length) tf.appendChild(b); });
     tf.appendChild(paresseux(decor('m2-tar-socle')));
   }

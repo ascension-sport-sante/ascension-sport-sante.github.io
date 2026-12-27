@@ -91,3 +91,74 @@ html.ant.confort:not(.mob2) .cc-scene{font-size:18.5px}
 /* Questions fréquentes : le bouton posé au bas du parchemin ferait doublon avec la conclusion juste dessous */
 html.ant.cc-on:not(.mob2):is(#_a #_b #_c #_d,html) main #questions .qu-fin{display:none!important}
 }
+
+/* Votre première séance (4 parcours + Tarifs) : l'heure chez la personne, en 4 temps, juste au-dessus de la conclusion.
+   Même pierre que la conclusion, numéros dorés parce que c'est une vraie suite. Ordinateur seulement (le téléphone a sa version). */
+@media (min-width:1200px){
+html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1{
+  --ps-k:1;
+  --ps-fond:#F1E2C3 url(/sys/pierre-jour.webp) repeat;
+  --ps-t:#2A1C0F; --ps-x:#3B2A19; --ps-or:#6B4511; --ps-filet:rgba(143,104,40,.5); --ps-ombre:rgba(70,42,12,.28);
+  --ps-pastille:rgba(253,246,230,.82); --ps-num:#7A2A20; --ps-ok:#2F6B3A;
+  position:relative;z-index:5;display:block!important;margin:0;
+  padding:calc(50px * var(--ps-k)) 24px calc(42px * var(--ps-k));
+  background:var(--ps-fond);color:var(--ps-x);text-align:center;
+  border-top:1px solid var(--ps-filet);box-shadow:inset 0 16px 22px -18px var(--ps-ombre);
+}
+html.ant:not(.mob2):not(.peint-jour):is(#_a #_b #_c,html) .ps1{
+  --ps-fond:#17243A url(/sys/pierre-nuit.webp) repeat;
+  --ps-t:#FFF4DC; --ps-x:#E9DFC9; --ps-or:#FFD35C; --ps-filet:rgba(233,197,125,.42); --ps-ombre:rgba(0,0,0,.45);
+  --ps-pastille:rgba(16,25,44,.78); --ps-num:#FFD35C; --ps-ok:#9FD9A8;
+}
+html.ant.confort:not(.mob2):is(#_a #_b #_c,html) .ps1{--ps-k:1.1}
+html.ant:not(.mob2) .ps1::before{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:var(--ps-filet);opacity:.55;pointer-events:none}
+html.ant:not(.mob2) .ps1-in{max-width:1140px;margin:0 auto}
+html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-ey{
+  margin:0 0 calc(8px * var(--ps-k));font:700 calc(13px * var(--ps-k))/1.3 Cinzel,"Cormorant Garamond",Georgia,serif;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ps-or);-webkit-text-fill-color:currentColor;
+}
+html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-t{
+  margin:0 0 calc(30px * var(--ps-k));font:700 calc(38px * var(--ps-k))/1.12 "Cormorant Garamond",Georgia,"Times New Roman",serif;
+  letter-spacing:0;text-transform:none;color:var(--ps-t);-webkit-text-fill-color:currentColor;text-wrap:balance;
+}
+html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-l{
+  list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(26px * var(--ps-k));
+  counter-reset:ps;position:relative;
+}
+/* le fil qui relie les quatre temps */
+html.ant:not(.mob2) .ps1 .ps1-l::before{content:"";position:absolute;top:calc(23px * var(--ps-k));left:12.5%;right:12.5%;height:1px;background:var(--ps-filet);pointer-events:none}
+html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-l>li{counter-increment:ps;position:relative;display:flex;flex-direction:column;align-items:center;margin:0;padding:0}
+html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-l>li::before{
+  content:counter(ps);position:relative;z-index:1;box-sizing:border-box;
+  width:calc(46px * var(--ps-k));height:calc(46px * var(--ps-k));margin:0 0 calc(14px * var(--ps-k));border-radius:50%;
+  display:grid;place-items:center;font:700 calc(19px * var(--ps-k))/1 Cinzel,Georgia,serif;
+  color:var(--ps-num);background:var(--ps-pastille);border:1.5px solid var(--ps-or);
+  box-shadow:0 0 0 4px var(--ps-pastille),0 4px 10px -6px rgba(40,20,8,.55);
+}
+html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-l h3{
+  margin:0 0 calc(6px * var(--ps-k));font:700 calc(22px * var(--ps-k))/1.18 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:0;text-transform:none;color:var(--ps-t);-webkit-text-fill-color:currentColor;text-wrap:balance;
+}
+html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-l p{
+  margin:0;max-width:16em;font:500 calc(16.5px * var(--ps-k))/1.5 "Atkinson Hyperlegible Next","Source Sans 3","Segoe UI",system-ui,sans-serif;
+  color:var(--ps-x);-webkit-text-fill-color:currentColor;text-wrap:pretty;
+}
+html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-f{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:calc(32px * var(--ps-k)) 0 0;padding:0}
+html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-f>li{
+  margin:0;padding:calc(9px * var(--ps-k)) calc(16px * var(--ps-k));border-radius:999px;border:1px solid var(--ps-filet);background:var(--ps-pastille);
+  font:700 calc(15.5px * var(--ps-k))/1.2 "Atkinson Hyperlegible Next","Source Sans 3","Segoe UI",system-ui,sans-serif;
+  color:var(--ps-t);-webkit-text-fill-color:currentColor;white-space:nowrap;
+}
+html.ant:not(.mob2):is(#_a #_b #_c,html) .ps1 .ps1-g{
+  display:flex;align-items:center;justify-content:center;gap:8px;margin:calc(14px * var(--ps-k)) 0 0;
+  font:600 calc(15.5px * var(--ps-k))/1.4 "Atkinson Hyperlegible Next","Source Sans 3","Segoe UI",system-ui,sans-serif;
+  color:var(--ps-x);-webkit-text-fill-color:currentColor;
+}
+html.ant:not(.mob2) .ps1 .ps1-g::before{
+  content:"";flex:none;width:18px;height:18px;background:var(--ps-ok);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm-1.4 14.2L6.4 12l1.4-1.4 2.8 2.8 5.6-5.6 1.4 1.4-7 7z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm-1.4 14.2L6.4 12l1.4-1.4 2.8 2.8 5.6-5.6 1.4 1.4-7 7z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+/* la conclusion suit sur la même pierre : un simple filet entre les deux */
+html.ant:not(.mob2) .ps1 + .cc, html.ant:not(.mob2) main:has(> .ps1:last-of-type) + * + .cc{box-shadow:none}
+}
