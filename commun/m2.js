@@ -319,7 +319,7 @@
   function quizFenetre() {
     var b = $('#prestations .quiz-ouvre button'), q = $('#quiz-bloc');
     if (!b || !q || q.m2) return; q.m2 = 1;
-    var place = q.parentNode, suite = q.nextSibling, D = null;
+    var place = q.parentNode, suite = q.nextSibling, D = null, dep = null;
     function croix() { return $('.quiz-x', q); }
     function ouvrir() {
       if (!D) {
@@ -342,10 +342,17 @@
       q.hidden = true; b.setAttribute('aria-expanded', 'false');
       if (q.parentNode !== place) place.insertBefore(q, suite);
       var k = croix(); if (k) k.hidden = true;
-      try { b.focus({ preventScroll: true }); } catch (e) {}
+      try { (dep || b).focus({ preventScroll: true }); } catch (e) {}
+      dep = null;
     }
     function fermer() { if (D && D.open) { if (D.close) D.close(); else { D.removeAttribute('open'); ranger(); } } }
     b.addEventListener('click', function () { if (!q.hidden) ouvrir(); else fermer(); });
+    /* le bouton du haut de l'accueil ouvre les mêmes deux questions, sans faire défiler la page ; sans script, il descend aux parcours */
+    var hp = $('#p-accueil a.h-parcours');
+    if (hp && !hp.m2q) {
+      hp.m2q = 1; hp.setAttribute('aria-haspopup', 'dialog');
+      hp.addEventListener('click', function (e) { e.preventDefault(); dep = hp; ouvrir(); });
+    }
     /* Une question par « page » : la fenêtre passe à la page suivante dès qu'on répond (glissement doux, sans défilement) ;
        « Retour » revient à la question 1, « Recommencer » repart du début. */
     var E1 = $('.q-etape[data-e="1"]', q), E2 = $('.q-etape[data-e="2"]', q), R = $('.q-res', q), P = $('.q-prog', q), page = 1;
@@ -512,7 +519,7 @@
     /* 01 Ouverture : haut du tableau + médaillon réel dans l'anneau ; surtitre et titre dans le cartouche ; textes et appel dans le panneau ; socle */
     var hero = $('section.p-hero', p), tx = hero && $('.txt', hero);
     if (tx && !$('.m2-oh', hero)) {
-      var haut = decor('m2-oh'), om = haut.appendChild(el('span', 'm2-om')); lune(om, PARC[p.id]);
+      var haut = decor('m2-oh m2-ouvm'), om = haut.appendChild(el('span', 'm2-om')); lune(om, PARC[p.id]);
       hero.insertBefore(haut, $('.wrap', hero));
       var ti = neuf(el('div'), 'm2-ot'), pa = neuf(el('div'), 'm2-op');
       var ey = $(':scope > .eyebrow', tx), h1 = $(':scope > h1, :scope > h2', tx);
@@ -546,7 +553,9 @@
     /* Comment ça se passe ? (avant la FAQ), la FAQ, puis Tarifs */
     var faq = $('section[id^="faq-"]', p);
     var et = etapes();
-    if (et) { if (faq) p.insertBefore(et, faq); else p.appendChild(et); }
+    /* le déroulé avant les sources de l'OMS (le pratique d'abord) */
+    var avant = (fu && fu.parentNode === p) ? fu : faq;
+    if (et) { if (avant) p.insertBefore(et, avant); else p.appendChild(et); }
     var pc = et && premiereCourte(), e2 = et && $$('.m2-pas', et)[1];
     if (pc && e2) { var w = el('div', 'm2-ps1-w'); w.appendChild(pc); e2.appendChild(w); e2.classList.add('m2-pas-ps1'); }
     if (faq) {
@@ -653,8 +662,10 @@
         cond = $(':scope > details.tf-cond', tf), faq = $(':scope > .tf-faq', tf);
     if (cond) cond.classList.add('m2-repli');
     $$('details.ai-plus', tf).forEach(function (x) { x.classList.add('m2-repli'); });
-    var ps = $('main .ps1');
-    [panneau('m2-tar-infos', [court, sceau]), ps && panneau('m2-tar-infos m2-tar-ps1', [ps]), ai && panneau('m2-tar-infos m2-tar-ai', [ai]), panneau('m2-tar-infos', [cond, faq])]
+    var ps = $('main .ps1'), aube = $('article.m2-tar-aube', tf), pps = ps && panneau('m2-tar-infos m2-tar-ps1', [ps]);
+    /* « Votre première séance, concrètement » juste sous la carte Aube : la réponse là où l'on décide */
+    if (pps && aube) { aube.parentNode.insertBefore(pps, aube.nextSibling); pps = null; }
+    [panneau('m2-tar-infos', [court, sceau]), pps, ai && panneau('m2-tar-infos m2-tar-ai', [ai]), panneau('m2-tar-infos', [cond, faq])]
       .forEach(function (b) { if (b && b.children.length) tf.appendChild(b); });
     tf.appendChild(paresseux(decor('m2-tar-socle')));
   }
@@ -721,24 +732,37 @@
     /* 14 : titre ; anneau du pont = médaillon de l'étape affichée ; introduction et carrousel des étapes ; ordonnance ; socle */
     var pc = $('#parcours', p), sh = pc && $('.sec-head', pc), ol = pc && $('ol.chemin', pc);
     if (sh && ol) {
-      var t2 = cartouche(sh, 'm2-meth-titre2');
-      var pont = paresseux(decor('m2-meth-pont')), pm = pont.appendChild(el('span', 'm2-pm'));
-      t2.parentNode.insertBefore(pont, t2.nextSibling);
-      var gal = panneau('m2-meth-galerie', [$(':scope > p.body', sh), ol]);
-      pont.parentNode.insertBefore(gal, pont.nextSibling);
-      if (!sh.children.length) sh.remove();
-      var md = $('.medecin', pc);
-      if (md) { neuf(md, 'm2-meth-ordo'); paresseux(md); gal.parentNode.insertBefore(md, gal.nextSibling); }
-      pc.appendChild(paresseux(decor('m2-meth-socle')));
-      var vu = -1;
-      carrousel(ol, gal, { sel: ':scope > li', liste: true, prec: T('Étape précédente', 'Previous step'), suiv: T('Étape suivante', 'Next step'), change: function (i) {
-        pm.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_ETAPES[i] || 'suivi') + '.webp)');
-        if (vu > -1) { pm.classList.remove('m2-pm-ch'); void pm.offsetWidth; pm.classList.add('m2-pm-ch'); }
-        vu = i;
-      } });
-      /* les autres médaillons, chargés au calme pour un changement sans attente */
-      var pre = function () { MED_ETAPES.forEach(function (k) { new Image().src = '/fond/medf/' + k + '.webp'; }); };
-      if (d.readyState === 'complete') setTimeout(pre, 800); else addEventListener('load', function () { setTimeout(pre, 800); }, { once: true });
+      var t2 = cartouche(sh, 'm2-meth-titre2'), DM = DONNEES[LG];
+      if (DM && DM.etapes && DM.etapes.length) {
+        /* les cinq étapes l'une sous l'autre (même plaque que « Comment ça se passe ? » des parcours) : tout se lit sans glisser */
+        var intro = $(':scope > p.body', sh), li5 = el('ol', 'm2-pas-l m2-meth-pas');
+        DM.etapes.forEach(function (e, i) { li5.appendChild(pas(e, i, true)); });
+        var apres = t2;
+        if (intro) { var pi = panneau('m2-meth-intro m2-meth-intro2', [intro]); t2.parentNode.insertBefore(pi, t2.nextSibling); apres = pi; }
+        apres.parentNode.insertBefore(paresseux(li5), apres.nextSibling);
+        ol.hidden = true; ol.classList.add('m2-plie');
+        if (!sh.children.length) sh.remove();
+        var md0 = $('.medecin', pc);
+        if (md0) { neuf(md0, 'm2-meth-ordo'); paresseux(md0); li5.parentNode.insertBefore(md0, li5.nextSibling); }
+      } else {
+        var pont = paresseux(decor('m2-meth-pont')), pm = pont.appendChild(el('span', 'm2-pm'));
+        t2.parentNode.insertBefore(pont, t2.nextSibling);
+        var gal = panneau('m2-meth-galerie', [$(':scope > p.body', sh), ol]);
+        pont.parentNode.insertBefore(gal, pont.nextSibling);
+        if (!sh.children.length) sh.remove();
+        var md = $('.medecin', pc);
+        if (md) { neuf(md, 'm2-meth-ordo'); paresseux(md); gal.parentNode.insertBefore(md, gal.nextSibling); }
+        pc.appendChild(paresseux(decor('m2-meth-socle')));
+        var vu = -1;
+        carrousel(ol, gal, { sel: ':scope > li', liste: true, prec: T('Étape précédente', 'Previous step'), suiv: T('Étape suivante', 'Next step'), change: function (i) {
+          pm.style.setProperty('--m2-med', 'url(/fond/medf/' + (MED_ETAPES[i] || 'suivi') + '.webp)');
+          if (vu > -1) { pm.classList.remove('m2-pm-ch'); void pm.offsetWidth; pm.classList.add('m2-pm-ch'); }
+          vu = i;
+        } });
+        /* les autres médaillons, chargés au calme pour un changement sans attente */
+        var pre = function () { MED_ETAPES.forEach(function (k) { new Image().src = '/fond/medf/' + k + '.webp'; }); };
+        if (d.readyState === 'complete') setTimeout(pre, 800); else addEventListener('load', function () { setTimeout(pre, 800); }, { once: true });
+      }
     }
 
     /* 15 : titre ; chaque rangée est le vrai lien (médaillon dans l'anneau, bouton rond rouge) ; explication et source ; frise */
@@ -927,6 +951,9 @@
       tc = $(':scope > .tel-carte', w), lg = $(':scope > p.r-legal', w);
     w.insertBefore(decor('m2-app-haut'), w.firstChild);
     if (tx) { cartouche(tx, 'm2-app-titre'); neuf(tx, 'm2-app-intro'); }
+    /* même formulaire que la fenêtre : les choix facultatifs (pour qui, quand) déjà visibles */
+    var ouvreOpt = function () { var dto = fo && $('details.r-opt', fo); if (dto) dto.open = true; };
+    ouvreOpt(); d.addEventListener('DOMContentLoaded', ouvreOpt); addEventListener('load', ouvreOpt);
     if (fo) { var pf = neuf(el('div'), 'm2-app-form'); fo.parentNode.insertBefore(pf, fo); pf.appendChild(fo); if (x) pf.appendChild(x); paresseux(pf); }
     if (ul) paresseux(neuf(ul, 'm2-app-cartes'));
     if (tc) {
@@ -971,7 +998,7 @@
     if (!P || m.m2) return; m.m2 = 1;
     var pf = P[0], sen = pf === 'sen';
     pieces(m, 'm2-sa'); H.classList.add('m2-faq', 'm2-' + pf);
-    var ouv = decor('m2-' + pf + '-ouv'), md = el('div', 'm2-sa-med');
+    var ouv = decor('m2-' + pf + '-ouv m2-ouvm'), md = el('div', 'm2-sa-med');
     md.style.setProperty('--m2-med', 'url(/fond/medf/g/' + P[1] + '.webp)');
     ouv.appendChild(md); w.insertBefore(ouv, w.firstChild);
     var t = cartouche(w, 'm2-' + pf + '-titre'); w.insertBefore(t, ouv.nextSibling);
