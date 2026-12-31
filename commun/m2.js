@@ -286,18 +286,40 @@
   /* Données officielles (étapes de Méthode) : recopiées à la fabrication depuis ces deux pages, jamais à la main */
   var DONNEES = {"fr":{"etapes":[["Étape 1","On s’appelle","Vous me dites ce qui vous amène et on fixe une heure chez vous."],["Étape 2","La séance découverte","Une heure pour découvrir ma méthode, puis vous choisissez la suite."],["Étape 3","Vos objectifs, ensemble","On définit vos objectifs grâce à un bilan et plusieurs tests."],["Étape 4","Des séances sur mesure","Adaptées à votre forme du jour, chez vous, avec le matériel que j’apporte."],["Étape 5","Vos progrès, suivis","Un bilan est refait régulièrement pour mesurer vos progrès et adapter les séances."]],"bilan":[[1,["Étape 2","Le bilan, chez vous","Votre santé, vos habitudes, puis des tests simples qui donnent votre point de départ."]],[2,["Étape 3","Vos objectifs, ensemble","Des objectifs concrets, qui comptent pour vous."]],[4,["Étape 5","Vos progrès, en chiffres","On refait les tests régulièrement : vous voyez clairement ce qui a changé."]]]},"en":{"etapes":[["Step 1","We talk on the phone","You tell me what brings you, and we set a time at your home."],["Step 2","The discovery session","One hour to discover my method, then you choose what comes next."],["Step 3","Your goals, together","We set your goals using an assessment and several tests."],["Step 4","Tailor-made sessions","Adapted to how you feel that day, at your home, with the equipment I bring."],["Step 5","Your progress, tracked","An assessment is repeated regularly to measure your progress and adapt the sessions."]],"bilan":[[1,["Step 2","The assessment, at your home","Your health, your habits, then simple tests that give your starting point."]],[2,["Step 3","Your goals, together","Concrete goals that matter to you."]],[4,["Step 5","Your progress, in figures","We repeat the tests regularly: you see clearly what has changed."]]]}};
   var LG = /^en/i.test(H.lang || '') ? 'en' : 'fr';
-  var L = { fr: { etapes: 'Comment ça se passe ?', lienTarifs: '/tarifs/', fermer: 'Fermer' }, en: { etapes: 'How does it work?', lienTarifs: url('tarifs', '/en/pricing/'), fermer: 'Close' } }[LG];
+  var L = { fr: { etapes: 'Comment ça se passe ?', lienTarifs: '/tarifs/', fermer: 'Fermer', prec: 'Formule précédente', suiv: 'Formule suivante', glisser: 'glissez pour comparer' }, en: { etapes: 'How does it work?', lienTarifs: url('tarifs', '/en/pricing/'), fermer: 'Close', prec: 'Previous plan', suiv: 'Next plan', glisser: 'swipe to compare' } }[LG];
   function sansAccent(s) { return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
 
   /* Fenêtre commune (détail d'une formule…) : thème du site, titre, croix 44 px, défilement interne ; Échap, focus gardé puis rendu */
   var DLG = null;
-  function fenetre(titre, sous, corps, retour) {
+  /* nav (facultatif) : { prec: fn|null, suiv: fn|null, pos: '2 / 4', sens: -1|1 } — flèches dans l'en-tête, bouton d'action et position dans un pied fixe, glissé horizontal et flèches du clavier */
+  function fenetre(titre, sous, corps, retour, nav) {
     if (!DLG) {
+      var FLD = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       DLG = el('dialog', 'm2-dlg', { 'aria-labelledby': 'm2-dlg-t' });
-      DLG.innerHTML = '<div class="m2-dlg-h"><div><h2 id="m2-dlg-t"></h2><p class="m2-dlg-s"></p></div><button type="button" class="m2-dlg-x"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="m2-dlg-b"></div>';
+      DLG.innerHTML = '<div class="m2-dlg-h"><div class="m2-dlg-tt"><h2 id="m2-dlg-t"></h2><p class="m2-dlg-s"></p></div><div class="m2-dlg-nav" hidden><button type="button" class="m2-dlg-p">' + FL + '</button><button type="button" class="m2-dlg-n">' + FLD + '</button></div><button type="button" class="m2-dlg-x"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="m2-dlg-b"></div><div class="m2-dlg-f" hidden></div>';
       $('.m2-dlg-x', DLG).setAttribute('aria-label', L.fermer);
+      $('.m2-dlg-p', DLG).setAttribute('aria-label', L.prec);
+      $('.m2-dlg-n', DLG).setAttribute('aria-label', L.suiv);
       d.body.appendChild(DLG);
+      var aller = function (s) { var n = DLG.m2Nav; if (n && n[s < 0 ? 'prec' : 'suiv']) n[s < 0 ? 'prec' : 'suiv'](); };
+      $('.m2-dlg-p', DLG).addEventListener('click', function () { aller(-1); });
+      $('.m2-dlg-n', DLG).addEventListener('click', function () { aller(1); });
+      DLG.addEventListener('keydown', function (e) {
+        if (!DLG.m2Nav || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); aller(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); aller(1); }
+      });
+      var gx = null, gy = 0;
+      DLG.addEventListener('touchstart', function (e) { gx = DLG.m2Nav && e.touches.length === 1 ? e.touches[0].clientX : null; gy = gx === null ? 0 : e.touches[0].clientY; }, { passive: true });
+      DLG.addEventListener('touchend', function (e) {
+        if (gx === null) return;
+        var t = e.changedTouches[0], dx = t.clientX - gx, dy = t.clientY - gy; gx = null;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > 1.6 * Math.abs(dy)) aller(dx < 0 ? 1 : -1);
+      }, { passive: true });
       $('.m2-dlg-x', DLG).addEventListener('click', function () { DLG.close(); });
+      /* « Choisir … » dans la fenêtre : on la ferme avant que le site n'ouvre « Je vous rappelle » (sinon la demande s'ouvre cachée dessous) */
+      window.addEventListener('click', function (e) {
+        if (DLG.open && e.target.closest && e.target.closest('.m2-dlg a.btn[href="#contact"], .m2-dlg a.btn[href="#reserver"]')) { DLG.m2Retour = null; DLG.close(); }
+      }, true);
       DLG.addEventListener('click', function (e) { if (e.target === DLG) DLG.close(); });
       DLG.addEventListener('close', function () {
         H.classList.remove('m2-dlg-on');
@@ -308,10 +330,28 @@
     $('#m2-dlg-t', DLG).textContent = titre;
     var s = $('.m2-dlg-s', DLG); s.innerHTML = sous || ''; s.hidden = !sous;
     var b = $('.m2-dlg-b', DLG); b.innerHTML = ''; b.appendChild(corps); b.scrollTop = 0;
-    DLG.m2Retour = retour || d.activeElement;
+    var nv = $('.m2-dlg-nav', DLG), f = $('.m2-dlg-f', DLG), P = $('.m2-dlg-p', DLG), N = $('.m2-dlg-n', DLG);
+    DLG.m2Nav = nav || null;
+    DLG.classList.toggle('m2-dlg-nv', !!nav);
+    nv.hidden = !nav; f.innerHTML = ''; f.hidden = !nav;
+    if (nav) {
+      P.disabled = !nav.prec; N.disabled = !nav.suiv;
+      var act = $('.m2-dlg-act', b);
+      if (act) f.appendChild(act);
+      f.appendChild(el('p', 'm2-dlg-pos')).textContent = nav.pos + ' · ' + L.glisser;
+      if (nav.sens && DLG.open) {
+        [b, $('.m2-dlg-tt', DLG)].forEach(function (x) { x.classList.remove('m2-gl-p', 'm2-gl-n'); void x.offsetWidth; x.classList.add(nav.sens < 0 ? 'm2-gl-p' : 'm2-gl-n'); });
+      }
+    }
+    DLG.m2Retour = retour || DLG.m2Retour || d.activeElement;
     H.classList.add('m2-dlg-on');
-    if (DLG.showModal) DLG.showModal(); else DLG.setAttribute('open', '');
-    try { $('.m2-dlg-x', DLG).focus({ preventScroll: true }); } catch (x) {}
+    var deja = DLG.open;
+    if (!deja) { if (DLG.showModal) DLG.showModal(); else DLG.setAttribute('open', ''); }
+    var a = d.activeElement;
+    if (!deja || !a || !DLG.contains(a) || a.disabled) {
+      var cible = !deja ? $('.m2-dlg-x', DLG) : (nav && nav.prec && !P.disabled && a === N ? P : nav && nav.suiv && !N.disabled ? N : nav && nav.prec ? P : $('.m2-dlg-x', DLG));
+      try { cible.focus({ preventScroll: true }); } catch (x) {}
+    }
   }
 
   /* « Vous hésitez ? » : le questionnaire s'ouvre dans une fenêtre, comme sur ordinateur (même parchemin, même croix, même progression).
@@ -631,6 +671,33 @@
     }
     var fo = $('#formules', p), tf = fo && $('.tf3', fo);
     if (!tf) return;
+    var cartes = [], ps = $('main .ps1'), psF = null;
+    /* « Votre première séance, concrètement » : dans la fenêtre d'Aube (titre et étapes, sans redire le prix déjà affiché) */
+    if (ps) {
+      psF = el('div', 'm2-tar-ps1 m2-dlg-ps1');
+      var pst = $('.ps1-t', ps), psl = $('.ps1-l', ps), psb = $('.ps1-f', ps);
+      if (pst) { var t3 = el('h3', 'ps1-t'); t3.textContent = pst.textContent; psF.appendChild(t3); }
+      if (psl) psF.appendChild(psl.cloneNode(true));
+      if (psb) { var fb = psb.cloneNode(true); $$('li', fb).forEach(function (li) { if (!li.hasAttribute('data-court') || /€/.test(li.textContent)) li.remove(); }); if (fb.children.length) psF.appendChild(fb); }
+      ps.remove();
+    }
+    function formule(i, sens) {
+      var c = cartes[i], a = c.a, corps = d.createDocumentFragment();
+      ['.lune-p', '.lune-v', '.lune-tag', '.lune-cadeau', 'ul'].forEach(function (q) { var x = $(':scope > ' + q, a); if (x) corps.appendChild(x.cloneNode(true)); });
+      if (psF && a.classList.contains('m2-tar-aube')) corps.appendChild(psF.cloneNode(true));
+      if (c.choisir) {
+        var q = el('p', 'm2-dlg-act'), b = c.choisir.cloneNode(true);
+        b.className = 'btn';
+        b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); DLG.m2Retour = null; DLG.close(); c.choisir.click(); });
+        q.appendChild(b); corps.appendChild(q);
+      }
+      var nom = $('.lune-nom', a);
+      fenetre(c.h3 ? c.h3.textContent : '', nom ? nom.innerHTML : '', corps, c.voir, {
+        prec: i > 0 ? function () { formule(i - 1, -1); } : null,
+        suiv: i < cartes.length - 1 ? function () { formule(i + 1, 1); } : null,
+        pos: (i + 1) + ' / ' + cartes.length, sens: sens || 0
+      });
+    }
     $$('article.lune-c', tf).forEach(function (a) {
       var h3 = $('h3', a), k = sansAccent(h3 && h3.textContent);
       neuf(a, 'm2-tr m2-tar-' + k);
@@ -642,18 +709,10 @@
       if (choisir) act.appendChild(choisir);
       if (voir) {
         act.appendChild(voir); voir.hidden = false;
-        voir.addEventListener('click', function () {
-          var corps = d.createDocumentFragment();
-          ['.lune-p', '.lune-v', '.lune-tag', '.lune-cadeau', 'ul'].forEach(function (q) { var x = $(':scope > ' + q, a); if (x) corps.appendChild(x.cloneNode(true)); });
-          if (choisir) {
-            var q = el('p', 'm2-dlg-act'), b = choisir.cloneNode(true);
-            b.className = 'btn';
-            b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); DLG.m2Retour = null; DLG.close(); choisir.click(); });
-            q.appendChild(b); corps.appendChild(q);
-          }
-          var nom = $('.lune-nom', a);
-          fenetre(h3 ? h3.textContent : '', nom ? nom.innerHTML : '', corps, voir);
-        });
+        var idx = cartes.length; cartes.push({ a: a, h3: h3, choisir: choisir, voir: voir });
+        voir.addEventListener('click', function () { DLG && (DLG.m2Retour = null); formule(idx, 0); });
+        /* toute la tuile ouvre le détail (le bouton reste la cible du clavier) */
+        a.addEventListener('click', function (e) { if (e.target.closest && !e.target.closest('a, button')) voir.click(); });
       }
       a.appendChild(act);
       paresseux(a);
@@ -662,10 +721,7 @@
         cond = $(':scope > details.tf-cond', tf), faq = $(':scope > .tf-faq', tf);
     if (cond) cond.classList.add('m2-repli');
     $$('details.ai-plus', tf).forEach(function (x) { x.classList.add('m2-repli'); });
-    var ps = $('main .ps1'), aube = $('article.m2-tar-aube', tf), pps = ps && panneau('m2-tar-infos m2-tar-ps1', [ps]);
-    /* « Votre première séance, concrètement » juste sous la carte Aube : la réponse là où l'on décide */
-    if (pps && aube) { aube.parentNode.insertBefore(pps, aube.nextSibling); pps = null; }
-    [panneau('m2-tar-infos', [court, sceau]), pps, ai && panneau('m2-tar-infos m2-tar-ai', [ai]), panneau('m2-tar-infos', [cond, faq])]
+    [panneau('m2-tar-infos', [court, sceau]), ai && panneau('m2-tar-infos m2-tar-ai', [ai]), panneau('m2-tar-infos', [cond, faq])]
       .forEach(function (b) { if (b && b.children.length) tf.appendChild(b); });
     tf.appendChild(paresseux(decor('m2-tar-socle')));
   }

@@ -114,7 +114,7 @@
   if (!page || document.querySelector(".tel-fin")) return;
   // Les formules et « On en parle ? » de l'accueil PC : remplacés ici par ceux du téléphone
   if (accueil) [].forEach.call(accueil.querySelectorAll("#formules, #on-en-parle"), function (x) { x.remove(); });
-  var SCEAU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path class="ck" d="M8 12.3l2.7 2.6L16.2 9.3"/></svg>';
+  var SCEAU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 1 1 0 19a9.5 9.5 0 1 1 0-19z"/><path class="ck" d="M8 12.3l2.7 2.6L16.2 9.3"/></svg>';
   var R = document.documentElement, choix = { pour: null, besoin: "" };
   function doux() { return !(R.classList.contains("confort") || matchMedia("(prefers-reduced-motion: reduce)").matches); }
 
