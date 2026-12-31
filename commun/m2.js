@@ -1135,6 +1135,74 @@
     }
   }
 
+
+  /* assiettes : chaque section titrée (sauf la première de la page) est servie sur sa carte ;
+     posées avant « m2-ok » pour que rien ne saute (l'accueil, montré tout de suite, est réglé dans la feuille de style) */
+  var ASS = null;
+  function sectionsTitrees() {
+    var s = [].slice.call(d.querySelectorAll('main section')).filter(function (x) { return !x.parentElement.closest('main section') && x.offsetHeight > 0; });
+    s.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+    var out = [];
+    s.forEach(function (x, i) {
+      if (!i) return;
+      var a = [].filter.call(x.querySelectorAll('.eyebrow,h2'), function (e) { return e.offsetHeight > 0 && !/absolute|fixed/.test(getComputedStyle(e).position); })[0];
+      if (a) out.push([x, a]);
+    });
+    return out;
+  }
+  /* bas du dernier contenu visible : on ignore ce qui est caché ou rogné (réponses repliées, onglets fermés) */
+  function basContenu(x) {
+    var m = -1e9, clip = new Map();
+    function borne(a) {
+      if (!clip.has(a)) { var c = getComputedStyle(a); clip.set(a, (c.overflowY !== 'visible' || c.display === 'none') ? a.getBoundingClientRect().bottom : Infinity); }
+      return clip.get(a);
+    }
+    [].forEach.call(x.querySelectorAll('*'), function (e) {
+      if (e.children.length && ![].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); })) return;
+      var r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+      if (!(r.height > 0 && r.width > 0) || cs.visibility === 'hidden' || cs.opacity === '0') return;
+      var dt = e.closest('details'); if (dt && !dt.open && !e.closest('summary')) return;
+      var b = r.bottom;
+      for (var a = e.parentElement; a && a !== x; a = a.parentElement) b = Math.min(b, borne(a));
+      if (b > r.top + 1) m = Math.max(m, b);
+    });
+    return m;
+  }
+  function assiettes() {
+    if (ASS) return;
+    ASS = sectionsTitrees();
+    var mes = ACCUEIL ? [] : ASS.map(function (p) {
+      var x = p[0], cs = getComputedStyle(x), r = x.getBoundingClientRect();
+      return [parseFloat(cs.paddingTop) + 40 - (p[1].getBoundingClientRect().top - r.top), parseFloat(cs.paddingBottom) + 40 - (r.bottom - basContenu(x))];
+    });
+    ASS.forEach(function (p, i) {
+      p[0].classList.add('m2-pl'); p[1].classList.add('m2-pl-t');
+      if (mes[i]) { p[0].style.setProperty('padding-top', Math.max(0, mes[i][0]) + 'px', 'important'); p[0].style.setProperty('padding-bottom', Math.max(0, mes[i][1]) + 'px', 'important'); }
+    });
+  }
+  /* chapitre : le nom de la partie lue reste en haut de l'écran, avec un fil d'or qui avance (rien ne bouge dans la page) */
+  function chapitres() {
+    if (!ASS || !ASS.length || $('.m2-chap')) return;
+    var hd = $('header.top'), bar = el('div', 'm2-chap');
+    bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<span></span><i><b></b></i>';
+    d.body.appendChild(bar);
+    var lab = bar.firstChild, fil = bar.querySelector('b'), cur = -2, t = 0, u = 0;
+    var noms = ASS.map(function (p) { return p[1].textContent.replace(/\s+/g, ' ').trim().replace(/[.:]$/, ''); });
+    function maj() {
+      var hb = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0, y = hb + 44, k = -1, r = null, i, q;
+      for (i = 0; i < ASS.length; i++) { q = ASS[i][0].getBoundingClientRect(); if (q.top < y) { k = i; r = q; } }
+      if (r && r.bottom < y) k = -1;
+      if (k !== cur) { cur = k; if (k >= 0) lab.textContent = noms[k]; bar.classList.toggle('on', k >= 0); }
+      bar.classList.toggle('m2-chap-haut', hb <= 0);
+      bar.style.transform = hb ? 'translateY(' + hb + 'px)' : '';
+      if (k >= 0) fil.style.transform = 'scaleX(' + Math.max(0, Math.min(1, (y - r.top) / r.height)) + ')';
+    }
+    addEventListener('scroll', function () { if (!t) t = requestAnimationFrame(function () { t = 0; maj(); }); clearTimeout(u); u = setTimeout(maj, 180); }, { passive: true });
+    addEventListener('resize', maj, { passive: true });
+    maj();
+  }
+
   function apres() {
     parcoursFin();
     citesPlus();
@@ -1143,7 +1211,9 @@
     if (rp && !ACCUEIL && $('#tel-fin')) rp.parentNode.removeChild(rp);
     /* mise en page posée : la page peut s'afficher (voir m2.css, « m2-ok ») ; après le secours de 4 s, pas de second fondu */
     var cl = d.documentElement.classList;
+    if (!cl.contains('m2-ok')) assiettes();
     if (!cl.contains('m2-ok')) { if (window.performance && performance.now() > 3800) cl.add('m2-tard'); cl.add('m2-ok'); }
+    chapitres();
   }
 
   function pret() {
