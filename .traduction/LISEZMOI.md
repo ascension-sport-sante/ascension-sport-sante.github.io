@@ -14,3 +14,14 @@ Après toute modification d'une page française :
 
 `numerote.py` aide à traduire par lots numérotés ; `chaines_js.py` liste les phrases françaises d'un script.
 Sources : les recommandations de l'OMS sont recopiées mot pour mot de leur texte officiel anglais ; les sources françaises (HAS, Inserm, Code de la santé publique, Vidal, service-public) sont traduites et marquées « (our translation) ».
+
+## Attention (2 janvier 2027) : ne pas refabriquer tout /en/ tel quel
+
+Les pages anglaises en ligne ont été retouchées directement à des endroits que l'outil ne connaît pas encore. Lancer `construire.py` aujourd'hui les écraserait :
+
+- la fenêtre « Je vous rappelle » : les messages après l'envoi (« Your request has arrived… », « Sending »…) sont traduits dans `commun/6c5dfe3706-en.js` mais absents de `js.json` : ils redeviendraient français ;
+- les prix écrits « €38 » dans les pages anglaises redeviendraient « 38€ » ;
+- le petit script du téléphone qui précharge l'image du haut (`H={'/':…}`) recevrait des adresses /en/ : la version téléphone changerait ;
+- l'accueil anglais recevrait l'accueil animé de l'ordinateur (`/vivant/`) et la lune de « Qui suis-je ? » (`vv-lune`), absents aujourd'hui des pages anglaises.
+
+L'outil refuse encore d'écrire à cause de 3 anciennes phrases de script dans `js.json` (« Confirmée ensuite… ») : ce refus protège les pages en ligne. Ne les retirer qu'après avoir appris à l'outil les retouches ci-dessus, puis vérifier que la refabrication donne exactement les fichiers en ligne.
