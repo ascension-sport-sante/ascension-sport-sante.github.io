@@ -194,6 +194,11 @@ def fabrique(fr_chemin, en_chemin):
     for aj in CONF.get('ajouts', {}).get(fr_chemin, []):   # textes propres à la version anglaise
         if aj['apres'] not in t: ERREURS.append('%s : point d’ajout introuvable « %s »' % (fr_chemin, aj['apres'])); continue
         t = t.replace(aj['apres'], aj['apres'] + aj['html'], 1)
+    for r in CONF.get('retouches', []):   # retouches propres à la version anglaise (« pourquoi » dans pages.json)
+        if '*' not in r['pages'] and fr_chemin not in r['pages']: continue
+        n = t.count(r['avant'])   # doit apparaître une seule fois, sinon on refuse d'écrire
+        if n != 1: ERREURS.append('%s : retouche trouvée %d fois au lieu d’une « %s »' % (fr_chemin, n, r['avant'][:60])); continue
+        t = t.replace(r['avant'], r['apres'])
     t = re.sub(r'<html lang="fr[^"]*"', '<html lang="en"', t, count=1)
     t = ajoute_entete(t, fr_chemin, en_chemin, 'en')
     dest = os.path.join(RACINE, en_chemin.strip('/'), 'index.html')

@@ -482,18 +482,6 @@
    "(\"+33 \"+e.slice(3,4)+\" \"+e.slice(4).replace(/(\\d{2})(?=\\d)/g,\"$1 \"))"
   ],
   [
-   "\"Confirmée ensuite par un devis et les conditions de vente signés\"",
-   "\"Then confirmed by a signed quote and terms of sale (in French)\""
-  ],
-  [
-   "\"Confirmée ensuite par message, avec les conditions de vente (devis sur simple demande)\"",
-   "\"Then confirmed by message, with the terms of sale (in French; quote on request)\""
-  ],
-  [
-   "\" : rien n’est souscrit en ligne.</small></span>\"",
-   "\": nothing is subscribed online.</small></span>\""
-  ],
-  [
    "<p class=\"lt-k\">Pas encore envoyée</p>",
    "<p class=\"lt-k\">Not sent yet</p>"
   ],
@@ -516,6 +504,26 @@
   [
    "Une séance découverte de ma méthode",
    "A discovery session of my method"
+  ],
+  [
+   "Votre demande est bien arrivée. Je vous rappelle.",
+   "Your request has arrived. I’ll call you back."
+  ],
+  [
+   "<p class=\"lt-k\">Envoi en cours</p>",
+   "<p class=\"lt-k\">Sending</p>"
+  ],
+  [
+   "Votre demande est en route",
+   "Your request is on its way"
+  ],
+  [
+   "Je vérifie qu’elle est bien arrivée. Encore quelques secondes.",
+   "I’m checking that it has arrived. Just a few more seconds."
+  ],
+  [
+   "Tu as déjà un script en place ? Colle le nouveau code, enregistre, puis Déployer, Gérer les déploiements, le crayon, Version : Nouvelle version, Déployer.",
+   "Tu as d\\xE9j\\xE0 un script en place ? Colle le nouveau code, enregistre, puis D\\xE9ployer, G\\xE9rer les d\\xE9ploiements, le crayon, Version : Nouvelle version, D\\xE9ployer."
   ]
  ],
  "/commun/telephone.js": [
