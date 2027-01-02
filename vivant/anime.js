@@ -10,7 +10,7 @@
   if (W.__an) return; W.__an = 1;
 
   // adresses absolues : après pushState, l'adresse du document devient celle du parcours et un chemin relatif mènerait ailleurs
-  var ACCUEIL = location.href.split('#')[0], BASE = new URL('vivant/', ACCUEIL).href, M = BASE + 'media/', IPS = 24;
+  var ACCUEIL = location.href.split('#')[0], BASE = new URL('/vivant/', ACCUEIL).href, M = BASE + 'media/', IPS = 24;
   // même chose pour les images que l'accueil charge plus tard (bilans…) : leur base reste l'accueil pendant que la page d'un parcours est posée dessus
   if (!D.querySelector('base[href]') && D.head) { var bz = D.createElement('base'); bz.href = ACCUEIL; D.head.insertBefore(bz, D.head.firstChild); }
   // Médaillons : centre dans le tableau des parcours (fractions de sa largeur / hauteur), images de la boucle du survol,
@@ -22,7 +22,11 @@
     plume: { x: 1047.0 / 1280, y: 330.7 / 720, b: [69, 165], n: 172 }
   };
   var R_MED = 96 / 1280, R_MED_INT = 0.925;       // rayon extérieur du médaillon (part de la largeur du tableau) ; part animée (dans l'or)
-  var LIENS = {
+  // liens des 4 parcours : ceux de l'accueil anglais (/en/) ou de l'accueil français
+  var LIENS = /^\/en\//.test(location.pathname) ? {
+    '/en/adapted-physical-activity-at-home/': 'eveil', '/en/get-fit-at-home/': 'elan',
+    '/en/athletic-training-at-home/': 'envol', '/en/children-and-teens/': 'plume'
+  } : {
     '/activite-physique-adaptee-domicile/': 'eveil', '/remise-en-forme-domicile/': 'elan',
     '/preparation-physique-domicile/': 'envol', '/coach-sportif-enfants/': 'plume'
   };

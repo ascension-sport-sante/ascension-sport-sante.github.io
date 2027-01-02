@@ -44,22 +44,6 @@
     },
     {
       "pages": [
-        "/"
-      ],
-      "avant": "l.href=R.classList.contains(\"peint-jour\")?\"/vivant/img/statue.webp\":\"/fond/ant/01-accueil_01-accueil-v2-nuit.webp\";document.head.appendChild(l)})();</script><script>if(matchMedia(\"(min-width:1200px)\").matches)document.write('<link rel=\"stylesheet\" href=\"/vivant/anime.css?v=20261226a\">')</script><script>(function(){try{var n=performance.getEntriesByType(\"navigation\")[0],s=history.state;if(n&&n.type===\"back_forward\"&&s&&s.vvRetour&&innerWidth>=1200&&document.documentElement.classList.contains(\"peint-jour\")){var h=document.documentElement;h.classList.add(\"vv-retour\");addEventListener(\"pagereveal\",function(e){if(e.viewTransition)e.viewTransition.skipTransition()},{once:true});var g=null;try{g=sessionStorage.getItem(\"vv-img-\"+s.vvRetour)}catch(e){}h.style.setProperty(\"--vv-retour-img\",\"url(\"+(g?JSON.stringify(g):new URL(\"/vivant/img/page-\"+s.vvRetour+\".webp\",document.baseURI).href)+\")\");var v=document.createElement(\"video\");v.muted=true;v.playsInline=true;v.preload=\"auto\";v.setAttribute(\"muted\",\"\");v.setAttribute(\"playsinline\",\"\");v.dataset.nom=s.vvRetour;v.src=new URL(\"/vivant/media/clic-\"+s.vvRetour+\"-retour.mp4\",document.baseURI).href;v.currentTime=(({eveil:17,elan:18,envol:15,plume:19})[s.vvRetour]||0)/24;v.load();window.__vvFilmRetour=v;var px=devicePixelRatio>1?\"640\":\"256\";[\"eveil\",\"elan\",\"envol\",\"plume\"].forEach(function(n){var l=document.createElement(\"link\");l.rel=\"preload\";l.as=\"image\";l.href=new URL(\"/fond/parcours/\"+n+\"-\"+px+\".webp\",document.baseURI).href;l.fetchPriority=\"high\";document.head.appendChild(l)});h.style.setProperty(\"--vv-retour-c\",({eveil:\"#c4a989\",elan:\"#b59c81\",envol:\"#b1a99f\",plume:\"#cfb596\"})[s.vvRetour]||\"#c0a888\");var c=s.vvCadre;if(c&&c.vw===document.documentElement.clientWidth&&c.vh===innerHeight){h.style.setProperty(\"--vv-rl\",c.l+\"px\");h.style.setProperty(\"--vv-rt\",c.t+\"px\");h.style.setProperty(\"--vv-rw2\",c.w+\"px\");h.style.setProperty(\"--vv-rh2\",c.h+\"px\")}}}catch(e){}})()",
-      "apres": "l.href=\"/fond/ant/\"+(R.classList.contains(\"peint-jour\")?\"01-accueil_01-accueil-v2-jour\":\"01-accueil_01-accueil-v2-nuit\")+\".webp\";document.head.appendChild(l)})();",
-      "pourquoi": "Accueil ordinateur : l'accueil animé (statue, /vivant/) n'existe qu'en français ; l'accueil anglais précharge le tableau fixe."
-    },
-    {
-      "pages": [
-        "/"
-      ],
-      "avant": "<script>if(matchMedia(\"(min-width:1200px)\").matches)document.write('<script src=\"/vivant/anime.js?v=20261226b\"><\\/script>')</script>",
-      "apres": "",
-      "pourquoi": "Accueil ordinateur : pas de script de l'accueil animé sur la page anglaise."
-    },
-    {
-      "pages": [
         "/tarifs/",
         "/activite-physique-adaptee-domicile/",
         "/remise-en-forme-domicile/",
@@ -69,17 +53,6 @@
       "avant": "<li data-court>38€</li>",
       "apres": "<li data-court>€38</li>",
       "pourquoi": "Prix écrit à l'anglaise dans la liste « In short »."
-    },
-    {
-      "pages": [
-        "/activite-physique-adaptee-domicile/",
-        "/remise-en-forme-domicile/",
-        "/preparation-physique-domicile/",
-        "/coach-sportif-enfants/"
-      ],
-      "avant": "<style id=\"vv-lune\">html.vv-lune:is(#_a #_b #_c #_d,html) .p-hero .moon::after{content:\"\";position:absolute;left:16.5%;top:16.5%;width:67%;height:67%;border-radius:50%;background:var(--vv-disque,#f2e9d2);z-index:9;pointer-events:none;opacity:1;transition:opacity 1.4s ease .45s}html.vv-lune.vv-lune-on:is(#_a #_b #_c #_d,html) .p-hero .moon::after{opacity:0}html.vv-lune:is(#_a #_b #_c #_d,html) .p-hero .txt,html.vv-lune:is(#_a #_b #_c #_d,html) .p-hero nav.fil{opacity:0!important;transition:opacity .8s ease .15s!important}html.vv-lune.vv-lune-on:is(#_a #_b #_c #_d,html) .p-hero .txt,html.vv-lune.vv-lune-on:is(#_a #_b #_c #_d,html) .p-hero nav.fil{opacity:1!important}html.vv-arr:is(#_a #_b #_c #_d,html)::before{content:\"\";position:fixed;inset:-60px;z-index:28;background:var(--vv-a-img) center/cover no-repeat var(--vv-a-c);filter:blur(28px) saturate(.9);pointer-events:none;transition:opacity .35s ease}html.vv-arr:is(#_a #_b #_c #_d,html)::after{content:\"\";position:fixed;left:var(--vv-al);top:var(--vv-at);width:var(--vv-aw);height:var(--vv-ah);z-index:29;background:var(--vv-a-img) center/cover no-repeat var(--vv-a-c);pointer-events:none;transition:opacity .35s ease}html.vv-arr.vv-arr-fin:is(#_a #_b #_c #_d,html)::before,html.vv-arr.vv-arr-fin:is(#_a #_b #_c #_d,html)::after{opacity:0}</style><script>(function(){try{var m=/^vv-clic:(\\w+):(\\d+)(?::(-?[\\d.]+):(-?[\\d.]+):([\\d.]+):([\\d.]+))?$/.exec(window.name||\"\");if(!m)return;window.name=\"\";if(Date.now()-m[2]>15000||innerWidth<1200||matchMedia(\"(prefers-reduced-motion: reduce)\").matches)return;var h=document.documentElement,S=h.style,n=m[1],U=function(p){return new URL(p,document.baseURI).href};/* pas de fondu du navigateur : l'animation du clic en tient lieu, à l'arrivée comme au retour vers l'accueil */addEventListener(\"pagereveal\",function(e){if(e.viewTransition)e.viewTransition.skipTransition()},{once:true});addEventListener(\"pageswap\",function(e){if(e.viewTransition&&e.activation&&e.activation.navigationType===\"traverse\")e.viewTransition.skipTransition()});/* lune claire et vide comme à la fin de la vidéo ; la silhouette apparaîtra ensuite */h.classList.add(\"vv-lune\");S.setProperty(\"--vv-disque\",({eveil:\"#f1e8d0\",elan:\"#ece2ca\",envol:\"#f6ecd4\",plume:\"#f6ecd4\"})[n]||\"#f2e9d2\");/* tant que le tableau du haut n'est pas prêt, la page montre exactement la dernière image de la vidéo, au même endroit */if(m[3]!=null){h.classList.add(\"vv-arr\");var g=null;try{g=sessionStorage.getItem(\"vv-img-\"+n)}catch(e){}S.setProperty(\"--vv-a-img\",\"url(\"+(g?JSON.stringify(g):U(\"/vivant/img/page-\"+n+\".webp\"))+\")\");S.setProperty(\"--vv-a-c\",({eveil:\"#c4a989\",elan:\"#b59c81\",envol:\"#b1a99f\",plume:\"#cfb596\"})[n]||\"#c0a888\");S.setProperty(\"--vv-al\",m[3]+\"px\");S.setProperty(\"--vv-at\",m[4]+\"px\");S.setProperty(\"--vv-aw\",m[5]+\"px\");S.setProperty(\"--vv-ah\",m[6]+\"px\")}var fait=false,on=function(){if(fait)return;fait=true;h.classList.add(\"vv-arr-fin\");setTimeout(function(){h.classList.remove(\"vv-arr\",\"vv-arr-fin\")},400);requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add(\"vv-lune-on\")})})};var pret=function(){var L=[],s=document.querySelector(\"section.p-hero\"),mo=document.querySelector(\".p-hero .moon\");[[s,\"::after\"],[mo,null]].forEach(function(x){if(!x[0])return;var u=/url\\([\"']?([^\"')]+)/.exec(getComputedStyle(x[0],x[1]).backgroundImage||\"\");if(u)L.push(u[1])});Promise.all(L.map(function(u){var i=new Image();i.src=u;return i.decode?i.decode().catch(function(){}):0})).then(function(){requestAnimationFrame(on)})};if(document.readyState===\"loading\")document.addEventListener(\"DOMContentLoaded\",pret);else pret();setTimeout(on,2500);/* la vidéo du retour se prépare en arrière-plan, une fois la page affichée */addEventListener(\"load\",function(){setTimeout(function(){try{fetch(U(\"/vivant/media/clic-\"+n+\"-retour.mp4\"),{priority:\"low\"}).then(function(r){return r.blob()}).catch(function(){})}catch(e){}},1200)})}catch(e){}})()</script>",
-      "apres": "",
-      "pourquoi": "Arrivée animée depuis l'accueil animé (lune), qui n'existe qu'en français : retirée des pages anglaises."
     }
   ]
 }

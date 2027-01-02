@@ -17,10 +17,9 @@ Sources : les recommandations de l'OMS sont recopiées mot pour mot de leur text
 
 ## Retouches propres à la version anglaise (`retouches` dans `pages.json`)
 
-Certaines choses sont volontairement différentes en anglais. L'outil les refait lui-même, après la traduction :
+Certaines choses sont volontairement différentes en anglais (les animations, elles, sont les mêmes en français et en anglais : ordinateur, mode jour). L'outil les refait lui-même, après la traduction :
 
 - téléphone : le petit script qui précharge l'image du haut garde les adresses françaises, comme en ligne ;
-- accueil ordinateur : l'accueil animé (statue, `/vivant/`) et l'arrivée animée sur les parcours (`vv-lune`) n'existent qu'en français ;
 - prix « €38 » dans la liste « In short » (Tarifs et les 4 parcours).
 
 Chaque retouche a un champ `pourquoi`. Son texte `avant` doit se trouver **une seule fois** dans la page fabriquée : sinon l'outil refuse d'écrire (une page française a changé à cet endroit, il faut mettre la retouche à jour).
